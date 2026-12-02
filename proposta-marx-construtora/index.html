@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#efefef">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="author" content="Victor Santos">
-  <meta name="description" content="Proposta para a Marx Construtora: gestão integrada de marketing, tráfego pago, criativos, captação audiovisual de obras, assistente de atendimento com IA e reformulação do website com SEO.">
-  <title>Proposta · Estrutura de crescimento · Marx Construtora | VS Experience</title>
+  <meta name="description" content="Proposta para a Marx Construtora: social media e tráfego pago com a VS Social; novo website, assistente de atendimento com IA e SEO com a VS Experience.">
+  <title>Proposta · Estrutura de crescimento · Marx Construtora | VS Social e VS Experience</title>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="VS Experience">
-  <meta property="og:title" content="Proposta · Marx Construtora × VS Experience">
+  <meta property="og:title" content="Proposta · Marx Construtora × VS Social e VS Experience">
   <meta property="og:description" content="Mais do que presença digital. Uma estrutura completa de crescimento.">
   <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
@@ -432,6 +432,64 @@
     .process-total strong + span { max-width: 32ch; }
 
     /* ---------- Responsivo ---------- */
+
+    /* ---------- VS Social: canais, 30 dias, mídia, YouTube ---------- */
+    .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .trio > div { padding: 22px 22px 24px 0; }
+    .trio > div + div { padding-left: 22px; border-left: 1px solid var(--dark-line); }
+    .trio small { display: block; color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .trio strong { display: block; margin-top: 10px; font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.12; letter-spacing: -.01em; }
+    .trio p { margin: 10px 0 0; color: var(--text-soft); font-size: 15px; }
+    .bench.is-two .bench-head, .bench.is-two .bench-row { grid-template-columns: minmax(180px, .7fr) minmax(0, 2.2fr); }
+    .bench-row p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .bench-row p + p { margin-top: 8px; }
+    .bench-name small { display: block; margin-top: 6px; color: var(--text-muted); font-size: 13px; }
+    .mstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: clamp(48px, 6vw, 72px); border-top: 1px solid var(--dark-line-strong); }
+    .mstats > div { padding: 22px 22px 24px 0; border-bottom: 1px solid var(--dark-line); }
+    .mstats > div + div { padding-left: 22px; border-left: 1px solid var(--dark-line); }
+    .mstats strong { display: block; font-family: var(--font-display); font-size: clamp(34px, 4vw, 52px); font-weight: 820; font-variation-settings: "wdth" 118; line-height: 1; letter-spacing: -.02em; }
+    .mstats span { display: block; margin-top: 10px; color: var(--text-soft); font-size: 14.5px; }
+    .mstats a { display: inline-block; margin-top: 8px; color: var(--text-muted); font-size: 12.5px; text-decoration: underline; text-decoration-color: var(--dark-line-strong); text-underline-offset: .3em; }
+    .mstats a:hover { color: var(--text); }
+    .calc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: clamp(48px, 6vw, 72px); }
+    .calc h3 { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(21px, 2vw, 26px); font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.1; }
+    .calc p { margin: 0 0 12px; color: var(--text-soft); font-size: 15px; }
+    .calc-ex { padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--dark-line-strong); }
+    .calc-ex small { display: block; margin-bottom: 12px; color: var(--text-muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .calc-ex dl { margin: 0; }
+    .calc-ex dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--dark-line); font-size: 15px; }
+    .calc-ex dt { color: var(--text-soft); }
+    .calc-ex dd { margin: 0; font-family: var(--font-display); font-weight: 760; font-variation-settings: "wdth" 110; white-space: nowrap; }
+    .calc-ex p { margin: 14px 0 0; font-size: 14px; }
+    .yt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .yt-grid > div { padding: 22px 20px 24px 0; }
+    .yt-grid > div + div { padding-left: 20px; border-left: 1px solid var(--dark-line); }
+    .yt-grid h3 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.15; }
+    .yt-grid p { margin: 10px 0 0; color: var(--text-soft); font-size: 14.5px; }
+    .yt-price { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-top: 8px; padding-top: 18px; border-top: 1px dashed var(--dark-line-strong); color: var(--text-soft); font-size: 14.5px; }
+    .yt-price strong { font-family: var(--font-display); font-size: 22px; font-weight: 780; font-variation-settings: "wdth" 112; color: var(--text); }
+    .ia-care { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(48px, 6vw, 72px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--dark-line-strong); }
+    .ia-care-tag { display: inline-block; padding: 4px 10px; border: 1px solid var(--dark-line-strong); border-radius: 99px; color: var(--text-soft); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .ia-care h3 { margin: 14px 0 8px; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 30px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.05; letter-spacing: -.02em; }
+    .ia-care p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .ia-care strong.num { display: block; margin-top: 18px; font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); font-weight: 820; font-variation-settings: "wdth" 116; line-height: 1; }
+    .ia-care strong.num em { margin-left: 4px; color: var(--text-soft); font-size: .5em; font-style: normal; font-weight: 600; }
+    .ia-care small { display: block; margin-top: 8px; color: var(--text-muted); font-size: 13px; }
+    .ia-care .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+    .plan-extra + .plan-extra { margin-top: 10px; }
+    @media (max-width: 1040px) {
+      .yt-grid { grid-template-columns: 1fr 1fr; }
+      .yt-grid > div { border-bottom: 1px solid var(--dark-line); }
+      .yt-grid > div + div { padding-left: 0; border-left: 0; }
+      .yt-grid > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--dark-line); }
+      .ia-care { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .trio, .mstats, .calc, .yt-grid, .ia-care .feat-grid { grid-template-columns: 1fr; }
+      .trio > div { border-bottom: 1px solid var(--dark-line); }
+      .trio > div + div, .mstats > div + div, .yt-grid > div:nth-child(even) { padding-left: 0; border-left: 0; }
+    }
+
     @media (max-width: 1100px) {
       .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
       .flow::before { display: none; }
@@ -525,9 +583,153 @@
       .faq-aside { position: static; }
       .motion-ready .chat:not(.is-live) .msg { opacity: 1; transform: none; }
     }
+    /* ---------- Trazido da análise de mercado: ativos, matriz e redes ---------- */
+    .assets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .assets li { padding: clamp(22px, 2.6vw, 30px) clamp(18px, 2.4vw, 32px) clamp(24px, 2.8vw, 34px) 0; border-bottom: 1px solid var(--dark-line); }
+    .assets li:not(:nth-child(3n+1)) { padding-left: clamp(18px, 2.4vw, 32px); border-left: 1px solid var(--dark-line); }
+    .assets small { color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .assets h3 { margin: 8px 0 8px; font-family: var(--font-display); font-size: clamp(21px, 2vw, 26px); font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.08; letter-spacing: -.015em; }
+    .assets p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .matrix-wrap { overflow-x: auto; border-top: 1px solid var(--dark-line-strong); -webkit-overflow-scrolling: touch; }
+    .matrix { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14.5px; }
+    .matrix th, .matrix td { padding: 14px 10px; border-bottom: 1px solid var(--dark-line); text-align: center; vertical-align: middle; }
+    .matrix thead th { padding-top: 18px; color: var(--text-muted); font-size: 12.5px; font-weight: 700; line-height: 1.25; vertical-align: bottom; }
+    .matrix th[scope="row"], .matrix thead th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 0; background: var(--grafite); color: var(--text); font-weight: 600; text-align: left; min-width: 230px; }
+    .matrix thead th:first-child { color: var(--text-muted); }
+    .matrix .is-marx { background: rgba(238, 35, 36, .14); }
+    .matrix thead .is-marx { color: var(--rose-soft); }
+    .mk { display: inline-block; vertical-align: middle; width: 12px; height: 12px; border-radius: 50%; }
+    .mk.is-yes { background: var(--linho); }
+    .mk.is-part { box-shadow: inset 0 0 0 1.5px var(--linho); background: linear-gradient(90deg, var(--linho) 50%, transparent 50%); }
+    .mk.is-no { width: 12px; height: 2px; border-radius: 1px; background: var(--dark-line-strong); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--text-muted); font-size: 13px; }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .scroll-hint { display: none; margin: 0 0 10px; color: var(--text-muted); font-size: 12.5px; }
+    .read { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 5vw, 56px); }
+    .read div { padding: 22px 24px; border-radius: var(--radius); }
+    .read .is-have { border: 1px solid var(--dark-line-strong); }
+    .read .is-gap { background: var(--carmim); }
+    .read small { color: var(--text-soft); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .read p { margin: 8px 0 0; color: var(--text); font-size: 16px; }
+    .read + .bench { margin-top: clamp(64px, 8vw, 104px); }
+    .social .trio { margin-top: 8px; }
+    .social .bench { margin-top: clamp(56px, 7vw, 88px); border-top-color: var(--grafite); }
+    .social .bench-name small { display: block; margin-top: 4px; color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .social .bench-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+    .social .bench-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 13px; text-decoration: underline; text-decoration-color: var(--dark-line-strong); text-underline-offset: .3em; }
+    .social .bench-links a:hover { color: var(--carmim); }
+    .social .bench-links svg { width: 12px; height: 12px; }
+    .social .bench-opp { border-left-color: var(--carmim); }
+    .social .bench-opp span { color: var(--carmim); }
+    .tests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .tests > div { display: flex; flex-direction: column; padding: 22px 20px 24px 0; }
+    .tests > div + div { padding-left: 20px; border-left: 1px solid var(--dark-line); }
+    .tests strong { display: block; margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.15; }
+    .tests p { margin: 10px 0 0; color: var(--text-soft); font-size: 14.5px; }
+    .tests small { display: block; margin-top: auto; padding-top: 14px; color: var(--text-muted); font-size: 13px; }
+    .tests small b { color: var(--text); font-weight: 700; }
+    .social-note { margin: 28px 0 0; max-width: 72ch; color: var(--text-muted); font-size: 14px; }
+
+    /* ---------- Drone incluído (painel Grafite) ---------- */
+    .drone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; margin-top: clamp(40px, 5vw, 64px); padding: clamp(26px, 4vw, 52px); border-radius: var(--radius-lg); background: var(--grafite); color: var(--text); }
+    .drone-tag { display: inline-block; padding: 4px 10px; border: 1px solid var(--dark-line-strong); border-radius: 99px; color: var(--rose-soft); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .drone h3 { margin: 16px 0 10px; font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 800; font-variation-settings: "wdth" 116; line-height: 1.02; letter-spacing: -.025em; }
+    .drone-copy > p { margin: 0; color: var(--text-soft); font-size: 16px; max-width: 46ch; }
+    .drone-uses { display: grid; margin-top: 24px; border-top: 1px solid var(--dark-line-strong); }
+    .drone-uses li { display: grid; grid-template-columns: minmax(150px, .5fr) 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--dark-line); }
+    .drone-uses strong { font-size: 15px; font-weight: 700; }
+    .drone-uses span { color: var(--text-soft); font-size: 14.5px; }
+    .drone-media { margin: 0; }
+    .drone-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: var(--linho); }
+    .drone-media figcaption { margin-top: 12px; color: var(--text-muted); font-size: 13px; }
+
+    /* ---------- Anúncio da consultoria de processos (painel Carmim) ---------- */
+    .promo-band { padding: clamp(72px, 9vw, 120px) 0; }
+    .promo { display: grid; gap: clamp(36px, 5vw, 56px); padding: clamp(28px, 5vw, 64px); border-radius: var(--radius-lg); background: var(--carmim); color: var(--text); --text-soft: rgba(250, 250, 250, .9); --text-muted: rgba(250, 250, 250, .82); --dark-line: rgba(250, 250, 250, .2); --dark-line-strong: rgba(250, 250, 250, .38); }
+    .promo-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+    .promo-tag { display: inline-block; padding: 4px 10px; border: 1px solid var(--dark-line-strong); border-radius: 99px; color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .promo-title { margin: 18px 0 0; font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 60px); font-weight: 820; font-variation-settings: "wdth" 116; line-height: 1; letter-spacing: -.03em; }
+    .promo-lead p { margin: 0; color: var(--text-soft); font-size: 16.5px; }
+    .promo-lead strong { color: var(--text); }
+    .promo-lead .promo-q { margin-top: 16px; padding-left: 16px; border-left: 2px solid var(--linho); }
+    .promo-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--dark-line-strong); }
+    .promo-steps li { padding: 20px 18px 6px 0; }
+    .promo-steps li + li { padding-left: 18px; border-left: 1px solid var(--dark-line); }
+    .promo-steps b { display: block; color: var(--text-muted); font-size: 12px; font-weight: 700; }
+    .promo-steps strong { display: block; margin-top: 8px; font-family: var(--font-display); font-size: 19px; font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.15; }
+    .promo-steps span { display: block; margin-top: 8px; color: var(--text-soft); font-size: 14px; }
+    .promo-foot { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: clamp(28px, 4vw, 56px); align-items: stretch; }
+    .promo-case { padding-top: 20px; border-top: 1px solid var(--dark-line-strong); }
+    .promo-case > small { color: var(--text-muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .promo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+    .promo-stats strong { display: block; white-space: nowrap; font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 36px); font-weight: 820; font-variation-settings: "wdth" 116; line-height: 1; letter-spacing: -.02em; }
+    .promo-stats span { display: block; margin-top: 6px; color: var(--text-soft); font-size: 14px; }
+    .promo-case p { margin: 18px 0 0; color: var(--text-muted); font-size: 13.5px; max-width: 60ch; }
+    .promo-offer { display: grid; gap: 16px; align-content: start; padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radius); background: var(--grafite); }
+    .promo-price, .promo-bonus { display: grid; gap: 2px; }
+    .promo-price span, .promo-bonus span { color: var(--text-muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .promo-price strong { font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); font-weight: 820; font-variation-settings: "wdth" 116; line-height: 1.05; }
+    .promo-bonus { padding-top: 16px; border-top: 1px solid var(--dark-line); }
+    .promo-bonus strong { font-family: var(--font-display); font-size: 22px; font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.1; }
+    .promo-price small, .promo-bonus small { color: var(--text-soft); font-size: 14px; }
+    .promo-offer .button { justify-content: center; margin-top: 4px; }
+
+    @media (max-width: 1040px) {
+      .tests { grid-template-columns: 1fr 1fr; }
+      .tests > div { border-bottom: 1px solid var(--dark-line); }
+      .tests > div + div { padding-left: 0; border-left: 0; }
+      .tests > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--dark-line); }
+      .assets { grid-template-columns: 1fr 1fr; }
+      .assets li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+      .assets li:nth-child(even) { padding-left: clamp(18px, 2.4vw, 32px); border-left: 1px solid var(--dark-line); }
+      .scroll-hint { display: block; }
+      .drone, .promo-head, .promo-foot { grid-template-columns: 1fr; }
+      .promo-steps { grid-template-columns: 1fr 1fr; }
+      .promo-steps li { border-bottom: 1px solid var(--dark-line); padding-bottom: 18px; }
+      .promo-steps li + li { padding-left: 0; border-left: 0; }
+      .promo-steps li:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--dark-line); }
+    }
+    @media (max-width: 860px) {
+      .read { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .tests, .assets, .promo-steps, .promo-stats { grid-template-columns: 1fr; }
+      .tests > div:nth-child(even), .assets li:nth-child(even), .promo-steps li:nth-child(even) { padding-left: 0; border-left: 0; }
+      .matrix th[scope="row"], .matrix thead th:first-child { min-width: 168px; font-size: 13.5px; }
+      .drone-uses li { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media print {
+      .matrix { min-width: 0; }
+      .promo.is-dark, .drone.is-dark, .promo .promo-offer { background: #fff !important; color: #212121 !important; border: 1px solid #ccc; --text: #212121; --text-soft: #444; --text-muted: #555; --rose-soft: var(--carmim); --dark-line: rgba(33, 33, 33, .14); --dark-line-strong: rgba(33, 33, 33, .3); }
+      .matrix th[scope="row"], .matrix thead th:first-child { background: #fff; color: #212121; }
+      .matrix thead .is-marx, .drone-tag { color: var(--carmim); }
+      .mk.is-yes { background: #212121; }
+      .mk.is-part { box-shadow: inset 0 0 0 1.5px #212121; background: linear-gradient(90deg, #212121 50%, transparent 50%); }
+      .read .is-gap { background: #fff; border: 1px solid var(--carmim); }
+      .read .is-gap small, .read .is-gap p { color: #212121; }
+    }
+    /* ---------- YouTube opcional (bloco curto) e metas ---------- */
+    .yt-opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 56px); align-items: end; margin-top: clamp(48px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--grafite); }
+    .yt-tag { color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .yt-opt h3 { margin: 8px 0 8px; font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.08; letter-spacing: -.02em; }
+    .yt-opt p { margin: 0; max-width: 70ch; color: var(--text-soft); font-size: 15px; }
+    .yt-opt > strong { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); font-weight: 780; font-variation-settings: "wdth" 112; white-space: nowrap; }
+    .avg-value strong.is-word { display: block; white-space: normal; font-size: clamp(34px, 3.6vw, 50px); font-variation-settings: "wdth" 112, "opsz" 144; line-height: .98; }
+    .kpi-lead { margin: 0 0 28px; max-width: 70ch; color: var(--text-soft); font-size: 16px; }
+    @media (max-width: 720px) { .yt-opt { grid-template-columns: 1fr; } }
+    .sum-row.is-bonus { border-top: 1px dashed var(--dark-line-strong); }
+    .sum-row.is-bonus strong { color: var(--carmim); }
+    .sum-row.is-bonus s { margin-right: 6px; color: var(--text-muted); font-size: 14px; font-weight: 600; text-decoration-thickness: 1px; }
+    .spec-band .spec-grid { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 780px) {
+      .spec-band .spec-grid { grid-template-columns: 1fr 1fr; }
+      .spec-item:nth-child(-n+4) { border-bottom: 1px solid var(--dark-line); }
+      .spec-item:nth-child(4) { border-right: 0; }
+      .spec-item:nth-child(5) { grid-column: 1 / -1; padding-left: 0; }
+    }
   </style>
 </head>
-<body data-whatsapp="Olá, Victor! Aqui é da Marx Construtora. Li a proposta da VS Experience e quero conversar sobre os próximos passos.">
+<body data-whatsapp="Olá, Victor! Aqui é da Marx Construtora. Li a proposta da VS Social e da VS Experience e quero conversar sobre os próximos passos.">
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></symbol>
@@ -561,8 +763,8 @@
       <nav class="nav-links" aria-label="Navegação da proposta">
         <a href="#diagnostico" data-spy-link="diagnostico">Diagnóstico</a>
         <a href="#proposta-01" data-spy-link="proposta-01">Marketing</a>
-        <a href="#ia" data-spy-link="ia">IA</a>
         <a href="#proposta-02" data-spy-link="proposta-02">Website</a>
+        <a href="#ia" data-spy-link="ia">IA</a>
         <a href="#investimento" data-spy-link="investimento">Investimento</a>
         <a class="nav-cta" href="#contato"><span>Aprovar proposta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
       </nav>
@@ -572,7 +774,7 @@
   <main id="conteudo">
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
-      <div class="container"><p class="svc-word" data-svc-word>Crescimento</p></div>
+      <div class="container"><p class="svc-word" data-svc-word>Marx Construtora</p></div>
       <div class="container hero-layout">
         <div class="hero-copy">
           <h1 class="hero-title"><span class="context-line">Proposta para a Marx Construtora</span> <span class="display">Mais do que presença digital. <em>Uma estrutura completa de crescimento.</em></span></h1>
@@ -581,7 +783,7 @@
             <a class="button button-primary" href="#investimento">Ver investimento <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="button button-secondary" href="#ecossistema">Como funciona</a>
           </div>
-          <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span>Proposta enviada em 2 de dezembro de 2026 · site e IA juntos por R$ 5.950 com aprovação até 18 de dezembro.</span></div>
+          <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span>Proposta enviada em 2 de dezembro de 2026 · novo website com assistente de IA incluso.</span></div>
         </div>
 
         <div class="stage mx-stage" data-nosnippet role="group" aria-label="Conceito do novo site da Marx Construtora">
@@ -661,7 +863,7 @@
               <span class="float-icon"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span>
               <div><strong>Oportunidade qualificada pela IA</strong><span>Primeiro imóvel · Campo Bello</span><small>Encaminhada à equipe comercial · agora</small></div>
             </div>
-            <div class="stage-badge"><strong>2 projetos</strong><span>marketing integrado e novo website, contratáveis juntos ou separados</span></div>
+            <div class="stage-badge"><strong>2 projetos</strong><span>VS Social no marketing e VS Experience no site e na IA, contratáveis juntos ou separados</span></div>
           </div>
           <div class="mockup-tabs" role="tablist" aria-label="Telas do conceito">
             <button class="mockup-tab" type="button" role="tab" id="mx-tab-home" aria-controls="mx-home" aria-selected="true">Home</button>
@@ -676,10 +878,11 @@
     <!-- ============ FICHA ============ -->
     <section class="spec-band" aria-label="Resumo da proposta">
       <div class="container spec-grid">
-        <div class="spec-item"><span>Gestão integrada de marketing</span><strong>R$ 5.900/mês</strong></div>
-        <div class="spec-item"><span>Implantação do assistente de IA</span><strong>R$ 3.500 único</strong></div>
-        <div class="spec-item"><span>Reformulação do website</span><strong>R$ 3.150 único</strong></div>
+        <div class="spec-item"><span>Social media e tráfego · VS Social</span><strong>R$ 5.889/mês</strong></div>
+        <div class="spec-item"><span>Reformulação do website · VS Experience</span><strong>R$ 4.000 único</strong></div>
+        <div class="spec-item"><span>Assistente de IA · VS Experience</span><strong>Incluso no website</strong></div>
         <div class="spec-item"><span>Contrato inicial sugerido</span><strong>6 meses</strong></div>
+        <div class="spec-item"><span>Bônus · consultoria de processos</span><strong>Sem custo adicional</strong></div>
       </div>
     </section>
 
@@ -729,6 +932,16 @@
           <figure><img src="img/sg-externa.webp" alt="Área externa do Sonho Grande" width="800" height="398" loading="lazy"><figcaption>Área externa · Sonho Grande</figcaption></figure>
           <figure><img src="img/sg-cozinha.webp" alt="Cozinha americana do Sonho Grande" width="1544" height="1080" loading="lazy"><figcaption>Cozinha · Sonho Grande</figcaption></figure>
         </div>
+
+        <h3 class="sub-title reveal">Ativos que merecem mais destaque</h3>
+        <ul class="assets">
+          <li class="reveal"><small>Trajetória</small><h3>Quase duas décadas em Caçapava</h3><p>Uma história iniciada em 2008, que pode ser contada com o peso que tem.</p></li>
+          <li class="reveal delay-1"><small>Qualidade</small><h3>Certificações reconhecidas</h3><p>ISO 9001, PBQP-H e a garantia GERIC da Caixa são provas de qualidade que convencem o comprador.</p></li>
+          <li class="reveal delay-2"><small>Assinatura</small><h3>Projeto premiado</h3><p>Campo Bello assinado por profissionais vencedoras do Prêmio Estilo Design 2021.</p></li>
+          <li class="reveal"><small>Sustentabilidade</small><h3>Um diferencial raro na região</h3><p>Placas solares, reúso de água e mobilidade compartilhada contam uma história que vai além do preço.</p></li>
+          <li class="reveal delay-1"><small>Localização</small><h3>A 1 km da Dutra</h3><p>Acesso rápido e serviços por perto, um argumento direto para quem trabalha na região.</p></li>
+          <li class="reveal delay-2"><small>Experiência</small><h3>Decorado e tour 360°</h3><p>Material de alto valor que hoje fica escondido no site e pode alimentar anúncios e conteúdos.</p></li>
+        </ul>
         <p class="fine">Informações e imagens conferidas no site oficial da Marx em 2 de dezembro de 2026. As perspectivas são ilustrativas, como o próprio site indica. Status de obra, disponibilidade e condições comerciais serão confirmados com a Marx antes de qualquer divulgação.</p>
       </div>
     </section>
@@ -767,18 +980,6 @@
             <p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="shift-k">Proposto</b>Estrutura de SEO e conteúdos educativos para ser encontrada no Google, além da mídia paga.</span></p>
           </div>
         </div>
-
-        <div class="opps">
-          <h3 class="reveal">Seis frentes de oportunidade</h3>
-          <div class="outcomes">
-            <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-2"/></svg></span><h3>Presença digital</h3><p>Modernizar a comunicação e reforçar a percepção de qualidade, profissionalismo e autoridade.</p></div>
-            <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-1"/></svg></span><h3>Marketing de performance</h3><p>Uma operação contínua de aquisição de compradores, com planejamento, testes e otimização.</p></div>
-            <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cam"/></svg></span><h3>Produção de conteúdo</h3><p>Os próprios empreendimentos como fonte: qualidade construtiva, evolução das obras e diferenciais.</p></div>
-            <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-3"/></svg></span><h3>Inteligência comercial</h3><p>Um atendimento que compreende perguntas, qualifica compradores e encaminha oportunidades.</p></div>
-            <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Crescimento orgânico</h3><p>Uma estrutura digital que amplia a visibilidade no Google e gera oportunidades além da mídia paga.</p></div>
-            <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-6"/></svg></span><h3>Inteligência de dados</h3><p>Ligar o investimento aos indicadores de marketing e, com integração e dados disponíveis, aos resultados comerciais.</p></div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -787,55 +988,111 @@
       <div class="container">
         <div class="anatomy-head">
           <h2 class="section-title reveal" id="mercado-titulo">O que o mercado da região já faz bem.</h2>
-          <p class="reveal delay-1">Analisamos sete construtoras do Vale do Paraíba. O objetivo não é copiar ninguém: é identificar boas práticas e adaptá-las à realidade e ao público da Marx.</p>
+          <p class="reveal delay-1">Sete construtoras do Vale do Paraíba, as mesmas boas práticas observadas lado a lado, e a Marx na última coluna. O objetivo não é copiar ninguém: é entender o padrão que o comprador da região já encontra e adaptar o que faz sentido à realidade da Marx.</p>
         </div>
-        <div class="bench" role="table" aria-label="Benchmarking de construtoras da região">
-          <div class="bench-head" role="row"><span role="columnheader">Empresa</span><span role="columnheader">O que observamos no site</span><span role="columnheader">Oportunidade para a Marx</span></div>
-          <div class="bench-row reveal" role="row">
-            <div class="bench-name" role="cell"><strong>Reflora</strong><a href="https://www.reflora.com.br/" target="_blank" rel="noopener">reflora.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-            <ul role="cell"><li>Portfólio separado por estágio: lançamento, em obra, pronto e obras entregues</li><li>Páginas com plantas, perspectivas, decorado, tour virtual e formulário</li><li>Acesso a um portal do cliente</li></ul>
-            <p class="bench-opp" role="cell"><span>Oportunidade</span>Organizar e apresentar comercialmente os imóveis, classificados por estágio de construção.</p>
-          </div>
-          <div class="bench-row reveal" role="row">
-            <div class="bench-name" role="cell"><strong>Caveni</strong><a href="https://www.caveniconstrutora.com.br/" target="_blank" rel="noopener">caveniconstrutora.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-            <ul role="cell"><li>Propósito e trajetória em destaque</li><li>Conta a origem da empresa a partir da experiência dos fundadores</li><li>Empreendimentos com plantas e itens de lazer</li></ul>
-            <p class="bench-opp" role="cell"><span>Oportunidade</span>Fortalecer a história da Marx desde 2008 e sua autoridade regional.</p>
-          </div>
-          <div class="bench-row reveal" role="row">
-            <div class="bench-name" role="cell"><strong>BPPlan</strong><a href="https://www.bpplan.com.br/" target="_blank" rel="noopener">bpplan.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-            <ul role="cell"><li>Filtro do portfólio entre obras em andamento e entregues</li><li>Página por empreendimento com galeria, plantas e diferenciais</li><li>Formulário “Consultar unidades” e blog</li></ul>
-            <p class="bench-opp" role="cell"><span>Oportunidade</span>Transformar as páginas dos empreendimentos em ferramentas de venda.</p>
-          </div>
-          <div class="bench-row reveal" role="row">
-            <div class="bench-name" role="cell"><strong>Sousa Araujo</strong><a href="https://sousaaraujo.com.br/" target="_blank" rel="noopener">sousaaraujo.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-            <ul role="cell"><li>Comunicação emocional: “O nosso sonho é construir o seu”</li><li>Vídeos de depoimentos e de entrega de chaves</li><li>Filtros por estágio e por cidade</li></ul>
-            <p class="bench-opp" role="cell"><span>Oportunidade</span>Uma comunicação mais humana e próxima, baseada em provas sociais.</p>
-          </div>
-          <div class="bench-row reveal" role="row">
-            <div class="bench-name" role="cell"><strong>Emplanej</strong><a href="https://emplanej.com.br/" target="_blank" rel="noopener">emplanej.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-            <ul role="cell"><li>Blog com conteúdos para a decisão de compra</li><li>Formulário “Encontre seu lar ideal”, que pergunta dormitórios e metragem</li><li>Depoimentos curtos e área do cliente</li></ul>
-            <p class="bench-opp" role="cell"><span>Oportunidade</span>Melhorar a jornada de atendimento e criar conteúdos que ajudem a decidir.</p>
-          </div>
-          <div class="bench-row reveal" role="row">
-            <div class="bench-name" role="cell"><strong>RDC Construtora</strong><a href="https://www.rdcconstrutora.com.br/" target="_blank" rel="noopener">rdcconstrutora.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-            <ul role="cell"><li>Portfólio filtrado em cinco estágios, de lançamento a pronto para morar</li><li>Cards com tipo, metragem e dormitórios; banners amplos</li><li>Portal com posição financeira e pós-obra</li></ul>
-            <p class="bench-opp" role="cell"><span>Oportunidade</span>Fortalecer a percepção de qualidade e modernizar a experiência digital.</p>
-          </div>
-          <div class="bench-row reveal" role="row">
-            <div class="bench-name" role="cell"><strong>Marcondes Cesar</strong><a href="https://marcondescesar.com.br/" target="_blank" rel="noopener">marcondescesar.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-            <ul role="cell"><li>Catálogo com filtro por cidade, incluindo Caçapava</li><li>Empreendimentos na própria cidade da Marx</li><li>Blog e ferramentas como calculadora</li></ul>
-            <p class="bench-opp" role="cell"><span>Oportunidade</span>Disputar a mesma busca em Caçapava com mais competitividade e facilidade de descoberta.</p>
-          </div>
+
+        <p class="scroll-hint">Arraste a tabela para o lado para ver todas as empresas.</p>
+        <div class="matrix-wrap reveal" tabindex="0" role="region" aria-label="Matriz de boas práticas por construtora">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Boa prática observada</th>
+                <th scope="col">Reflora</th>
+                <th scope="col">Caveni</th>
+                <th scope="col">BPPlan</th>
+                <th scope="col">Sousa Araujo</th>
+                <th scope="col">Emplanej</th>
+                <th scope="col">RDC</th>
+                <th scope="col">Marcondes Cesar</th>
+                <th scope="col" class="is-marx">Marx hoje</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Portfólio organizado por estágio da obra</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">Página dedicada a cada empreendimento</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Plantas e galeria de imagens</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Tour virtual</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Formulário de interesse ou qualificação</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">História e trajetória em destaque</th>
+                <td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Depoimentos e provas sociais</th>
+                <td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-part"></span><span class="sr-only">Parcial</span></td></tr>
+              <tr><th scope="row">Blog ou conteúdo educativo</th>
+                <td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">Portal ou área do cliente</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">Busca de imóveis por cidade</th>
+                <td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+            </tbody>
+          </table>
         </div>
+        <div class="legend" aria-hidden="true"><span><i class="mk is-yes"></i>Observado</span><span><i class="mk is-part"></i>Parcial</span><span><i class="mk is-no"></i>Não observado no site</span></div>
+
+        <div class="read">
+          <div class="is-have reveal"><small>Onde a Marx já está</small><p>Páginas próprias para os empreendimentos, plantas, galeria e tour 360°. A base de conteúdo é tão boa quanto a das maiores da região.</p></div>
+          <div class="is-gap is-carmim reveal delay-1"><small>Onde a Marx pode avançar</small><p>Organização por estágio de obra, formulários de qualificação, conteúdo educativo, provas sociais reunidas e uma área do cliente.</p></div>
+        </div>
+
         <div class="bench-close">
           <p class="why-motto reveal">A Marx tem os ativos. Falta a estrutura digital para explorá-los.</p>
-          <p class="reveal delay-1">Observações feitas nos sites públicos em 2 de dezembro de 2026, apenas sobre o que está visível neles. Não incluímos dados de tráfego, investimento em anúncios ou resultados comerciais dessas empresas, que não são públicos.</p>
+          <p class="reveal delay-1">Observações feitas nos sites públicos em 2 de dezembro de 2026, apenas sobre o que está visível neles. “Não observado” não significa que a empresa não tenha o recurso. Não incluímos dados de tráfego, investimento em anúncios ou resultados comerciais dessas empresas, que não são públicos.</p>
         </div>
       </div>
     </section>
 
+    <!-- ============ REDES ============ -->
+    <section class="section social" id="redes" aria-labelledby="redes-titulo">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="redes-titulo">Nas redes, a mesma obra responde a três perguntas.</h2>
+          <p class="reveal delay-1">Além dos sites, olhamos ações públicas da PATRIANI e da MVituzzo, com empreendimentos em São José dos Campos, e da Setpar, com lançamento em Caçapava. Dá para ver temas, formatos e reações. Investimento, visitas e vendas de cada rede são dados internos, por isso falamos do que vale testar, não de resultados.</p>
+        </div>
+        <div class="trio reveal">
+          <div><small>Instagram</small><strong>Como seria morar ali?</strong><p>O comprador quer enxergar a rotina no imóvel: onde a mesa cabe, o que se vê da varanda, como a cozinha encontra a sala.</p></div>
+          <div><small>LinkedIn</small><strong>Como a construtora trabalha?</strong><p>Parceiros, fornecedores e profissionais do setor querem entender as decisões por trás da obra.</p></div>
+          <div><small>YouTube</small><strong>Vale marcar a visita?</strong><p>Quem já demonstrou interesse quer conhecer o imóvel em profundidade antes de se deslocar.</p></div>
+        </div>
+
+        <div class="bench reveal" role="table" aria-label="Referências da região por rede e o que a Marx pode testar">
+          <div class="bench-head" role="row"><span role="columnheader">Rede e referência</span><span role="columnheader">O que a referência mostra</span><span role="columnheader">O que a Marx pode testar</span></div>
+          <div class="bench-row" role="row">
+            <div class="bench-name" role="cell"><small>Instagram</small><strong>PATRIANI</strong></div>
+            <div role="cell"><p>Para apresentar o Allure Vila Ema, em São José dos Campos, um casal visitou o empreendimento e mostrou os detalhes do projeto numa ação comercial no Instagram, em outubro de 2021. Uma pessoa percorrendo o imóvel mostra relações que uma foto isolada deixa em aberto.</p>
+              <div class="bench-links"><a href="https://www.ospaparazzi.com/coluna-social/sjc/construtora-patriani" target="_blank" rel="noopener">ospaparazzi.com <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+            <p class="bench-opp" role="cell"><span>Para a Marx</span>Uma visita guiada que responde a uma pergunta concreta, apresentada por quem já conhece as dúvidas do comprador, como um corretor da equipe.</p>
+          </div>
+          <div class="bench-row" role="row">
+            <div class="bench-name" role="cell"><small>LinkedIn</small><strong>MVituzzo</strong></div>
+            <div role="cell"><p>Na Construvale 2025, em São José dos Campos, apresentou a Casa do Futuro: explicou de onde veio a iniciativa, a construção fora do canteiro e onde os profissionais do setor poderiam conhecê-la. Um único projeto virou convite e conversa técnica.</p>
+              <div class="bench-links"><a href="https://pt.linkedin.com/posts/m-vituzzo-contrutora-e-incorporadora_m-vituzzo-apresenta-in%C3%A9dita-casa-do-futuro-activity-7382035539513749504-HJLG" target="_blank" rel="noopener">linkedin.com <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+            <p class="bench-opp" role="cell"><span>Para a Marx</span>Uma decisão de obra por publicação: a foto real, o desafio encontrado, a escolha da equipe e o que ela muda no projeto. Parceiros aparecem pelo problema que ajudaram a resolver.</p>
+          </div>
+          <div class="bench-row" role="row">
+            <div class="bench-name" role="cell"><small>YouTube</small><strong>PATRIANI e Setpar</strong></div>
+            <div role="cell"><p>A PATRIANI publica tours de apartamento decorado dos empreendimentos EPIC e Mirai, na Vila Ema. A Setpar anunciou o SetJardim Caçapava com um vídeo de breve lançamento, a referência mais próxima da Marx.</p>
+              <div class="bench-links"><a href="https://www.youtube.com/watch?v=Sxg2YMN6Fxk" target="_blank" rel="noopener">EPIC Vila Ema <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.youtube.com/watch?v=n50H2QhHO4c" target="_blank" rel="noopener">Mirai Vila Ema <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.youtube.com/watch?v=vZfkzchDHOE" target="_blank" rel="noopener">SetJardim Caçapava <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+            <p class="bench-opp" role="cell"><span>Para a Marx</span>Definir o uso do vídeo antes de produzir. Um filme de lançamento se mede pelo alcance na região; um tour que o corretor envia, por quantos interessados marcaram a visita depois de assistir.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal">O que testar primeiro no Instagram</h3>
+        <div class="tests reveal">
+          <div><strong>Visita guiada com uma pergunta</strong><p>“Como ficam sala e varanda com a mesa de jantar montada?” O percurso mostra a proporção real dos ambientes.</p><small><b>Como avaliar:</b> retenção do vídeo, mensagens sobre a unidade e pedidos de visita.</small></div>
+          <div><strong>Planta explicada em carrossel</strong><p>A entrada, a circulação e duas formas reais de usar o mesmo ambiente.</p><small><b>Como avaliar:</b> salvamentos, compartilhamentos e pedidos da planta completa.</small></div>
+          <div><strong>Evolução de obra com continuidade</strong><p>O mesmo ponto registrado nas duas visitas do mês, no chão e com drone, com o que avançou entre elas.</p><small><b>Como avaliar:</b> perguntas sobre a etapa e retorno de quem viu a atualização anterior.</small></div>
+          <div><strong>Localização pela ótica do morador</strong><p>O acesso real ao empreendimento e os pontos do bairro que os compradores perguntam na visita.</p><small><b>Como avaliar:</b> conversas sobre localização e agendamentos vindos do conteúdo.</small></div>
+        </div>
+        <p class="social-note reveal">Referências públicas consultadas em dezembro de 2026. Elas indicam o que já despertou atenção na região e merece teste; não atribuímos vendas ou resultados comerciais a nenhuma publicação.</p>
+      </div>
+    </section>
+
     <!-- ============ ECOSSISTEMA ============ -->
-    <section class="section" id="ecossistema" aria-labelledby="ecossistema-titulo">
+    <section class="section" id="ecossistema" aria-labelledby="ecossistema-titulo" style="padding-top: 0">
       <div class="container">
         <div class="intro-head">
           <h2 class="section-title reveal" id="ecossistema-titulo">Uma jornada comercial, do anúncio à chave.</h2>
@@ -850,8 +1107,8 @@
           <li class="reveal delay-2"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-6"/></svg></span><small>06</small><h3>Inteligência</h3><p>Análise dos resultados e otimização contínua.</p></li>
         </ol>
         <div class="two-proj reveal">
-          <a href="#proposta-01"><b>01</b><div><strong>Marketing, performance e IA</strong><span>Operação mensal + implantação do assistente</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
-          <a href="#proposta-02"><b>02</b><div><strong>Website, SEO e conversão</strong><span>Projeto único + SEO contínuo opcional</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a href="#proposta-01"><b>01</b><div><strong>Social media e tráfego · VS Social</strong><span>Mensalidade · 8 publicações no feed, 4 para anúncios e drone</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a href="#proposta-02"><b>02</b><div><strong>Website, IA e SEO · VS Experience</strong><span>Site com IA inclusa + serviços mensais opcionais</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
         </div>
       </div>
     </section>
@@ -861,148 +1118,136 @@
       <div class="container">
         <div class="prop-head">
           <div>
-            <span class="eyebrow reveal">Proposta 01</span>
-            <h2 class="section-title reveal" id="p1-titulo">Gestão integrada de marketing, performance e IA.</h2>
-            <p class="section-lead reveal delay-1">Uma operação contínua para fortalecer a marca, gerar oportunidades comerciais, produzir conteúdo estratégico e deixar o atendimento mais eficiente. Seis frentes, uma equipe, um planejamento.</p>
+            <span class="eyebrow reveal">Proposta 01 · VS Social</span>
+            <h2 class="section-title reveal" id="p1-titulo">Social media e tráfego pago, com uma função clara para cada publicação.</h2>
+            <p class="section-lead reveal delay-1">A VS Social planeja, produz e acompanha a comunicação da Marx. Uma atualização de obra dá segurança a quem acompanha o empreendimento, um conteúdo sobre a planta responde a uma dúvida recorrente e um anúncio usa essas mesmas informações para convidar a uma visita. Sete frentes, uma equipe, um planejamento.</p>
           </div>
           <div class="prop-price reveal delay-2">
             <span>Investimento mensal</span>
-            <strong class="num">R$ 5.900<em>/mês</em></strong>
-            <small>Honorários da VS Experience. A verba de mídia é paga direto às plataformas.</small>
+            <strong class="num">R$ 5.889<em>/mês</em></strong>
+            <small>Honorários da VS Social. A verba de mídia é paga direto às plataformas.</small>
           </div>
         </div>
 
         <div class="svc-list">
           <article class="svc reveal">
             <div>
-              <span class="svc-num">01 · Planejamento</span>
-              <h3>Planejamento estratégico de marketing</h3>
-              <div class="svc-price"><strong class="num">R$ 700</strong><span>/mês</span></div>
-              <p class="svc-intro">O mapa do mês: para quem falar, com que mensagem, em qual empreendimento e em que ordem.</p>
+              <span class="svc-num">01 · Estratégia</span>
+              <h3>Estratégia e análise da concorrência</h3>
+              <p class="svc-intro">O mapa do mês: o que a região já demonstra interesse em ver, o que os concorrentes estão fazendo e o que de fato ajuda o comprador da Marx a decidir.</p>
             </div>
             <ul class="plan-features">
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Análise de mercado e concorrência</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento estratégico mensal</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Análise mensal de uma amostra recorrente de concorrentes</li>
               <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Definição de públicos e jornadas de compra</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento de campanhas por empreendimento</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Desenvolvimento de estratégias comerciais</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Calendário editorial</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Posicionamento e comunicação da marca</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Identificação de oportunidades de crescimento</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Empreendimentos e argumentos prioritários de cada mês</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Mesma identidade no Instagram, LinkedIn, Google e WhatsApp Business</li>
             </ul>
           </article>
 
           <article class="svc reveal">
             <div>
-              <span class="svc-num">02 · Performance</span>
-              <h3>Gestão de tráfego pago</h3>
-              <div class="svc-price"><strong class="num">R$ 1.500</strong><span>/mês</span></div>
-              <p class="svc-intro">Meta Ads e Google Ads geridos com testes constantes, olhando não só o custo por lead, mas a qualidade de cada oportunidade.</p>
-              <p class="svc-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Este valor é a remuneração da VS pela gestão</strong> e já está dentro dos R$ 5.900. A verba dos anúncios é paga pela Marx direto à Meta e ao Google.</span></p>
-            </div>
-            <ul class="plan-features">
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Gestão de Meta Ads</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Gestão de Google Ads</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento e estruturação de campanhas</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Campanhas de reconhecimento e geração de leads</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Segmentação de públicos conforme as regras das plataformas</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Testes de criativos e abordagens comerciais</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Quatro criativos simultâneos em circulação ou rotação, conforme estratégia</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Remarketing, quando permitido</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Monitoramento e otimização dos investimentos</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Acompanhamento do custo por lead</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Configuração e monitoramento dos rastreadores aplicáveis</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Avaliação da qualidade das oportunidades comerciais</li>
-            </ul>
-          </article>
-
-          <article class="svc reveal">
-            <div>
-              <span class="svc-num">03 · Criação</span>
-              <h3>Social media, design e produção de criativos</h3>
-              <div class="svc-price"><strong class="num">R$ 1.400</strong><span>/mês</span></div>
-              <p class="svc-intro">Até oito criativos novos por mês, cerca de dois por semana, para alimentar anúncios e redes sem deixar a comunicação cansar.</p>
+              <span class="svc-num">02 · Planejamento</span>
+              <h3>Planejamento editorial, legendas e roteiros</h3>
+              <p class="svc-intro">Cada captação sai planejada: a pauta, o recorte de cada canal e a chamada para ação são definidos antes da visita.</p>
             </div>
             <div>
               <ul class="plan-features">
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Até oito novos criativos mensais</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Aproximadamente dois novos criativos por semana</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Peças estáticas, carrosséis e vídeos</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Design gráfico</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Copywriting publicitário</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Criação de roteiros</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Desenvolvimento de legendas</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Edição de vídeos comerciais</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Adaptação dos materiais para anúncios e redes sociais</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Programação e publicação dos conteúdos acordados</li>
-                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Gestão editorial da comunicação digital</li>
-              </ul>
-              <p class="svc-sub">Temas que os conteúdos podem explorar</p>
-              <ul class="factor-list">
-                <li>Diferenciais dos empreendimentos</li><li>Localização estratégica</li><li>Áreas de lazer</li><li>Plantas e ambientes</li><li>Qualidade construtiva</li><li>Condições comerciais aprovadas</li><li>Realização da casa própria</li><li>Depoimentos de compradores</li><li>Conteúdos educativos</li><li>Apresentação de imóveis</li>
+                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Calendário editorial mensal</li>
+                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pautas a partir das perguntas que o comercial mais ouviu</li>
+                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Roteiros das duas captações presenciais</li>
+                <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Legendas, chamadas e textos das publicações de tráfego</li>
               </ul>
             </div>
           </article>
 
           <article class="svc reveal">
             <div>
-              <span class="svc-num">04 · Audiovisual</span>
-              <h3>Captação audiovisual e acompanhamento de obras</h3>
-              <div class="svc-price"><strong class="num">R$ 1.400</strong><span>/mês</span></div>
-              <p class="svc-intro">Duas visitas por mês, a cada quinze dias. Cada deslocamento rende o vídeo de obra e ainda material extra para campanhas e redes.</p>
-              <p class="svc-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Os <strong>dois vídeos de atualização de obra são adicionais</strong> aos oito criativos mensais. As captações pressupõem acesso autorizado aos empreendimentos acordados em Caçapava.</span></p>
+              <span class="svc-num">03 · Audiovisual</span>
+              <h3>Duas captações presenciais de foto, vídeo e drone</h3>
+              <p class="svc-intro">Uma visita a cada quinze dias. A primeira apresenta o empreendimento e marca uma referência visual da obra; a segunda volta aos mesmos pontos para mostrar o que avançou, no chão e do alto.</p>
+              <p class="svc-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>As captações pressupõem <strong>acesso autorizado aos empreendimentos</strong> acordados em Caçapava. Os voos de drone seguem as regras da ANAC e do DECEA e dependem das condições do tempo.</span></p>
             </div>
             <ul class="plan-features">
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Duas visitas presenciais mensais aos empreendimentos</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Captação profissional de fotografias</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Captação de vídeos</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Registro da evolução das obras</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Dois vídeos mensais de atualização de obra</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Edição e finalização dos vídeos</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Registro dos diferenciais construtivos</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Captação complementar para campanhas publicitárias</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Banco de imagens próprio da construtora</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Duas captações presenciais por mês</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Fotografia e vídeo profissionais</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Imagens aéreas com drone nas duas visitas</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Evolução das obras registrada a partir dos mesmos pontos</li>
             </ul>
           </article>
 
           <article class="svc reveal">
             <div>
-              <span class="svc-num">05 · Atendimento</span>
-              <h3>Gestão do assistente inteligente de IA</h3>
-              <div class="svc-price"><strong class="num">R$ 600</strong><span>/mês</span></div>
-              <p class="svc-intro">Depois da implantação, o assistente precisa de cuidado: informação atualizada, respostas afinadas e encaminhamentos cada vez melhores.</p>
+              <span class="svc-num">04 · Criação</span>
+              <h3>Design e produção das 8 publicações para o feed</h3>
+              <p class="svc-intro">Quantidade fixa, formato flexível. Se a dúvida é a distribuição dos ambientes, um carrossel com a planta explica melhor; se é o estágio da obra, um vídeo gravado na visita.</p>
             </div>
             <ul class="plan-features">
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Monitoramento da solução</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atualização da base de conhecimento</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Aperfeiçoamento das respostas</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Ajustes na inteligência conversacional</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Otimização da qualificação dos leads</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Aperfeiçoamento dos fluxos de encaminhamento</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Suporte operacional</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Acompanhamento das integrações</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atualização das informações comerciais fornecidas pela Marx</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>8 publicações por mês para o feed</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Vídeos, fotos, artes ou carrosséis, conforme a pauta</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Design, edição e tratamento na identidade da Marx</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Adaptação para Instagram e LinkedIn</li>
             </ul>
           </article>
 
           <article class="svc reveal">
             <div>
-              <span class="svc-num">06 · Dados</span>
-              <h3>Inteligência de dados e relatórios</h3>
-              <div class="svc-price"><strong class="num">R$ 300</strong><span>/mês</span></div>
-              <p class="svc-intro">Um retrato claro do mês e uma conversa estratégica para decidir os próximos passos com base em números.</p>
+              <span class="svc-num">05 · Publicação</span>
+              <h3>Aprovação, agendamento e publicação</h3>
+              <p class="svc-intro">Um fluxo simples para a Marx revisar tudo antes de ir ao ar, sem perder o ritmo do calendário.</p>
             </div>
             <ul class="plan-features">
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Consolidação dos indicadores de marketing</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Análise de desempenho das campanhas</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Monitoramento dos investimentos publicitários</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Acompanhamento dos leads</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Avaliação das oportunidades qualificadas</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Relatório mensal de resultados</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Uma reunião estratégica mensal</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Recomendações de melhoria</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Envio para aprovação da Marx e ajustes da revisão</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Agendamento conforme o calendário editorial</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Publicação nos perfis acordados</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Histórico organizado das publicações</li>
             </ul>
           </article>
+
+          <article class="svc reveal">
+            <div>
+              <span class="svc-num">06 · Performance</span>
+              <h3>Gestão de Google Ads e Meta Ads</h3>
+              <p class="svc-intro">Anúncios no Google para quem já procura imóvel e no Instagram e no Facebook para despertar interesse no público regional. Inclui 4 publicações por mês feitas só para as campanhas.</p>
+              <p class="svc-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span><strong>A gestão já está na mensalidade da VS Social.</strong> A verba dos anúncios é paga pela Marx direto ao Google e à Meta.</span></p>
+            </div>
+            <ul class="plan-features">
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Google Ads em pesquisa e Meta Ads no Instagram e Facebook</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>4 publicações exclusivas para tráfego</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Teste de argumentos: planta, localização, obra e convite para visita</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Verba redistribuída pela qualidade dos contatos e pelo custo por visita</li>
+            </ul>
+          </article>
+
+          <article class="svc reveal">
+            <div>
+              <span class="svc-num">07 · Dados</span>
+              <h3>Relatório de desempenho e recomendações</h3>
+              <p class="svc-intro">O retrato do mês e o que fazer no próximo, cruzando os números das campanhas com o que aconteceu no atendimento.</p>
+            </div>
+            <ul class="plan-features">
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Investimento e resultados por canal</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Contatos qualificados, visitas agendadas e custo por visita</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Revisão mensal do benchmark de concorrentes</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Recomendações para o mês seguinte</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="drone is-dark reveal">
+          <div class="drone-copy">
+            <span class="drone-tag">Incluído na mensalidade</span>
+            <h3>Drone nas captações, sem mudar o investimento.</h3>
+            <p>As duas visitas do mês também registram os empreendimentos do alto. A gravação com drone já está dentro dos R$ 5.889.</p>
+            <ul class="drone-uses">
+              <li><strong>O conjunto inteiro</strong><span>Torres, lazer e implantação num único plano, como nenhuma foto do chão consegue mostrar.</span></li>
+              <li><strong>A obra vista do alto</strong><span>O mesmo ponto e a mesma altura a cada visita, para o avanço ficar evidente em segundos.</span></li>
+              <li><strong>O bairro de verdade</strong><span>Acessos, Dutra e serviços do entorno mostrados para quem ainda não conhece a região.</span></li>
+            </ul>
+          </div>
+          <figure class="drone-media">
+            <img src="img/cb-implantacao.webp" alt="Planta de implantação do Residencial Campo Bello, com as torres A, B e C e a área de lazer" width="1600" height="900" loading="lazy">
+            <figcaption>Implantação do Campo Bello, como aparece hoje no site. Com o drone, esta vista passa a ser real e atualizada a cada visita.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1035,10 +1280,10 @@
           <figure class="ad reveal delay-2">
             <div class="ad-frame">
               <div class="ad-top"><i><img src="img/logo-marx.webp" alt="" width="640" height="253"></i><div>marxconstrutora<small>Reels</small></div></div>
-              <div class="ad-video"><b>Obra · visita 02</b><div><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span><p>Espaço reservado para a captação real feita na visita quinzenal.</p></div></div>
+              <div class="ad-video"><b>Obra vista do alto · visita 02</b><div><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span><p>Espaço reservado para a captação real com drone feita na visita da quinzena.</p></div></div>
               <div class="ad-cta">Acompanhe a evolução<span>Assistir</span></div>
             </div>
-            <figcaption><strong>Vídeo de atualização de obra</strong>Um dos dois vídeos mensais, além dos oito criativos.</figcaption>
+            <figcaption><strong>Vídeo aéreo de evolução de obra</strong>Gravado com drone em uma das duas captações do mês.</figcaption>
           </figure>
         </div>
       </div>
@@ -1048,130 +1293,110 @@
     <section class="section plans-section" id="composicao" aria-labelledby="composicao-titulo" style="padding-top: 0">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title reveal" id="composicao-titulo">Seis frentes, um investimento mensal.</h2>
+          <h2 class="section-title reveal" id="composicao-titulo">Sete frentes, um investimento mensal.</h2>
           <p class="section-lead reveal delay-1">Os valores individuais mostram como o pacote integrado se compõe. Eles não são necessariamente os preços de cada serviço contratado separadamente.</p>
         </div>
         <div class="avg-panel reveal">
           <div class="avg-value">
-            <span>Investimento mensal total</span>
-            <strong class="num">R$ 5.900</strong>
-            <small>Honorários da VS Experience pela operação completa. Pagamento mensal antecipado, contrato inicial sugerido de seis meses.</small>
+            <span>Mensalidade VS Social</span>
+            <strong class="num">R$ 5.889</strong>
+            <small>Honorários da VS Social pela operação completa. Pagamento mensal antecipado, contrato inicial sugerido de seis meses.</small>
           </div>
           <div class="ledger" role="table" aria-label="Composição do investimento mensal">
-            <div class="ledger-row" role="row"><span role="cell">Planejamento estratégico de marketing</span><strong class="num" role="cell">R$ 700</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Gestão de tráfego pago</span><strong class="num" role="cell">R$ 1.500</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Social media, design e criativos</span><strong class="num" role="cell">R$ 1.400</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Captação audiovisual e atualização de obras</span><strong class="num" role="cell">R$ 1.400</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Gestão do assistente de IA</span><strong class="num" role="cell">R$ 600</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Inteligência de dados e relatórios</span><strong class="num" role="cell">R$ 300</strong></div>
-            <div class="ledger-row is-total" role="row"><span role="cell">Investimento mensal total</span><strong class="num" role="cell">R$ 5.900</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Estratégia e análise da concorrência</span><strong class="num" role="cell">R$ 689</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Planejamento editorial, legendas e roteiros</span><strong class="num" role="cell">R$ 489</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Duas captações presenciais de foto, vídeo e drone</span><strong class="num" role="cell">R$ 1.290</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Design e produção das 8 publicações para o feed</span><strong class="num" role="cell">R$ 1.590</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Aprovação, agendamento e publicação</span><strong class="num" role="cell">R$ 390</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Gestão de Google Ads e Meta Ads<small>inclui as 4 publicações exclusivas para tráfego</small></span><strong class="num" role="cell">R$ 1.189</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Relatório de desempenho e recomendações</span><strong class="num" role="cell">R$ 252</strong></div>
+            <div class="ledger-row is-total" role="row"><span role="cell">Mensalidade VS Social</span><strong class="num" role="cell">R$ 5.889</strong></div>
           </div>
         </div>
 
         <h3 class="sub-title reveal">O que a Marx recebe todo mês</h3>
         <div class="deliv reveal">
-          <div><strong class="num">Até 8</strong><span>novos criativos</span></div>
-          <div><strong class="num">4</strong><span>criativos simultâneos em circulação ou rotação</span></div>
-          <div><strong class="num">2</strong><span>captações presenciais nos empreendimentos</span></div>
-          <div><strong class="num">2</strong><span>vídeos adicionais de atualização de obra</span></div>
-          <div><strong class="num">1</strong><span>planejamento estratégico</span></div>
-          <div><strong>Contínua</strong><span>gestão de anúncios no Meta Ads e Google Ads</span></div>
-          <div><strong>Contínua</strong><span>gestão do assistente de IA</span></div>
-          <div><strong class="num">1</strong><span>relatório de desempenho</span></div>
-          <div><strong class="num">1</strong><span>reunião estratégica</span></div>
+          <div><strong class="num">8</strong><span>publicações para o feed</span></div>
+          <div><strong class="num">4</strong><span>publicações exclusivas para tráfego</span></div>
+          <div><strong class="num">2</strong><span>captações presenciais de foto, vídeo e drone</span></div>
+          <div><strong class="num">1</strong><span>planejamento editorial com roteiros</span></div>
+          <div><strong>Contínua</strong><span>gestão de Google Ads e Meta Ads</span></div>
+          <div><strong class="num">1</strong><span>revisão do benchmark de concorrentes</span></div>
+          <div><strong class="num">1</strong><span>relatório com recomendações para o mês seguinte</span></div>
+          <div><strong>Todas</strong><span>as publicações aprovadas pela Marx antes de ir ao ar</span></div>
+          <div><strong class="num">4</strong><span>canais com a mesma identidade: Instagram, LinkedIn, Google e WhatsApp</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ============ ASSISTENTE DE IA ============ -->
-    <section class="section anatomy" id="ia" data-spy="ia" aria-labelledby="ia-titulo">
+    <!-- ============ PRIMEIROS 30 DIAS ============ -->
+    <section class="section section-tight" id="primeiros-30-dias" aria-labelledby="trinta-titulo" style="padding-top: 0">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="trinta-titulo">Os primeiros 30 dias.</h2>
+          <p class="reveal delay-1">Como as entregas do primeiro mês colocam em prática o que o benchmark de redes indicou: cada captação tem o recorte de cada canal definido antes da visita, e o formato acompanha o assunto.</p>
+        </div>
+        <div class="bench is-two reveal" role="table" aria-label="Como as entregas são usadas no primeiro mês">
+          <div class="bench-head" role="row"><span role="columnheader">Entrega</span><span role="columnheader">Como executamos</span></div>
+          <div class="bench-row" role="row"><div class="bench-name" role="cell"><strong>8 publicações para o feed</strong></div><div role="cell"><p>Pautas distribuídas entre produto, evolução de obra, localização e decisões da equipe. A escolha entre foto, vídeo ou carrossel acompanha o material captado e as dúvidas do público.</p></div></div>
+          <div class="bench-row" role="row"><div class="bench-name" role="cell"><strong>4 publicações para tráfego</strong></div><div role="cell"><p>Quatro argumentos em teste: planta, localização, avanço da obra e convite para visita. Para descobrir qual funciona melhor, mantemos o mesmo empreendimento e condições comparáveis.</p></div></div>
+          <div class="bench-row" role="row"><div class="bench-name" role="cell"><strong>2 captações com drone</strong></div><div role="cell"><p>A primeira apresenta o empreendimento e registra uma referência visual da obra. A segunda volta aos mesmos pontos, documenta o avanço e responde às perguntas recebidas desde a primeira publicação. Nas duas, o drone repete o mesmo enquadramento aéreo para a comparação ficar evidente.</p></div></div>
+          <div class="bench-row" role="row"><div class="bench-name" role="cell"><strong>Revisão do benchmark</strong></div><div role="cell"><p>Acompanhamos uma amostra recorrente de concorrentes, registramos tema, formato, data e interação pública e comparamos publicações de idade semelhante, cruzando com os dados da Marx e o retorno do comercial.</p></div></div>
+        </div>
+
+        <div class="yt-opt reveal">
+          <div>
+            <span class="yt-tag">Opcional · YouTube</span>
+            <h3>Vídeos completos para quem já demonstrou interesse.</h3>
+            <p>Tour guiado pelo empreendimento, acompanhamento de obra, bairro e localização ou um vídeo institucional. Por vídeo, por empreendimento ou em série, aproveitando as visitas já programadas da VS Social.</p>
+          </div>
+          <strong>Sob orçamento</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTUDO DE MÍDIA ============ -->
+    <section class="section anatomy" id="midia" aria-labelledby="midia-titulo">
       <div class="container">
         <div class="anatomy-head">
           <div>
-            <span class="eyebrow reveal">Proposta 01 · Implantação</span>
-            <h2 class="section-title reveal" id="ia-titulo">Uma nova experiência de atendimento comercial.</h2>
+            <span class="eyebrow reveal">VS Social · Estudo de mídia</span>
+            <h2 class="section-title reveal" id="midia-titulo">Por que começar com R$ 3.000 por mês em anúncios.</h2>
           </div>
-          <p class="reveal delay-1">Hoje a Marx usa um atendimento automático baseado em respostas e fluxos predefinidos. A proposta é evoluir para um assistente que entende perguntas abertas, interpreta o contexto e identifica o que cada comprador procura.</p>
+          <p class="reveal delay-1">A pergunta que orienta a verba é uma só: quanto custa levar um comprador com interesse real em um empreendimento da Marx até uma visita? O primeiro mês responde com os números da própria construtora.</p>
         </div>
 
-        <div class="cmp reveal" role="table" aria-label="Chatbot convencional comparado ao assistente com IA">
-          <div class="cmp-head" role="row"><span role="columnheader">Chatbot convencional</span><span role="columnheader">Assistente com IA</span></div>
-          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Respostas predefinidas</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Respostas contextualizadas</span></p></div>
-          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Fluxos rígidos</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Conversação mais flexível</span></p></div>
-          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Dependência de menus</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Interpretação de linguagem natural</span></p></div>
-          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Qualificação limitada</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Qualificação contextualizada</span></p></div>
-          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Dificuldade com perguntas abertas</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Compreensão de diferentes perguntas</span></p></div>
-          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Atendimento pouco personalizado</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Atendimento adaptado ao interesse do comprador</span></p></div>
+        <div class="mstats reveal">
+          <div><strong class="num">594</strong><span>unidades vendidas no 1º trimestre de 2026 no recorte São José dos Campos, Taubaté e Caçapava.</span><a href="https://secovi.com.br/o-sonho-da-casa-propria-ganha-forca-e-vendas-pelo-minha-casa-minha-vida-disparam-no-vale-do-paraiba/" target="_blank" rel="noopener">Secovi-SP, julho de 2026</a></div>
+          <div><strong class="num">+159%</strong><span>sobre o mesmo período de 2025, com destaque para o Minha Casa, Minha Vida.</span><a href="https://secovi.com.br/o-sonho-da-casa-propria-ganha-forca-e-vendas-pelo-minha-casa-minha-vida-disparam-no-vale-do-paraiba/" target="_blank" rel="noopener">Secovi-SP, julho de 2026</a></div>
+          <div><strong class="num">25,18%</strong><span>dos leads do mercado imobiliário vieram do Google Ads, numa amostra de 199 empresas.</span><a href="https://leadster.com.br/panorama-de-geracao-de-leads-no-brasil-2025/conteudo/imoveis/" target="_blank" rel="noopener">Leadster, Panorama 2025</a></div>
         </div>
 
-        <div class="chat-layout">
-          <div class="chat-copy">
-            <span class="concept-tag reveal">Demonstração conceitual</span>
-            <h3 class="reveal" style="margin-top: 18px">Do “olá” ao especialista certo.</h3>
-            <p class="reveal delay-1">Uma conversa simulada para mostrar o comportamento esperado: acolher, entender o momento do comprador e conduzir ao próximo passo, sem prometer o que só a equipe comercial pode confirmar.</p>
-            <ul class="guard reveal delay-2">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Trabalha apenas com informações oficiais fornecidas pela Marx.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Não inventa preços, disponibilidade, condições comerciais ou aprovação de financiamento.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Transfere para atendimento humano quando o assunto pede um corretor.</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Continua precisando de supervisão e de informações sempre atualizadas.</li>
-            </ul>
-          </div>
-          <div class="reveal delay-1">
-            <div class="wa chat" id="chatDemo" role="img" aria-label="Demonstração conceitual de conversa entre um cliente e o assistente da Marx no WhatsApp">
-              <div class="wa-screen">
-                <div class="wa-head"><span class="wa-avatar"><img src="img/logo-marx.webp" alt="" width="640" height="253"></span><div><strong>Marx Construtora</strong><small>Assistente · online</small></div></div>
-                <div class="wa-body" aria-hidden="true">
-                  <span class="wa-day">Hoje</span>
-                  <div class="msg is-me" style="--i:0">Olá! Gostaria de conhecer os apartamentos da Marx em Caçapava.<time>19:42</time></div>
-                  <div class="msg" style="--i:1">Olá! Que bom receber seu contato. Posso ajudar você a conhecer nossos empreendimentos. Está buscando seu primeiro imóvel, um imóvel para sua família ou uma oportunidade de investimento?<time>19:42</time></div>
-                  <div class="msg is-me" style="--i:2">Meu primeiro apartamento.<time>19:43</time></div>
-                  <div class="msg" style="--i:3">Entendi! Você gostaria de conhecer as opções disponíveis ou conversar com nossa equipe sobre possibilidades de financiamento?<time>19:43</time></div>
-                  <div class="msg is-me" style="--i:4">Quero conhecer as opções disponíveis.<time>19:43</time></div>
-                  <div class="msg" style="--i:5">Perfeito! Vou ajudar você a encontrar as informações mais adequadas e, caso deseje, encaminhar seu atendimento para um de nossos especialistas.<time>19:44</time></div>
-                  <div class="msg is-tag" style="--i:6">Perfil registrado · primeiro imóvel · pronto para o corretor</div>
-                </div>
-              </div>
-            </div>
-            <p class="chat-note">Demonstração conceitual da solução proposta · fora do horário comercial</p>
-          </div>
+        <div class="bench reveal" role="table" aria-label="Distribuição inicial da verba de mídia">
+          <div class="bench-head" role="row"><span role="columnheader">Canal</span><span role="columnheader">O que a campanha ajuda a responder</span><span role="columnheader">Verba inicial</span></div>
+          <div class="bench-row" role="row"><div class="bench-name" role="cell"><strong>Google Ads</strong><small>Pesquisa</small></div><div role="cell"><p>Quais buscas por tipo de imóvel, bairro ou empreendimento levam pessoas a consultar disponibilidade ou agendar uma visita?</p></div><p class="bench-opp" role="cell"><span>Verba inicial</span>R$ 1.800 · 60%</p></div>
+          <div class="bench-row" role="row"><div class="bench-name" role="cell"><strong>Meta Ads</strong><small>Instagram e Facebook</small></div><div role="cell"><p>Qual argumento gera conversas com potencial de visita no público regional: localização, planta, evolução da obra ou condição comercial?</p></div><p class="bench-opp" role="cell"><span>Verba inicial</span>R$ 1.200 · 40%</p></div>
+          <div class="bench-row" role="row"><div class="bench-name" role="cell"><strong>Total</strong><small>Primeiros 30 dias</small></div><div role="cell"><p>Cerca de R$ 100 por dia, em média, para testar os dois canais e comparar os resultados comerciais.</p></div><p class="bench-opp" role="cell"><span>Verba inicial</span>R$ 3.000</p></div>
         </div>
 
-        <h3 class="sub-title reveal">Funcionalidades previstas</h3>
-        <ul class="feat-grid">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atendimento inicial automatizado</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Identificação do empreendimento de interesse</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Apresentação de informações comerciais autorizadas</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Respostas às dúvidas frequentes</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Apresentação dos diferenciais dos imóveis</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Identificação das necessidades do comprador</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Coleta das informações necessárias ao atendimento</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Qualificação dos potenciais compradores</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Encaminhamento para corretores e equipe comercial</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Transferência para atendimento humano</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Organização das informações coletadas</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Possibilidade de atendimento fora do horário comercial</li>
-        </ul>
-
-        <div class="avg-panel reveal">
-          <div class="avg-value">
-            <span>Implantação do assistente · pagamento único</span>
-            <strong class="num">R$ 3.500</strong>
-            <div class="split-pay">
-              <div><span>50% na aprovação</span><strong class="num">R$ 1.750</strong></div>
-              <div><span>50% na entrega</span><strong class="num">R$ 1.750</strong></div>
-            </div>
+        <div class="calc">
+          <div class="reveal">
+            <h3>Por onde começar</h3>
+            <p>Caçapava é o ponto de partida para os empreendimentos da cidade. São José dos Campos e Taubaté entram como cidades de origem a testar. Se o comercial já recebe compradores de uma delas, essa informação define onde começar; se uma cidade trouxer muitas mensagens e poucas visitas, a verba vai para onde a oportunidade for melhor.</p>
+            <p>A cada mês revisamos empreendimentos prioritários, cidades de origem, argumentos dos concorrentes, formatos com melhor resposta e a capacidade de atendimento da equipe. A recomendação pode ser manter os R$ 3.000, redistribuir a verba ou ampliar aos poucos, até R$ 5.000 por mês, sempre com aprovação da Marx.</p>
           </div>
-          <div class="ledger" role="table" aria-label="Etapas da implantação do assistente">
-            <div class="ledger-row" role="row"><span role="cell">Levantamento de requisitos e arquitetura da solução</span><strong class="num" role="cell">R$ 500</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Construção da base de conhecimento</span><strong class="num" role="cell">R$ 700</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Configuração do agente inteligente</span><strong class="num" role="cell">R$ 1.000</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Integrações comerciais compatíveis</span><strong class="num" role="cell">R$ 800</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Testes, treinamento e implantação</span><strong class="num" role="cell">R$ 500</strong></div>
-            <div class="ledger-row is-total" role="row"><span role="cell">Investimento total</span><strong class="num" role="cell">R$ 3.500</strong></div>
+          <div class="calc-ex reveal delay-1">
+            <small>Exemplo ilustrativo do cálculo</small>
+            <dl>
+              <div><dt>Verba consumida por um canal</dt><dd>R$ 1.200</dd></div>
+              <div><dt>Visitas agendadas</dt><dd>6</dd></div>
+              <div><dt>Custo por agendamento</dt><dd>R$ 200</dd></div>
+              <div><dt>Visitas realizadas</dt><dd>3</dd></div>
+              <div><dt>Custo por visita realizada</dt><dd>R$ 400</dd></div>
+            </dl>
+            <p>A diferença indica a próxima ação: melhorar a confirmação das visitas, deixar a faixa de preço mais clara no anúncio ou reforçar a campanha que trouxe os compradores mais aderentes. Os números reais da Marx substituem este exemplo a partir do primeiro mês.</p>
           </div>
         </div>
-        <p class="fine">Custos de APIs, WhatsApp, modelos de inteligência artificial, CRM e plataformas externas não estão incluídos. As integrações definitivas dependem da avaliação técnica das ferramentas que a Marx usa hoje. A gestão mensal de R$ 600 começa a valer depois da implantação.</p>
-        <p class="combo-note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Implantada junto com o novo website, a IA sai por R$ 2.800.</strong> A base de conhecimento é construída a partir do mesmo conteúdo do site, e essa etapa (R$ 700) deixa de ser cobrada. <a href="#implantacao-conjunta">Ver a condição</a></span></p>
       </div>
     </section>
 
@@ -1180,14 +1405,14 @@
       <div class="container">
         <div class="prop-head">
           <div>
-            <span class="eyebrow reveal">Proposta 02</span>
+            <span class="eyebrow reveal">Proposta 02 · VS Experience</span>
             <h2 class="section-title reveal" id="p2-titulo">O próximo empreendimento da Marx é digital.</h2>
-            <p class="section-lead reveal delay-1">Mais do que uma reforma visual: um website que funciona como plataforma de autoridade institucional, vitrine dos empreendimentos e geração de oportunidades, preparado para o Google, para as campanhas e para os próximos lançamentos.</p>
+            <p class="section-lead reveal delay-1">Mais do que uma reforma visual: um website que funciona como plataforma de autoridade institucional, vitrine dos empreendimentos e geração de oportunidades, preparado para o Google, para as campanhas e para os próximos lançamentos. O site já nasce com o assistente de IA que atende no WhatsApp, incluso no investimento.</p>
           </div>
           <div class="prop-price reveal delay-2">
             <span>Investimento</span>
-            <strong class="num">R$ 3.150</strong>
-            <small>Pagamento único · prazo estimado de 30 a 45 dias úteis.</small>
+            <strong class="num">R$ 4.000</strong>
+            <small>Pagamento único, com o assistente de IA incluso · prazo estimado de 30 a 45 dias úteis.</small>
           </div>
         </div>
 
@@ -1328,12 +1553,8 @@
 
         <div class="avg-panel reveal" style="margin-top: clamp(56px, 7vw, 88px)">
           <div class="avg-value">
-            <span>Reformulação do website · pagamento único</span>
-            <strong class="num">R$ 3.150</strong>
-            <div class="split-pay">
-              <div><span>50% na aprovação</span><strong class="num">R$ 1.575</strong></div>
-              <div><span>50% na entrega</span><strong class="num">R$ 1.575</strong></div>
-            </div>
+            <span>Website com assistente de IA · pagamento único</span>
+            <strong class="num">R$ 4.000</strong>
             <small>Prazo estimado de 30 a 45 dias úteis, condicionado ao recebimento de materiais, acessos e aprovações. Suporte corretivo por 30 dias após a publicação.</small>
           </div>
           <div class="ledger" role="table" aria-label="Composição do investimento no website">
@@ -1342,14 +1563,124 @@
             <div class="ledger-row" role="row"><span role="cell">Desenvolvimento e painel administrativo</span><strong class="num" role="cell">R$ 1.150</strong></div>
             <div class="ledger-row" role="row"><span role="cell">SEO técnico, performance e migração</span><strong class="num" role="cell">R$ 600</strong></div>
             <div class="ledger-row" role="row"><span role="cell">Integrações, rastreamento e publicação</span><strong class="num" role="cell">R$ 300</strong></div>
-            <div class="ledger-row is-total" role="row"><span role="cell">Investimento total</span><strong class="num" role="cell">R$ 3.150</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Implantação do assistente de IA no WhatsApp<small>detalhada na seção do assistente</small></span><strong class="num" role="cell">R$ 850</strong></div>
+            <div class="ledger-row is-total" role="row"><span role="cell">Investimento total</span><strong class="num" role="cell">R$ 4.000</strong></div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ============ ASSISTENTE DE IA ============ -->
+    <section class="section anatomy" id="ia" data-spy="ia" aria-labelledby="ia-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <div>
+            <span class="eyebrow reveal">VS Experience · Automação</span>
+            <h2 class="section-title reveal" id="ia-titulo">Uma nova experiência de atendimento comercial.</h2>
+          </div>
+          <p class="reveal delay-1">Hoje a Marx usa um atendimento automático baseado em respostas e fluxos predefinidos. A proposta é evoluir para um assistente que entende perguntas abertas, interpreta o contexto e identifica o que cada comprador procura.</p>
+        </div>
+
+        <div class="cmp reveal" role="table" aria-label="Chatbot convencional comparado ao assistente com IA">
+          <div class="cmp-head" role="row"><span role="columnheader">Chatbot convencional</span><span role="columnheader">Assistente com IA</span></div>
+          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Respostas predefinidas</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Respostas contextualizadas</span></p></div>
+          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Fluxos rígidos</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Conversação mais flexível</span></p></div>
+          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Dependência de menus</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Interpretação de linguagem natural</span></p></div>
+          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Qualificação limitada</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Qualificação contextualizada</span></p></div>
+          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Dificuldade com perguntas abertas</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Compreensão de diferentes perguntas</span></p></div>
+          <div class="cmp-row" role="row"><p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="cmp-k">Convencional</b>Atendimento pouco personalizado</span></p><p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="cmp-k">Com IA</b>Atendimento adaptado ao interesse do comprador</span></p></div>
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-copy">
+            <span class="concept-tag reveal">Demonstração conceitual</span>
+            <h3 class="reveal" style="margin-top: 18px">Do “olá” ao especialista certo.</h3>
+            <p class="reveal delay-1">Uma conversa simulada para mostrar o comportamento esperado: acolher, entender o momento do comprador e conduzir ao próximo passo, sem prometer o que só a equipe comercial pode confirmar.</p>
+            <ul class="guard reveal delay-2">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Trabalha apenas com informações oficiais fornecidas pela Marx.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Não inventa preços, disponibilidade, condições comerciais ou aprovação de financiamento.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Transfere para atendimento humano quando o assunto pede um corretor.</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Continua precisando de supervisão e de informações sempre atualizadas.</li>
+            </ul>
+          </div>
+          <div class="reveal delay-1">
+            <div class="wa chat" id="chatDemo" role="img" aria-label="Demonstração conceitual de conversa entre um cliente e o assistente da Marx no WhatsApp">
+              <div class="wa-screen">
+                <div class="wa-head"><span class="wa-avatar"><img src="img/logo-marx.webp" alt="" width="640" height="253"></span><div><strong>Marx Construtora</strong><small>Assistente · online</small></div></div>
+                <div class="wa-body" aria-hidden="true">
+                  <span class="wa-day">Hoje</span>
+                  <div class="msg is-me" style="--i:0">Olá! Gostaria de conhecer os apartamentos da Marx em Caçapava.<time>19:42</time></div>
+                  <div class="msg" style="--i:1">Olá! Que bom receber seu contato. Posso ajudar você a conhecer nossos empreendimentos. Está buscando seu primeiro imóvel, um imóvel para sua família ou uma oportunidade de investimento?<time>19:42</time></div>
+                  <div class="msg is-me" style="--i:2">Meu primeiro apartamento.<time>19:43</time></div>
+                  <div class="msg" style="--i:3">Entendi! Você gostaria de conhecer as opções disponíveis ou conversar com nossa equipe sobre possibilidades de financiamento?<time>19:43</time></div>
+                  <div class="msg is-me" style="--i:4">Quero conhecer as opções disponíveis.<time>19:43</time></div>
+                  <div class="msg" style="--i:5">Perfeito! Vou ajudar você a encontrar as informações mais adequadas e, caso deseje, encaminhar seu atendimento para um de nossos especialistas.<time>19:44</time></div>
+                  <div class="msg is-tag" style="--i:6">Perfil registrado · primeiro imóvel · pronto para o corretor</div>
+                </div>
+              </div>
+            </div>
+            <p class="chat-note">Demonstração conceitual da solução proposta · fora do horário comercial</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal">Funcionalidades previstas</h3>
+        <ul class="feat-grid">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atendimento inicial automatizado</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Identificação do empreendimento de interesse</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Apresentação de informações comerciais autorizadas</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Respostas às dúvidas frequentes</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Apresentação dos diferenciais dos imóveis</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Identificação das necessidades do comprador</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Coleta das informações necessárias ao atendimento</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Qualificação dos potenciais compradores</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Encaminhamento para corretores e equipe comercial</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Transferência para atendimento humano</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Organização das informações coletadas</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Possibilidade de atendimento fora do horário comercial</li>
+        </ul>
+
+        <div class="avg-panel reveal">
+          <div class="avg-value">
+            <span>Implantação do assistente</span>
+            <strong class="is-word">Incluso no website</strong>
+            <small>Faz parte da reformulação do website, sem custo adicional de implantação.</small>
+          </div>
+          <div class="ledger" role="table" aria-label="Etapas da implantação do assistente">
+            <div class="ledger-row" role="row"><span role="cell">Levantamento de requisitos e arquitetura da solução</span><strong class="num" role="cell">01</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Base de conhecimento, a partir do conteúdo do novo site</span><strong class="num" role="cell">02</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Configuração do agente inteligente</span><strong class="num" role="cell">03</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Integrações comerciais compatíveis</span><strong class="num" role="cell">04</strong></div>
+            <div class="ledger-row" role="row"><span role="cell">Testes, treinamento e implantação</span><strong class="num" role="cell">05</strong></div>
+            <div class="ledger-row is-total" role="row"><span role="cell">Implantação no website</span><strong role="cell">Inclusa</strong></div>
+          </div>
+        </div>
+        <p class="combo-note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Provavelmente haverá investimentos externos.</strong> Para funcionar, o assistente usa serviços de terceiros, pagos pela Marx direto aos fornecedores e conforme o uso: o modelo de inteligência artificial, a API oficial do WhatsApp e, se houver, o CRM. Os valores dependem do volume de conversas e são estimados na avaliação técnica, antes da implantação. A gestão contínua do assistente é opcional e começa depois dela.</span></p>
+
+        <div class="ia-care reveal">
+          <div>
+            <span class="ia-care-tag">Opcional</span>
+            <h3>Gestão contínua do assistente</h3>
+            <p>Depois da implantação, o assistente precisa de cuidado: informação atualizada, respostas afinadas e encaminhamentos cada vez melhores.</p>
+            <strong class="num">R$ 600<em>/mês</em></strong>
+            <small>VS Experience · começa depois da implantação</small>
+          </div>
+          <ul class="feat-grid">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Monitoramento da solução</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atualização da base de conhecimento</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Aperfeiçoamento das respostas</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Ajustes na inteligência conversacional</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Otimização da qualificação dos leads</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Aperfeiçoamento dos fluxos de encaminhamento</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Suporte operacional</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Acompanhamento das integrações</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atualização das informações comerciais fornecidas pela Marx</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SEO CONTÍNUO (OPCIONAL) ============ -->
-    <section class="section section-tight" id="seo-continuo" aria-labelledby="seo-continuo-titulo" style="padding-top: 0">
+    <section class="section section-tight" id="seo-continuo" aria-labelledby="seo-continuo-titulo">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title reveal" id="seo-continuo-titulo">Serviço opcional: SEO contínuo.</h2>
@@ -1388,131 +1719,48 @@
       </div>
     </section>
 
-    <!-- ============ LADO A LADO ============ -->
-    <section class="section" id="lado-a-lado" aria-labelledby="lado-titulo" style="padding-top: 0">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title reveal" id="lado-titulo">As duas propostas, lado a lado.</h2>
-          <p class="section-lead reveal delay-1">Independentes e complementares: podem começar juntas ou em momentos diferentes.</p>
-        </div>
-        <div class="plans-grid is-two">
-          <article class="plan is-common reveal">
-            <span class="plan-label">Proposta 01</span>
-            <h3>Marketing integrado</h3>
-            <p class="plan-intro">Operação mensal de marca, aquisição, conteúdo, atendimento e dados.</p>
-            <ul class="plan-features">
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento estratégico</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Gestão de tráfego pago</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Social media</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Design e criativos</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Captação audiovisual</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atualizações quinzenais de obras</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Gestão do assistente de IA</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Inteligência de dados</li>
-            </ul>
-            <div class="plan-bottom">
-              <span>Investimento</span>
-              <strong class="plan-price num">R$ 5.900<em> /mês</em></strong>
-              <p class="plan-extra"><span>Implantação da IA</span><strong>R$ 3.500 · R$ 2.800 com o site</strong></p>
-            </div>
-          </article>
-          <article class="plan reveal delay-1">
-            <span class="plan-label">Proposta 02</span>
-            <h3>Website e SEO</h3>
-            <p class="plan-intro">Projeto único de nova plataforma digital, preparada para busca orgânica e conversão.</p>
-            <ul class="plan-features">
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Diagnóstico e arquitetura</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>UI/UX Design</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Copywriting estratégico</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Desenvolvimento web</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Catálogo de empreendimentos</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>SEO técnico e local</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Otimização de performance</li>
-              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Integrações e rastreamento</li>
-            </ul>
-            <div class="plan-bottom">
-              <span>Investimento</span>
-              <strong class="plan-price num">R$ 3.150<em> pagamento único</em></strong>
-              <p class="plan-extra"><span>SEO contínuo opcional</span><strong>R$ 1.200/mês</strong></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ INVESTIMENTO ============ -->
     <section class="section" id="investimento" data-spy="investimento" aria-labelledby="investimento-titulo" style="padding-top: 0">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title reveal" id="investimento-titulo">Resumo dos investimentos.</h2>
-          <p class="section-lead reveal delay-1">Cada item aparece separado, para ficar claro o que é remuneração da VS Experience, o que é projeto de implantação e o que é verba de mídia paga direto às plataformas.</p>
+          <p class="section-lead reveal delay-1">Cada item aparece separado, para ficar claro o que é mensalidade da VS Social, o que são projetos e serviços da VS Experience e o que é verba de mídia paga direto às plataformas.</p>
         </div>
 
         <div class="sum reveal" role="table" aria-label="Resumo dos investimentos">
           <div class="sum-head" role="row"><span role="columnheader">Serviço</span><span role="columnheader">Investimento</span><span role="columnheader">Modalidade</span></div>
-          <div class="sum-row" role="row"><span role="cell">Gestão integrada de marketing</span><strong class="num" role="cell">R$ 5.900</strong><em role="cell">Mensal</em></div>
-          <div class="sum-row" role="row"><span role="cell">Implantação do assistente de IA</span><strong class="num" role="cell">R$ 3.500</strong><em role="cell">Único</em></div>
-          <div class="sum-row" role="row"><span role="cell">Reformulação do website</span><strong class="num" role="cell">R$ 3.150</strong><em role="cell">Único</em></div>
-          <div class="sum-row" role="row"><span role="cell">Website + assistente de IA em implantação conjunta</span><strong class="num" role="cell">R$ 5.950</strong><em role="cell">Único · condição especial</em></div>
+          <div class="sum-row" role="row"><span role="cell">Social media e tráfego · VS Social</span><strong class="num" role="cell">R$ 5.889</strong><em role="cell">Mensal</em></div>
+          <div class="sum-row" role="row"><span role="cell">Produção para YouTube · VS Social</span><strong role="cell">Sob orçamento</strong><em role="cell">Opcional</em></div>
+          <div class="sum-row" role="row"><span role="cell">Website com assistente de IA · VS Experience</span><strong class="num" role="cell">R$ 4.000</strong><em role="cell">Único</em></div>
+          <div class="sum-row" role="row"><span role="cell">Gestão contínua do assistente de IA</span><strong class="num" role="cell">R$ 600</strong><em role="cell">Mensal e opcional</em></div>
           <div class="sum-row" role="row"><span role="cell">SEO contínuo</span><strong class="num" role="cell">R$ 1.200</strong><em role="cell">Mensal e opcional</em></div>
           <div class="sum-row is-media" role="row"><span role="cell">Verba publicitária sugerida · paga às plataformas</span><strong class="num" role="cell">R$ 3.000 a R$ 5.000</strong><em role="cell">Mensal</em></div>
+          <div class="sum-row is-bonus" role="row"><span role="cell">Consultoria de engenharia de processos · Lauany Toledo</span><strong role="cell"><s class="num">R$ 5.200</s> Bônus</strong><em role="cell">VS Social + website</em></div>
         </div>
+
+        <p class="combo-note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Bônus na contratação conjunta.</strong> Fechando a VS Social e o novo website, a consultoria de engenharia de processos conduzida por Lauany Toledo, que sai avulsa por R$ 5.200, entra sem custo adicional. <a href="#consultoria">Veja como funciona</a>.</span></p>
 
         <div class="equation" role="group" aria-label="Honorários mais verba de mídia resultam no investimento mensal consolidado">
           <div class="eq is-fee is-carmim reveal">
-            <small>Honorários da VS Experience</small>
-            <strong class="num">R$ 5.900<em> /mês</em></strong>
-            <p>Planejamento, operação e otimização. Já inclui a gestão profissional de tráfego pago (R$ 1.500) em Meta Ads e Google Ads.</p>
+            <small>Mensalidade da VS Social</small>
+            <strong class="num">R$ 5.889<em> /mês</em></strong>
+            <p>Estratégia, conteúdo, captações com drone e gestão de Google Ads e Meta Ads, com as 4 publicações exclusivas para tráfego.</p>
           </div>
           <span class="eq-op" aria-hidden="true">+</span>
           <div class="eq is-media reveal delay-1">
             <small>Investimento em mídia paga</small>
             <strong class="num">R$ 3.000 a 5.000<em> /mês</em></strong>
-            <p>Sugestão inicial, paga pela Marx diretamente à Meta e ao Google. Não é remuneração da VS e pode ser ajustada conforme objetivos, disponibilidade e desempenho.</p>
+            <p>Paga pela Marx diretamente ao Google e à Meta, conforme o estudo de mídia. Não é remuneração da VS Social.</p>
           </div>
           <span class="eq-op" aria-hidden="true">=</span>
           <div class="eq is-total is-dark reveal delay-2">
             <small>Investimento mensal consolidado</small>
-            <strong class="num">R$ 8.900 a 10.900<em> /mês</em></strong>
-            <p>Honorários somados à verba de mídia. Implantação da IA, website e SEO contínuo ficam à parte.</p>
+            <strong class="num">R$ 8.889 a 10.889<em> /mês</em></strong>
+            <p>Mensalidade somada à verba de mídia. Website com IA, SEO e YouTube ficam à parte.</p>
           </div>
         </div>
 
-        <h3 class="sub-title reveal" id="implantacao-conjunta">Contratação integrada</h3>
-        <div class="avg-panel reveal">
-          <div class="avg-value">
-            <span>Website + assistente de IA</span>
-            <span class="combo-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Implantação conjunta</span>
-            <span class="was">de <s aria-label="Valor separado: R$ 6.650">R$ 6.650</s></span>
-            <strong class="num">R$ 5.950</strong>
-            <small>R$ 700 a menos: a base de conhecimento da IA nasce do conteúdo produzido para o novo site, e essa etapa deixa de ser cobrada.</small>
-          </div>
-          <div class="pay-opts" role="list" aria-label="Como fica cada projeto na implantação conjunta">
-            <div class="pay-opt" role="listitem">
-              <b>Projeto 01</b>
-              <h3>Reformulação do website</h3>
-              <strong class="num">R$ 3.150</strong>
-              <p>R$ 1.575 na aprovação e R$ 1.575 na entrega do site.</p>
-            </div>
-            <div class="pay-opt" role="listitem">
-              <b>Projeto 02</b>
-              <h3>Assistente de IA</h3>
-              <strong class="num"><s>R$ 3.500</s>R$ 2.800</strong>
-              <p>R$ 1.400 na aprovação e R$ 1.400 na entrega do assistente. Entregas e pagamentos seguem separados: um projeto não trava o outro.</p>
-            </div>
-            <div class="pay-opt" role="listitem">
-              <b>Condição</b>
-              <h3>Junto com a gestão integrada</h3>
-              <strong>Até 18/12</strong>
-              <p>Válida com a contratação da gestão integrada de marketing (Proposta 01), que mantém o assistente atualizado, e aprovação até 18 de dezembro de 2026.</p>
-            </div>
-          </div>
-        </div>
-        <div class="integrated is-two reveal">
-          <div><span>Investimento mensal em serviços</span><strong class="num">R$ 5.900<em> /mês</em></strong><p>Toda a operação de marketing integrada.</p></div>
-          <div><span>Mensal com SEO contínuo</span><strong class="num">R$ 7.100<em> /mês</em></strong><p>Caso a Marx também contrate o serviço complementar de SEO.</p></div>
-        </div>
-        <p class="fine">A verba publicitária é paga diretamente às plataformas e não representa remuneração da VS Experience.</p>
+        <p class="fine">A verba publicitária é paga diretamente às plataformas e não representa remuneração da VS Social nem da VS Experience.</p>
       </div>
     </section>
 
@@ -1524,7 +1772,7 @@
           <p class="section-lead reveal delay-1">Quatro fases, da imersão à evolução contínua. As primeiras semanas organizam a casa; depois, a operação roda e melhora a cada ciclo.</p>
           <div class="process-total reveal delay-2">
             <strong>6</strong>
-            <span>meses de contrato inicial sugerido para a gestão integrada de marketing.</span>
+            <span>meses de contrato inicial sugerido para a VS Social.</span>
           </div>
         </div>
         <ol class="process-list">
@@ -1552,7 +1800,7 @@
               <span class="step-time">Fase 03</span>
               <h3>Operação</h3>
               <p>Execução das campanhas, produção contínua de conteúdo, captações quinzenais, acompanhamento dos leads e otimização dos investimentos.</p>
-              <p class="step-deliverable"><strong>Ritmo:</strong> dois criativos por semana e uma visita a cada quinze dias.</p>
+              <p class="step-deliverable"><strong>Ritmo:</strong> 12 publicações por mês, 8 no feed e 4 para anúncios, e uma captação com drone a cada quinze dias.</p>
             </div>
           </li>
           <li class="process-step">
@@ -1561,28 +1809,22 @@
               <span class="step-time">Fase 04</span>
               <h3>Evolução</h3>
               <p>Análise dos resultados, aperfeiçoamento das campanhas, melhoria do atendimento, novas oportunidades e evolução da estratégia digital.</p>
-              <p class="step-deliverable"><strong>Entrega:</strong> relatório e reunião estratégica todo mês.</p>
+              <p class="step-deliverable"><strong>Entrega:</strong> relatório com recomendações e revisão do benchmark todo mês.</p>
             </div>
           </li>
         </ol>
       </div>
-    </section>
-
-    <!-- ============ INDICADORES ============ -->
-    <section class="section section-tight" id="indicadores" aria-labelledby="indicadores-titulo" style="padding-top: 0">
       <div class="container">
-        <div class="intro-head">
-          <h2 class="section-title reveal" id="indicadores-titulo">O que vamos medir.</h2>
-          <p class="reveal delay-1">As metas numéricas são definidas depois do diagnóstico inicial e do levantamento do histórico. Por isso não apresentamos aqui estimativas de vendas, leads ou retorno.</p>
-        </div>
+        <h3 class="sub-title reveal">O que vamos medir</h3>
+        <p class="kpi-lead reveal">As metas numéricas são definidas depois do diagnóstico inicial e do levantamento do histórico. Por isso não apresentamos aqui estimativas de vendas, leads ou retorno.</p>
         <div class="kpis">
           <div class="reveal">
             <h3>Mídia e marca</h3><p>Eficiência da aquisição</p>
-            <ul><li>Alcance e reconhecimento da marca<i aria-hidden="true"></i></li><li>Custo por lead<i aria-hidden="true"></i></li><li>Custo por lead qualificado<i aria-hidden="true"></i></li><li>Taxa de qualificação<i aria-hidden="true"></i></li></ul>
+            <ul><li>Alcance e reconhecimento da marca<i aria-hidden="true"></i></li><li>Custo por lead<i aria-hidden="true"></i></li><li>Custo por lead qualificado<i aria-hidden="true"></i></li><li>Taxa de qualificação<i aria-hidden="true"></i></li><li>Retenção, salvamentos e mensagens no feed<i aria-hidden="true"></i></li></ul>
           </div>
           <div class="reveal delay-1">
             <h3>Comercial</h3><p>Da conversa à venda</p>
-            <ul><li>Tempo até o primeiro atendimento<i aria-hidden="true"></i></li><li>Visitas agendadas<i aria-hidden="true"></i></li><li>Visitas realizadas<i aria-hidden="true"></i></li><li>Propostas comerciais<i aria-hidden="true"></i></li><li>Vendas atribuídas, quando mensuráveis<i aria-hidden="true"></i></li></ul>
+            <ul><li>Tempo até o primeiro atendimento<i aria-hidden="true"></i></li><li>Visitas agendadas e custo por agendamento<i aria-hidden="true"></i></li><li>Visitas realizadas e custo por visita<i aria-hidden="true"></i></li><li>Propostas comerciais<i aria-hidden="true"></i></li><li>Vendas atribuídas, quando mensuráveis<i aria-hidden="true"></i></li></ul>
           </div>
           <div class="reveal delay-2">
             <h3>Orgânico e site</h3><p>Presença além da mídia paga</p>
@@ -1600,11 +1842,12 @@
           <div class="fit-col reveal">
             <h3>O que está combinado</h3>
             <ul class="fit-list">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Contrato inicial sugerido de seis meses para a gestão integrada de marketing</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Contrato inicial sugerido de seis meses para a VS Social</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pagamento mensal antecipado</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Website e implantação da IA com 50% na aprovação e 50% na entrega</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Implantação conjunta de site e IA por R$ 5.950, com a gestão integrada e aprovação até 18 de dezembro de 2026</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Website, com o assistente de IA, em 50% na aprovação e 50% na entrega</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Consultoria de processos da Lauany Toledo como bônus, sem custo adicional, na contratação conjunta da VS Social e do website</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Captações presenciais nos locais previamente acordados</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Imagens com drone nas captações, conforme as regras da ANAC e do DECEA</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Informações comerciais e técnicas sujeitas à aprovação da Marx</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Tratamento de dados em conformidade com a LGPD</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Publicidade imobiliária sujeita à legislação e às regras das plataformas</li>
@@ -1616,37 +1859,29 @@
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Verba publicitária não inclusa</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Custos de APIs, licenças, CRM, hospedagem adicional e plataformas externas não inclusos</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Produções extraordinárias mediante orçamento</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Filmagens com drone não inclusas no escopo base</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Produção para YouTube mediante orçamento</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Integrações condicionadas à compatibilidade das plataformas</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Não contempla a operação humana da equipe comercial</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Resultados comerciais dependem do mercado, da disponibilidade dos imóveis, do investimento e da atuação da equipe de vendas</li>
             </ul>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ QUEM CUIDA DO QUÊ ============ -->
-    <section class="section section-tight" id="responsabilidades" aria-labelledby="responsabilidades-titulo">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title reveal" id="responsabilidades-titulo">Quem cuida do quê.</h2>
-          <p class="section-lead reveal delay-1">A operação anda no ritmo combinado quando cada lado entrega a sua parte. Estes são os materiais e acessos que precisamos para começar.</p>
-        </div>
+        <h3 class="sub-title reveal">Quem cuida do quê</h3>
         <div class="care-grid">
           <div class="care-block reveal">
             <span class="care-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
-            <p class="care-who">VS Experience</p>
+            <p class="care-who">VS Social e VS Experience</p>
             <h3>Estratégia, produção e tecnologia</h3>
             <p>Do planejamento ao relatório do mês.</p>
             <ul class="care-list">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento e calendário</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Campanhas em Meta e Google</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Criativos, roteiros e legendas</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Visitas e vídeos de obra</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Captações quinzenais de foto, vídeo e drone</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Implantação e gestão da IA</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Novo website e SEO</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Relatório e reunião mensal</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Relatório e recomendações do mês</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Rastreamento e indicadores</li>
             </ul>
           </div>
@@ -1682,23 +1917,26 @@
             <li>WhatsApp API</li>
             <li>CRM</li>
             <li>Hospedagem adicional</li>
-            <li>Filmagens com drone</li>
             <li>Produções extraordinárias</li>
             <li>Operação comercial</li>
           </ul>
         </div>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>A verba dos anúncios é paga à VS Experience? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Não. A VS recebe os R$ 5.900 mensais, que já incluem R$ 1.500 pela gestão do tráfego. A verba de mídia, com sugestão inicial de R$ 3.000 a R$ 5.000 por mês, é paga pela Marx diretamente à Meta e ao Google, e pode ser ajustada conforme os objetivos e o desempenho.</p>
+            <summary>A verba dos anúncios é paga à VS Social? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Não. A mensalidade da VS Social já inclui a gestão de Google Ads e Meta Ads e a produção das 4 publicações exclusivas para tráfego. A verba de mídia é paga pela Marx diretamente às plataformas, começando pelo valor do estudo de mídia e ampliando aos poucos, conforme os resultados e a aprovação da Marx.</p>
           </details>
           <details class="faq-item">
             <summary>Posso contratar só uma das propostas? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Sim. As duas propostas são independentes. Elas rendem mais juntas, porque o novo site recebe o tráfego das campanhas e o assistente de IA, mas cada uma funciona sozinha. O SEO contínuo também é opcional.</p>
+            <p>Sim. As duas propostas são independentes. Elas rendem mais juntas, porque o novo site recebe o tráfego das campanhas e o assistente de IA, mas cada uma funciona sozinha. A gestão da IA, o SEO contínuo e o YouTube também são opcionais.</p>
           </details>
           <details class="faq-item">
-            <summary>Por que site e IA juntos custam menos? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Porque parte do trabalho é o mesmo. O assistente responde com base nas informações dos empreendimentos, as mesmas que organizamos e escrevemos para o novo site. Feitos juntos, a base de conhecimento sai desse conteúdo e a etapa de R$ 700 deixa de existir: de R$ 6.650 por R$ 5.950. A condição vale com a gestão integrada contratada e aprovação até 18 de dezembro de 2026.</p>
+            <summary>Por que duas marcas, VS Social e VS Experience? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>São frentes do mesmo ecossistema VS. A VS Social cuida de redes, conteúdo e anúncios; a VS Experience, de sites e automações como o assistente de IA. Contratadas juntas, trabalham com um só planejamento: o conteúdo de cada mês alimenta o site e o assistente, e as campanhas levam o público até eles.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O assistente de IA tem custos além do site? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>A implantação está inclusa no website. Para funcionar, porém, o assistente usa serviços de terceiros, como o modelo de inteligência artificial e a API oficial do WhatsApp, pagos pela Marx direto aos fornecedores e conforme o volume de conversas. Estimamos esses valores na avaliação técnica, antes da implantação.</p>
           </details>
           <details class="faq-item">
             <summary>O assistente de IA pode informar preços ou aprovar financiamento? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -1714,7 +1952,7 @@
           </details>
           <details class="faq-item">
             <summary>E se a obra ou o empreendimento mudar? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>As visitas acontecem nos empreendimentos acordados em Caçapava. Mudanças de local, filmagens com drone ou produções extras são orçadas à parte. No site, o painel permite cadastrar novos empreendimentos usando o mesmo modelo de página.</p>
+            <p>As visitas acontecem nos empreendimentos acordados em Caçapava. O drone já está incluído nas captações dos empreendimentos acordados; mudanças de local ou produções extras são orçadas à parte. No site, o painel permite cadastrar novos empreendimentos usando o mesmo modelo de página.</p>
           </details>
           <details class="faq-item">
             <summary>Quando teremos metas de leads e vendas? <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -1733,7 +1971,7 @@
           <div class="closing-copy reveal">
             <h2 class="closing-title" id="contato-titulo">Grandes projetos começam <span>com uma visão de futuro.</span></h2>
             <p>A Marx Construtora constrói espaços que transformam a vida das pessoas. Nossa proposta é construir, junto com vocês, uma estrutura digital à altura dessa responsabilidade: estratégia, criatividade, tecnologia e inteligência comercial para gerar oportunidades hoje e sustentar o crescimento de amanhã.</p>
-            <p class="closing-motto"><strong>VS Experience</strong> · Design. Tecnologia. Estratégia.</p>
+            <p class="closing-motto"><strong>VS Social</strong> · redes e tráfego &nbsp;·&nbsp; <strong>VS Experience</strong> · sites e automações</p>
             <div class="closing-actions">
               <a class="button button-primary" href="https://wa.me/5512991833641" data-whatsapp target="_blank" rel="noopener">Conversar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></a>
               <button class="button button-secondary" id="copyLink" type="button">Copiar link</button>
@@ -1741,14 +1979,56 @@
           </div>
           <div class="proposal-meta reveal delay-1">
             <div class="meta-row"><span>Cliente</span><strong>Marx Construtora</strong></div>
-            <div class="meta-row"><span>Gestão integrada</span><strong>R$ 5.900/mês</strong></div>
-            <div class="meta-row"><span>Site + IA juntos</span><strong>R$ 5.950 (de R$ 6.650) · até 18/12</strong></div>
-            <div class="meta-row"><span>SEO contínuo</span><strong>R$ 1.200/mês · opcional</strong></div>
-            <div class="meta-row"><span>Verba de mídia sugerida</span><strong>R$ 3.000 a R$ 5.000/mês · direto às plataformas</strong></div>
-            <div class="meta-row"><span>Contrato inicial</span><strong>6 meses · gestão integrada</strong></div>
+            <div class="meta-row"><span>VS Social · social e tráfego</span><strong>R$ 5.889/mês</strong></div>
+            <div class="meta-row"><span>Website com assistente de IA</span><strong>R$ 4.000 · pagamento único</strong></div>
+            <div class="meta-row"><span>Contrato inicial</span><strong>6 meses · VS Social</strong></div>
+            <div class="meta-row"><span>Bônus na contratação conjunta</span><strong>Consultoria de processos · Lauany Toledo</strong></div>
           </div>
         </div>
         <div class="signature"><img src="../assets/images/brand/logotipo-linho.svg" alt="Victor Santos · VS Experience" width="198" height="24" loading="lazy"><span>Victor Santos · CNPJ 63.282.462/0001-69 · (12) 99183-3641 · vsexperience.com.br</span><span>Proposta · 2 de dezembro de 2026 · sujeita à aprovação do escopo e das condições comerciais</span></div>
+      </div>
+    </section>
+
+    <!-- ============ CONSULTORIA DE PROCESSOS (ANÚNCIO) ============ -->
+    <section class="section promo-band" id="consultoria" aria-labelledby="consultoria-titulo">
+      <div class="container">
+        <div class="promo is-dark reveal">
+          <div class="promo-head">
+            <div>
+              <span class="promo-tag">Engenharia de processos</span>
+              <h2 class="promo-title" id="consultoria-titulo">O marketing traz o comprador. A engenharia de processos protege a margem.</h2>
+            </div>
+            <div class="promo-lead">
+              <p>Uma consultoria conduzida por <strong>Lauany Toledo</strong> que acompanha a rotina do escritório e de uma obra da Marx, encontra onde a operação perde tempo, material ou capacidade de execução e testa uma melhoria por 30 dias, com a economia medida.</p>
+              <p class="promo-q">Tudo começa com uma pergunta para a direção: <strong>qual problema, se resolvido, faria mais diferença hoje para a construtora?</strong></p>
+            </div>
+          </div>
+
+          <ol class="promo-steps">
+            <li><b>01</b><strong>Alinhamento com a direção</strong><span>A prioridade, a obra do diagnóstico e o responsável interno.</span></li>
+            <li><b>02</b><strong>Diagnóstico do escritório e de uma obra</strong><span>Visita, conversas com as áreas e análise dos registros disponíveis.</span></li>
+            <li><b>03</b><strong>Até três oportunidades</strong><span>Priorizadas por frequência, impacto e esforço. A direção escolhe uma.</span></li>
+            <li><b>04</b><strong>Piloto acompanhado por 30 dias</strong><span>Três encontros em semanas seguidas e uma visita de retorno à obra.</span></li>
+            <li><b>05</b><strong>Relatório final</strong><span>Antes e depois, custo da mudança e economia gerada ou custos evitados.</span></li>
+          </ol>
+
+          <div class="promo-foot">
+            <div class="promo-case">
+              <small>Caso anterior da metodologia</small>
+              <div class="promo-stats">
+                <div><strong class="num">R$ 250</strong><span>investidos em uma mudança de processo</span></div>
+                <div><strong class="num">−85,7%</strong><span>nas ocorrências do problema tratado</span></div>
+                <div><strong class="num">R$ 17,9 mil</strong><span>em custos evitados estimados</span></div>
+              </div>
+              <p>Comparação entre dois períodos de 145 dias. Para a Marx, a referência é construída com os dados da própria operação e do período observado no piloto.</p>
+            </div>
+            <div class="promo-offer">
+              <div class="promo-price"><span>Consultoria avulsa</span><strong class="num">R$ 5.200</strong><small>pelo projeto completo</small></div>
+              <div class="promo-bonus"><span>Bônus</span><strong>Sem custo adicional</strong><small>na contratação conjunta da VS Social e do novo website</small></div>
+              <a class="button button-primary" href="https://wa.me/5512991833641" data-whatsapp="Olá, Victor! Aqui é da Marx Construtora. Quero saber mais sobre a consultoria de engenharia de processos da Lauany Toledo." target="_blank" rel="noopener">Conhecer a consultoria <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

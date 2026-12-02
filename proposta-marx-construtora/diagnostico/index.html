@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#efefef">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="author" content="Victor Santos">
-  <meta name="description" content="Análise de mercado para a Marx Construtora: benchmarking de sete construtoras do Vale do Paraíba, diagnóstico dos canais atuais e o que a VS Experience pode fazer pelo crescimento da Marx.">
-  <title>Análise de mercado · Marx Construtora | VS Experience</title>
+  <meta name="description" content="Análise de mercado para a Marx Construtora: benchmarking de sete construtoras do Vale do Paraíba, referências de Instagram, LinkedIn e YouTube, diagnóstico dos canais atuais e o que a VS Social e a VS Experience podem fazer pelo crescimento da Marx.">
+  <title>Análise de mercado · Marx Construtora | VS Social e VS Experience</title>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="VS Experience">
@@ -195,6 +195,42 @@
     .closing-motto strong { color: var(--text); }
 
     /* ---------- Responsivo ---------- */
+    /* ---------- Benchmark de redes ---------- */
+    .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .trio > div { padding: 22px 22px 24px 0; }
+    .trio > div + div { padding-left: 22px; border-left: 1px solid var(--dark-line); }
+    .trio small { display: block; color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .trio strong { display: block; margin-top: 10px; font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.12; letter-spacing: -.01em; }
+    .trio p { margin: 10px 0 0; color: var(--text-soft); font-size: 15px; }
+    .social .bench { margin-top: clamp(56px, 7vw, 88px); border-top-color: var(--grafite); }
+    .social .bench-name small { display: block; margin-top: 4px; color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .social .bench-row p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .social .bench-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+    .social .bench-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 13px; text-decoration: underline; text-decoration-color: var(--dark-line-strong); text-underline-offset: .3em; }
+    .social .bench-links a:hover { color: var(--carmim); }
+    .social .bench-links svg { width: 12px; height: 12px; }
+    .social .bench-opp { border-left-color: var(--carmim); }
+    .social .bench-opp span { color: var(--carmim); }
+    .tests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .tests > div { display: flex; flex-direction: column; padding: 22px 20px 24px 0; }
+    .tests > div + div { padding-left: 20px; border-left: 1px solid var(--dark-line); }
+    .tests strong { display: block;  margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.15; }
+    .tests p { margin: 10px 0 0; color: var(--text-soft); font-size: 14.5px; }
+    .tests small { display: block; margin-top: auto; padding-top: 14px; color: var(--text-muted); font-size: 13px; }
+    .tests small b { color: var(--text); font-weight: 700; }
+    .social-note { margin: 28px 0 0; max-width: 72ch; color: var(--text-muted); font-size: 14px; }
+    @media (max-width: 1040px) {
+      .tests { grid-template-columns: 1fr 1fr; }
+      .tests > div { border-bottom: 1px solid var(--dark-line); }
+      .tests > div + div { padding-left: 0; border-left: 0; }
+      .tests > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--dark-line); }
+    }
+    @media (max-width: 720px) {
+      .trio, .tests { grid-template-columns: 1fr; }
+      .trio > div { border-bottom: 1px solid var(--dark-line); }
+      .trio > div + div, .tests > div:nth-child(even) { padding-left: 0; border-left: 0; }
+    }
+
     @media (max-width: 1100px) {
       .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
       .flow::before { display: none; }
@@ -281,6 +317,7 @@
       <nav class="nav-links" aria-label="Navegação da análise">
         <a href="#ponto-de-partida" data-spy-link="ponto-de-partida">Ponto de partida</a>
         <a href="#mercado" data-spy-link="mercado">Mercado</a>
+        <a href="#redes" data-spy-link="redes">Redes</a>
         <a href="#diagnostico" data-spy-link="diagnostico">Diagnóstico</a>
         <a href="#o-que-fazer" data-spy-link="o-que-fazer">O que fazer</a>
         <a class="nav-cta" href="#reuniao"><span>Agendar reunião</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
@@ -295,12 +332,12 @@
       <div class="container hero-layout">
         <div class="hero-copy">
           <h1 class="hero-title"><span class="context-line">Análise de mercado para a Marx Construtora</span> <span class="display">O mercado da região já se movimenta. <em>A Marx tem tudo para ir além.</em></span></h1>
-          <p class="hero-lead">Analisamos sete construtoras do Vale do Paraíba, percorremos os canais atuais da Marx e cruzamos tudo com o que vocês nos contaram. O resultado é um retrato honesto de onde a Marx está, do que o mercado já faz bem e de um caminho para transformar o acervo da construtora em vendas.</p>
+          <p class="hero-lead">Analisamos os sites de sete construtoras do Vale do Paraíba e as redes de três referências da região, percorremos os canais atuais da Marx e cruzamos tudo com o que vocês nos contaram. O resultado é um retrato honesto de onde a Marx está, do que o mercado já faz bem e de um caminho para transformar o acervo da construtora em vendas.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#mercado">Ver a análise <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="button button-secondary" href="#reuniao">Agendar reunião</a>
           </div>
-          <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span>Análise feita em 2 de dezembro de 2026 a partir dos sites públicos das empresas citadas.</span></div>
+          <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span>Análise feita em 2 de dezembro de 2026 a partir dos sites e perfis públicos das empresas citadas.</span></div>
         </div>
 
         <div class="stage dx-stage" role="group" aria-label="Imagens oficiais dos empreendimentos da Marx">
@@ -322,7 +359,7 @@
     <section class="spec-band" aria-label="Resumo da análise">
       <div class="container spec-grid">
         <div class="spec-item"><span>Construtoras analisadas</span><strong>7</strong></div>
-        <div class="spec-item"><span>Empreendimentos da Marx avaliados</span><strong>2</strong></div>
+        <div class="spec-item"><span>Redes de referência</span><strong>3</strong></div>
         <div class="spec-item"><span>Frentes de oportunidade</span><strong>6</strong></div>
         <div class="spec-item"><span>Próximo passo</span><strong>Reunião presencial</strong></div>
       </div>
@@ -477,8 +514,54 @@
       </div>
     </section>
 
+    <!-- ============ REDES ============ -->
+    <section class="section social" id="redes" data-spy="redes" aria-labelledby="redes-titulo">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="redes-titulo">Nas redes, a mesma obra responde a três perguntas.</h2>
+          <p class="reveal delay-1">Além dos sites, olhamos ações públicas da PATRIANI e da MVituzzo, com empreendimentos em São José dos Campos, e da Setpar, com lançamento em Caçapava. Dá para ver temas, formatos e reações. Investimento, visitas e vendas de cada rede são dados internos, por isso falamos do que vale testar, não de resultados.</p>
+        </div>
+        <div class="trio reveal">
+          <div><small>Instagram</small><strong>Como seria morar ali?</strong><p>O comprador quer enxergar a rotina no imóvel: onde a mesa cabe, o que se vê da varanda, como a cozinha encontra a sala.</p></div>
+          <div><small>LinkedIn</small><strong>Como a construtora trabalha?</strong><p>Parceiros, fornecedores e profissionais do setor querem entender as decisões por trás da obra.</p></div>
+          <div><small>YouTube</small><strong>Vale marcar a visita?</strong><p>Quem já demonstrou interesse quer conhecer o imóvel em profundidade antes de se deslocar.</p></div>
+        </div>
+
+        <div class="bench reveal" role="table" aria-label="Referências da região por rede e o que a Marx pode testar">
+          <div class="bench-head" role="row"><span role="columnheader">Rede e referência</span><span role="columnheader">O que a referência mostra</span><span role="columnheader">O que a Marx pode testar</span></div>
+          <div class="bench-row" role="row">
+            <div class="bench-name" role="cell"><small>Instagram</small><strong>PATRIANI</strong></div>
+            <div role="cell"><p>Para apresentar o Allure Vila Ema, em São José dos Campos, um casal visitou o empreendimento e mostrou os detalhes do projeto numa ação comercial no Instagram, em outubro de 2021. Uma pessoa percorrendo o imóvel mostra relações que uma foto isolada deixa em aberto.</p>
+              <div class="bench-links"><a href="https://www.ospaparazzi.com/coluna-social/sjc/construtora-patriani" target="_blank" rel="noopener">ospaparazzi.com <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+            <p class="bench-opp" role="cell"><span>Para a Marx</span>Uma visita guiada que responde a uma pergunta concreta, apresentada por quem já conhece as dúvidas do comprador, como um corretor da equipe.</p>
+          </div>
+          <div class="bench-row" role="row">
+            <div class="bench-name" role="cell"><small>LinkedIn</small><strong>MVituzzo</strong></div>
+            <div role="cell"><p>Na Construvale 2025, em São José dos Campos, apresentou a Casa do Futuro: explicou de onde veio a iniciativa, a construção fora do canteiro e onde os profissionais do setor poderiam conhecê-la. Um único projeto virou convite e conversa técnica.</p>
+              <div class="bench-links"><a href="https://pt.linkedin.com/posts/m-vituzzo-contrutora-e-incorporadora_m-vituzzo-apresenta-in%C3%A9dita-casa-do-futuro-activity-7382035539513749504-HJLG" target="_blank" rel="noopener">linkedin.com <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+            <p class="bench-opp" role="cell"><span>Para a Marx</span>Uma decisão de obra por publicação: a foto real, o desafio encontrado, a escolha da equipe e o que ela muda no projeto. Parceiros aparecem pelo problema que ajudaram a resolver.</p>
+          </div>
+          <div class="bench-row" role="row">
+            <div class="bench-name" role="cell"><small>YouTube</small><strong>PATRIANI e Setpar</strong></div>
+            <div role="cell"><p>A PATRIANI publica tours de apartamento decorado dos empreendimentos EPIC e Mirai, na Vila Ema. A Setpar anunciou o SetJardim Caçapava com um vídeo de breve lançamento, a referência mais próxima da Marx.</p>
+              <div class="bench-links"><a href="https://www.youtube.com/watch?v=Sxg2YMN6Fxk" target="_blank" rel="noopener">EPIC Vila Ema <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.youtube.com/watch?v=n50H2QhHO4c" target="_blank" rel="noopener">Mirai Vila Ema <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.youtube.com/watch?v=vZfkzchDHOE" target="_blank" rel="noopener">SetJardim Caçapava <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+            <p class="bench-opp" role="cell"><span>Para a Marx</span>Definir o uso do vídeo antes de produzir. Um filme de lançamento se mede pelo alcance na região; um tour que o corretor envia, por quantos interessados marcaram a visita depois de assistir.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal">O que testar primeiro no Instagram</h3>
+        <div class="tests reveal">
+          <div><strong>Visita guiada com uma pergunta</strong><p>“Como ficam sala e varanda com a mesa de jantar montada?” O percurso mostra a proporção real dos ambientes.</p><small><b>Como avaliar:</b> retenção do vídeo, mensagens sobre a unidade e pedidos de visita.</small></div>
+          <div><strong>Planta explicada em carrossel</strong><p>A entrada, a circulação e duas formas reais de usar o mesmo ambiente.</p><small><b>Como avaliar:</b> salvamentos, compartilhamentos e pedidos da planta completa.</small></div>
+          <div><strong>Evolução de obra com continuidade</strong><p>O mesmo ponto registrado nas duas visitas do mês, no chão e com drone, com o que avançou entre elas.</p><small><b>Como avaliar:</b> perguntas sobre a etapa e retorno de quem viu a atualização anterior.</small></div>
+          <div><strong>Localização pela ótica do morador</strong><p>O acesso real ao empreendimento e os pontos do bairro que os compradores perguntam na visita.</p><small><b>Como avaliar:</b> conversas sobre localização e agendamentos vindos do conteúdo.</small></div>
+        </div>
+        <p class="social-note reveal">Referências públicas consultadas em dezembro de 2026. Elas indicam o que já despertou atenção na região e merece teste; não atribuímos vendas ou resultados comerciais a nenhuma publicação.</p>
+      </div>
+    </section>
+
     <!-- ============ DIAGNÓSTICO ============ -->
-    <section class="section" id="diagnostico" data-spy="diagnostico" aria-labelledby="diagnostico-titulo">
+    <section class="section" id="diagnostico" data-spy="diagnostico" aria-labelledby="diagnostico-titulo" style="padding-top: 0">
       <div class="container">
         <div class="intro-head">
           <h2 class="section-title reveal" id="diagnostico-titulo">O que os canais de hoje ainda não mostram.</h2>
@@ -529,7 +612,7 @@
       <div class="container">
         <div class="intro-head">
           <h2 class="section-title reveal" id="fazer-titulo">O que podemos fazer pela Marx.</h2>
-          <p class="reveal delay-1">Mais do que presença digital: uma estrutura completa de crescimento, em que marketing, tecnologia, audiovisual e inteligência artificial trabalham como uma só operação.</p>
+          <p class="reveal delay-1">Duas frentes do ecossistema VS: a VS Social cuida de redes, conteúdo e anúncios; a VS Experience, do site e das automações, como o assistente de IA. Juntas, trabalham como uma só operação.</p>
         </div>
         <ol class="flow">
           <li class="reveal"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-1"/></svg></span><small>01</small><h3>Atração</h3><p>Tráfego pago, redes sociais e pesquisas orgânicas.</p></li>
@@ -543,33 +626,33 @@
         <div class="offers">
           <article class="offer reveal">
             <figure class="offer-media"><img src="../img/cb-lazer.webp" alt="" width="1000" height="1028" loading="lazy"></figure>
-            <div class="offer-body"><small>01 · Performance</small><h3>Anúncios que trazem compradores</h3><p>Campanhas no Meta e no Google planejadas por empreendimento e otimizadas pela qualidade dos contatos, não só pelo volume.</p>
-              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento mensal por empreendimento</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Criativos em rotação constante</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Testes e otimização contínuos</li></ul></div>
+            <div class="offer-body"><small>01 · VS Social · Anúncios</small><h3>Anúncios que trazem compradores</h3><p>Campanhas no Meta e no Google planejadas por empreendimento e otimizadas pela qualidade dos contatos, não só pelo volume.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento mensal por empreendimento</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Publicações feitas só para anúncios</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Testes e otimização contínuos</li></ul></div>
           </article>
           <article class="offer reveal delay-1">
             <figure class="offer-media"><img src="../img/cb-sala-estar.webp" alt="" width="593" height="612" loading="lazy"></figure>
-            <div class="offer-body"><small>02 · Conteúdo</small><h3>Criativos toda semana</h3><p>Novas peças para anúncios e redes sobre lazer, plantas, decorado, localização e a conquista da casa própria.</p>
-              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Estáticos, carrosséis e vídeos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Roteiros, legendas e design</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Calendário editorial</li></ul></div>
+            <div class="offer-body"><small>02 · VS Social · Conteúdo</small><h3>Cada publicação com uma função</h3><p>Conteúdos que respondem às dúvidas reais do comprador: planta, localização, evolução da obra, lazer e a conquista da casa própria.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Vídeos, fotos, carrosséis e artes</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pautas a partir das perguntas do comercial</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Instagram e LinkedIn com a mesma identidade</li></ul></div>
           </article>
           <article class="offer reveal delay-2">
             <figure class="offer-media is-pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cam"/></svg></figure>
-            <div class="offer-body"><small>03 · Audiovisual</small><h3>A obra em tempo real</h3><p>Visitas frequentes aos empreendimentos para registrar a evolução da obra e produzir material para campanhas e redes.</p>
-              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Visitas quinzenais</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Vídeos de atualização de obra</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Banco de imagens próprio</li></ul></div>
+            <div class="offer-body"><small>03 · VS Social · Audiovisual</small><h3>A obra em tempo real</h3><p>Visitas frequentes aos empreendimentos para registrar a evolução da obra, no chão e do alto com drone, e produzir material para campanhas e redes.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Visitas quinzenais, com drone</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>A obra registrada sempre dos mesmos pontos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Banco de imagens próprio</li></ul></div>
           </article>
           <article class="offer reveal">
             <figure class="offer-media is-carmim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></figure>
-            <div class="offer-body"><small>04 · Atendimento</small><h3>Um assistente com IA</h3><p>No lugar das respostas fixas, um atendimento que entende o comprador, qualifica e encaminha ao corretor, inclusive fora do horário comercial.</p>
+            <div class="offer-body"><small>04 · VS Experience · Atendimento</small><h3>Um assistente com IA</h3><p>No lugar das respostas fixas, um atendimento que entende o comprador, qualifica e encaminha ao corretor, inclusive fora do horário comercial.</p>
               <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Linguagem natural, sem menus</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Somente informações oficiais da Marx</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Transferência para atendimento humano</li></ul></div>
           </article>
           <article class="offer reveal delay-1">
             <figure class="offer-media"><img src="../img/cb-arquitetura.webp" alt="" width="1000" height="1028" loading="lazy" style="object-position: center 30%"></figure>
-            <div class="offer-body"><small>05 · Website e SEO</small><h3>Um site que vende</h3><p>Catálogo por estágio, páginas de empreendimento que funcionam como vendedor, evolução das obras e blog, tudo preparado para o Google.</p>
+            <div class="offer-body"><small>05 · VS Experience · Website e SEO</small><h3>Um site que vende</h3><p>Catálogo por estágio, páginas de empreendimento que funcionam como vendedor, evolução das obras e blog, tudo preparado para o Google.</p>
               <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Novo visual, pensado primeiro para o celular</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>SEO local para Caçapava e região</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Painel para cadastrar lançamentos</li></ul></div>
           </article>
           <article class="offer reveal delay-2">
             <figure class="offer-media is-pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-6"/></svg></figure>
-            <div class="offer-body"><small>06 · Dados</small><h3>Decisões com base em números</h3><p>Indicadores de marketing reunidos num relatório claro, com uma conversa estratégica todo mês para definir os próximos passos.</p>
-              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Custo por lead qualificado</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Relatório mensal</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Reunião estratégica</li></ul></div>
+            <div class="offer-body"><small>06 · VS Social · Dados</small><h3>Decisões com base em números</h3><p>Os números das campanhas cruzados com o que aconteceu no atendimento, num relatório claro com recomendações para o mês seguinte.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Custo por visita agendada</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Relatório mensal com recomendações</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Revisão mensal dos concorrentes</li></ul></div>
           </article>
         </div>
       </div>
@@ -627,8 +710,8 @@
           </div>
           <ol class="meet-list" aria-label="O que será apresentado na reunião">
             <li><div><strong>O plano de crescimento para os próximos meses</strong><span>Prioridades, empreendimentos e jornada de cada comprador.</span></div></li>
-            <li><div><strong>A operação de marketing, frente por frente</strong><span>Tráfego pago, criativos, captação de obras, IA e dados.</span></div></li>
-            <li><div><strong>O conceito do novo website</strong><span>Telas, estrutura de páginas e a estratégia de SEO para Caçapava.</span></div></li>
+            <li><div><strong>A operação de redes e anúncios, frente por frente</strong><span>Conteúdo, captações de obra, Google, Meta e dados, com a VS Social.</span></div></li>
+            <li><div><strong>O novo website e o assistente de IA</strong><span>Telas, estrutura de páginas, SEO para Caçapava e o atendimento com IA, com a VS Experience.</span></div></li>
             <li><div><strong>Investimento e condições</strong><span>Valores por projeto, formas de pagamento e a condição especial de implantação conjunta.</span></div></li>
             <li><div><strong>Cronograma e primeiros passos</strong><span>O que acontece nas primeiras semanas depois da aprovação.</span></div></li>
           </ol>
@@ -645,7 +728,7 @@
           <div class="closing-copy reveal">
             <h2 class="closing-title" id="contato-titulo">Vamos marcar <span>uma conversa?</span></h2>
             <p>A Marx Construtora constrói espaços que transformam a vida das pessoas. Queremos mostrar, pessoalmente, como construir junto com vocês uma estrutura digital à altura dessa responsabilidade. Levamos a apresentação até a Marx ou onde for melhor para vocês.</p>
-            <p class="closing-motto"><strong>VS Experience</strong> · Design. Tecnologia. Estratégia.</p>
+            <p class="closing-motto"><strong>VS Social</strong> · redes e tráfego &nbsp;·&nbsp; <strong>VS Experience</strong> · sites e automações</p>
             <div class="closing-actions">
               <a class="button button-primary" href="https://wa.me/5512991833641" data-whatsapp target="_blank" rel="noopener">Agendar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></a>
               <button class="button button-secondary" id="copyLink" type="button">Copiar link</button>
@@ -655,6 +738,7 @@
             <div class="meta-row"><span>Cliente</span><strong>Marx Construtora</strong></div>
             <div class="meta-row"><span>Material</span><strong>Análise de mercado e diagnóstico</strong></div>
             <div class="meta-row"><span>Construtoras analisadas</span><strong>7 no Vale do Paraíba</strong></div>
+            <div class="meta-row"><span>Redes de referência</span><strong>Instagram, LinkedIn e YouTube</strong></div>
             <div class="meta-row"><span>Próximo passo</span><strong>Reunião presencial</strong></div>
             <div class="meta-row"><span>Na reunião</span><strong>Plano, conceito do site e investimento</strong></div>
           </div>
