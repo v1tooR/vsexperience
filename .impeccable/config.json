@@ -368,6 +368,42 @@
         ],
         "createdAt": "2026-11-26T03:02:20.054Z",
         "reason": "proposal page: hits are the fictional product cards (installment lines, Comprar buttons) inside the store mockup .screen, repeated on purpose to read as a real shelf; same sanctioned pattern as servicos/*/index.html mockups"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "proposta-marx-construtora/diagnostico/index.html"
+        ],
+        "createdAt": "2026-12-02T14:21:12.512Z",
+        "reason": "static scan resolves --text from :root instead of the dark .anatomy/.closing contexts (matrix row headers render #efefef on #212121); rendered-contrast audit (Chrome CDP, 1440 and 390px, all visible non-mockup text) found 0 failures after fixing .read .is-gap and chat timestamps"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "proposta-marx-construtora/diagnostico/index.html"
+        ],
+        "createdAt": "2026-12-02T14:21:12.753Z",
+        "reason": "remaining hit came from :root token resolution; .read .is-gap now uses the .is-carmim context (#f6d3d4 on #aa1f23) and chat timestamps were darkened to #4f5f68; rendered audit found 0 failures"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "proposta-marx-construtora/diagnostico/index.html"
+        ],
+        "createdAt": "2026-12-02T14:21:12.961Z",
+        "reason": "hits are the WhatsApp phone mockup (.wa > .wa-screen > .msg, role=img, conceptual demo) and single-layer offer cards with an image header; same sanctioned mockup pattern as proposta-educakids and servicos/*"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "proposta-marx-construtora/diagnostico/index.html"
+        ],
+        "createdAt": "2026-12-02T14:21:13.189Z",
+        "reason": "shared servicos.css pattern: body overflow-x clip and .hero overflow clip contain the decorative hero stage (photos, float card, badge); no tooltips or menus live inside"
       }
     ]
   }

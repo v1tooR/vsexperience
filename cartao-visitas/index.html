@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cartão de visitas · Victor Santos · VS Experience</title>
+  <style>
+    @font-face { font-family: 'Roboto Flex'; font-style: normal; font-weight: 100 1000; font-stretch: 25% 151%; font-display: block; src: url(../assets/fonts/roboto-flex-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: block; src: url(../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+
+    :root {
+      --cadmio: #ee2324;
+      --carmim: #aa1f23;
+      --carmim-escuro: #7f171a;
+      --grafite: #212121;
+      --linho: #efefef;
+      --branco: #fafafa;
+      --ink: var(--grafite);
+      --ink-soft: #484848;
+      --ink-mute: #606060;
+      --rule: rgba(33, 33, 33, 0.18);
+      --on-dark-soft: #c4c4c4;
+      --font-display: 'Roboto Flex', 'Helvetica Neue', Arial, sans-serif;
+      --font-text: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* cartão: padrão brasileiro 90 × 50 mm, área segura de 5 mm */
+      --w: 90mm;
+      --h: 50mm;
+      --safe: 5mm;
+      --zoom: 2.4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--linho);
+      color: var(--ink);
+      font-family: var(--font-text);
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ---------- prancha de validação ---------- */
+    .board {
+      min-height: 100vh;
+      padding: 40px clamp(20px, 4vw, 56px) 64px;
+      background-image: radial-gradient(rgba(33, 33, 33, 0.16) 1px, transparent 1.2px);
+      background-size: 18px 18px;
+    }
+    .board__head {
+      display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px;
+      padding-bottom: 20px; margin-bottom: 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .board__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 760;
+      font-variation-settings: "wdth" 112, "opsz" 144;
+      line-height: 0.98; letter-spacing: -0.02em;
+    }
+    .board__meta { margin: 8px 0 0; color: var(--ink-mute); font-size: 0.9rem; }
+    .zoom { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--rule); border-radius: 6px; }
+    .zoom button {
+      font: 600 0.85rem/1 var(--font-text); color: var(--ink);
+      background: none; border: 0; border-radius: 4px; padding: 9px 12px; cursor: pointer;
+    }
+    .zoom button[aria-pressed="true"] { background: var(--grafite); color: var(--linho); }
+    .zoom button:focus-visible { outline: 2px solid var(--carmim); outline-offset: 2px; }
+
+    .sheet { display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: start; }
+    .spec { margin: 0; }
+    .spec__frame { width: calc(var(--w) * var(--zoom)); height: calc(var(--h) * var(--zoom)); }
+    .spec__frame .card { zoom: var(--zoom); box-shadow: 0 0.4mm 0 rgba(33,33,33,.06), 0 6mm 10mm -6mm rgba(33,33,33,.35); }
+    .spec figcaption {
+      display: flex; justify-content: space-between; gap: 16px;
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rule);
+      font-size: 0.8rem; color: var(--ink-mute); font-variant-numeric: tabular-nums;
+    }
+    .spec figcaption b { color: var(--ink); font-weight: 650; }
+
+    /* ---------- cartão ---------- */
+    .card {
+      position: relative; overflow: hidden; isolation: isolate;
+      width: var(--w); height: var(--h);
+      border-radius: 0;
+    }
+    .grain {
+      position: absolute; inset: 0; pointer-events: none; z-index: 3;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      background-size: 18mm 18mm;
+      mix-blend-mode: overlay; opacity: 0.5;
+    }
+
+    /* frente: campo vermelho com listras (preset Rasgo) */
+    .card--front { background: var(--grafite); color: var(--linho); }
+    .rasgo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .card--front .monogram {
+      position: absolute; z-index: 4;
+      left: var(--safe); bottom: var(--safe);
+      height: 15mm; width: auto; fill: var(--linho);
+    }
+    .card--front .eyebrow {
+      position: absolute; z-index: 4; top: var(--safe); left: var(--safe); right: var(--safe);
+      display: flex; justify-content: space-between;
+      font-size: 5.5pt; font-weight: 600; letter-spacing: 0.02em; color: var(--linho);
+    }
+    .card--front .url {
+      position: absolute; z-index: 4; right: var(--safe); bottom: var(--safe);
+      font-size: 6.5pt; font-weight: 600; letter-spacing: 0.005em;
+    }
+
+    /* verso: Linho com grade pontilhada */
+    .card--back {
+      background-color: var(--linho);
+      background-image: radial-gradient(rgba(33, 33, 33, 0.17) 0.16mm, transparent 0.2mm);
+      background-size: 2.5mm 2.5mm;
+      background-position: 1.25mm 1.25mm;
+      color: var(--ink);
+      padding: var(--safe);
+      display: grid; grid-template-rows: auto 1fr auto;
+    }
+    .card--back .grain { opacity: 0.28; mix-blend-mode: multiply; }
+    .who { display: flex; justify-content: space-between; align-items: start; gap: 4mm; position: relative; z-index: 4; }
+    .name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 14pt; font-weight: 760;
+      font-variation-settings: "wdth" 118, "opsz" 144;
+      line-height: 0.95; letter-spacing: -0.02em;
+    }
+    .role { margin: 1.6mm 0 0; font-size: 6.5pt; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.005em; }
+    .role i { font-style: normal; color: var(--carmim); font-weight: 700; }
+    .card--back .monogram { height: 5.2mm; width: auto; fill: var(--carmim); flex: none; margin-top: 0.4mm; }
+
+    .contact {
+      position: relative; z-index: 4;
+      display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4mm;
+      padding-top: 2.6mm; border-top: 0.2mm solid var(--rule);
+    }
+    .contact dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1.15mm 3mm; align-items: baseline; }
+    .contact dt { font-size: 5pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); }
+    .contact dd { margin: 0; font-size: 7pt; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .qr { display: grid; justify-items: end; gap: 0.6mm; margin-right: -1.2mm; }
+    .qr svg { width: 15.9mm; height: 15.9mm; padding: 1.2mm; fill: var(--grafite); display: block; }
+    .qr span { margin-right: 1.2mm; }
+    .qr span { font-size: 4.6pt; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); }
+
+    /* ---------- impressão: um cartão por página, tamanho real ---------- */
+    @page { size: 90mm 50mm; margin: 0; }
+    @media print {
+      .board { padding: 0; min-height: 0; background: none; }
+      .board__head, .spec figcaption { display: none; }
+      .sheet { display: block; }
+      .spec { break-after: page; }
+      .spec:last-child { break-after: auto; }
+      .spec__frame { width: var(--w); height: var(--h); }
+      .spec__frame .card { zoom: 1; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="vs" viewBox="0 0 514.7 346.8">
+        <path d="M267.25,131.96l-120.23,207.96c-2.45,4.25-7.13,6.88-12.21,6.88H6.97c-3.85,0-6.97-2.98-6.97-6.66V6.66C0,2.98,3.12,0,6.97,0h106c3.85,0,6.97,2.98,6.97,6.66v91.92c0,6.84,9.52,9.24,13.04,3.28l40.29-68.04C185.65,12.92,208.85,0,233.99,0h273.74c3.85,0,6.97,2.98,6.97,6.66v108.32c0,3.68-3.12,6.66-6.97,6.66h-64.44c-5.47,0-8.81,5.74-5.92,10.18l46.97,72.11c18.75,28.78,19.71,65,2.52,94.65h0c-17.25,29.75-50.05,48.22-85.67,48.22h-155.88c-3.85,0-6.97-2.98-6.97-6.66v-109.19c0-3.68,3.12-6.66,6.97-6.66h77.96c5.37,0,8.73-5.55,6.04-9.99l-49.92-82.46c-2.72-4.49-9.52-4.42-12.14.11Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="board">
+    <header class="board__head">
+      <div>
+        <h1 class="board__title">Cartão de visitas</h1>
+        <p class="board__meta">Victor Santos · VS Experience · v1 para validação · 90 × 50 mm, frente e verso</p>
+      </div>
+      <div class="zoom" role="group" aria-label="Escala da prévia">
+        <button type="button" data-z="1" aria-pressed="false">Tamanho real</button>
+        <button type="button" data-z="2.4" aria-pressed="true">2,4×</button>
+        <button type="button" data-z="3.4" aria-pressed="false">3,4×</button>
+      </div>
+    </header>
+
+    <div class="sheet">
+      <!-- FRENTE -->
+      <figure class="spec">
+        <div class="spec__frame">
+          <article class="card card--front" aria-label="Frente do cartão">
+            <svg class="rasgo" viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="campo" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2a1213"/>
+                  <stop offset="0.34" stop-color="#7f171a"/>
+                  <stop offset="0.62" stop-color="#ee2324"/>
+                  <stop offset="0.8" stop-color="#c41f22"/>
+                  <stop offset="1" stop-color="#aa1f23"/>
+                </linearGradient>
+                <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.15"/>
+                  <stop offset="0.45" stop-color="#fff" stop-opacity="0.75"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+                </linearGradient>
+                <mask id="fadeMask"><rect width="900" height="500" fill="url(#fade)"/></mask>
+                <filter id="listras" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.0009 0.075" numOctaves="3" seed="7" result="n"/>
+                  <feColorMatrix in="n" type="matrix"
+                    values="0 0 0 0 1
+                            0 0 0 0 0.42
+                            0 0 0 0 0.42
+                            2.6 0 0 0 -1.25" />
+                </filter>
+                <filter id="sombras" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.0012 0.05" numOctaves="2" seed="19" result="n"/>
+                  <feColorMatrix in="n" type="matrix"
+                    values="0 0 0 0 0.08
+                            0 0 0 0 0.02
+                            0 0 0 0 0.02
+                            0 -2.4 0 0 1.25" />
+                </filter>
+              </defs>
+              <rect width="900" height="500" fill="url(#campo)"/>
+              <g mask="url(#fadeMask)">
+                <rect width="900" height="500" filter="url(#sombras)" opacity="0.85"/>
+                <rect width="900" height="500" filter="url(#listras)" opacity="0.9"/>
+              </g>
+            </svg>
+            <div class="grain"></div>
+            <p class="eyebrow" style="margin:0"><span>Victor Santos · VS Experience</span><span>Design e tecnologia para o seu negócio.</span></p>
+            <svg class="monogram" viewBox="0 0 514.7 346.8" role="img" aria-label="VS"><use href="#vs"/></svg>
+            <span class="url">vsexperience.com.br</span>
+          </article>
+        </div>
+        <figcaption><span><b>Frente</b> · campo Rasgo, monograma Linho</span><span>90 × 50 mm</span></figcaption>
+      </figure>
+
+      <!-- VERSO -->
+      <figure class="spec">
+        <div class="spec__frame">
+          <article class="card card--back" aria-label="Verso do cartão">
+            <div class="grain"></div>
+            <div class="who">
+              <div>
+                <h2 class="name">Victor Santos</h2>
+                <p class="role">Product Designer <i>//</i> Design Engineer</p>
+              </div>
+              <svg class="monogram" viewBox="0 0 514.7 346.8" role="img" aria-label="VS"><use href="#vs"/></svg>
+            </div>
+            <div></div>
+            <div class="contact">
+              <dl>
+                <dt>WhatsApp</dt><dd>+55 12 99183-3641</dd>
+                <dt>Instagram</dt><dd>@victorssantos.ux</dd>
+                <dt>Site</dt><dd>vsexperience.com.br</dd>
+              </dl>
+              <div class="qr">
+                <svg role="img" aria-label="QR code para o WhatsApp" viewBox="0 0 29 29" shape-rendering="crispEdges"><path d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM9,0h1v1h-1zM11,0h1v1h-1zM12,0h1v1h-1zM14,0h1v1h-1zM19,0h1v1h-1zM20,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM8,1h1v1h-1zM10,1h1v1h-1zM13,1h1v1h-1zM19,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM15,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM13,3h1v1h-1zM16,3h1v1h-1zM20,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM19,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM11,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM10,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM0,8h1v1h-1zM2,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM10,8h1v1h-1zM11,8h1v1h-1zM16,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM24,8h1v1h-1zM27,8h1v1h-1zM3,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM25,9h1v1h-1zM28,9h1v1h-1zM0,10h1v1h-1zM1,10h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM21,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM0,11h1v1h-1zM1,11h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM19,11h1v1h-1zM24,11h1v1h-1zM27,11h1v1h-1zM0,12h1v1h-1zM1,12h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM5,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM12,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM25,13h1v1h-1zM28,13h1v1h-1zM1,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM9,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM1,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM11,15h1v1h-1zM15,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM27,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM4,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM22,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM1,17h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM7,17h1v1h-1zM8,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM28,17h1v1h-1zM0,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM18,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM1,19h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM7,19h1v1h-1zM10,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM0,20h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM12,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM11,22h1v1h-1zM13,22h1v1h-1zM17,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM27,22h1v1h-1zM28,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM9,23h1v1h-1zM15,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM28,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM16,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM10,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM21,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM26,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM16,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM24,27h1v1h-1zM27,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM15,28h1v1h-1zM18,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1z"/></svg>
+                <span>Conversar</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <figcaption><span><b>Verso</b> · Linho, grade pontilhada, QR para o WhatsApp</span><span>90 × 50 mm</span></figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btns = document.querySelectorAll('.zoom button');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.style.setProperty('--zoom', b.dataset.z);
+          btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

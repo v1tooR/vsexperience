@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#efefef">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="author" content="Victor Santos">
+  <meta name="description" content="Análise de mercado para a Marx Construtora: benchmarking de sete construtoras do Vale do Paraíba, diagnóstico dos canais atuais e o que a VS Experience pode fazer pelo crescimento da Marx.">
+  <title>Análise de mercado · Marx Construtora | VS Experience</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="VS Experience">
+  <meta property="og:title" content="Análise de mercado · Marx Construtora">
+  <meta property="og:description" content="O que o mercado da região já faz bem e onde a Marx pode ir além.">
+  <link rel="icon" href="../../assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
+  <script>document.documentElement.classList.add('motion-ready');</script>
+  <link rel="preload" href="../../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Roboto Flex'; font-style: normal; font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap; src: url(../../assets/fonts/roboto-flex-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+  <link rel="stylesheet" href="../../servicos/assets/servicos.css?v=dd113124">
+  <style>
+    /* ============================================================
+       Marx Construtora · análise de mercado (sem valores)
+       Página de aquecimento: ponto de partida, ativos, matriz de
+       benchmarking, diagnóstico, o que podemos fazer e convite
+       para a reunião presencial onde o investimento é apresentado.
+       ============================================================ */
+
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--dark-line-strong); color: var(--rose-soft); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .concept-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--grafite); color: var(--linho); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .anatomy .concept-tag { background: var(--linho); color: var(--grafite); }
+    .fine { margin: 24px 0 0; color: var(--text-muted); font-size: 14px; max-width: 78ch; }
+    .sub-title { margin: clamp(64px, 8vw, 104px) 0 22px; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 36px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.04; letter-spacing: -.02em; }
+
+    /* ---------- Palco do hero: fotos oficiais ---------- */
+    .dx-stage .stage-inner { position: absolute; inset: 0; }
+    .dx-photo { position: absolute; z-index: 2; right: 0; top: 30px; width: min(500px, 84%); aspect-ratio: 1 / 1.02; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--grafite); box-shadow: 0 1px 0 rgba(33, 33, 33, .4), 0 40px 70px -36px rgba(33, 33, 33, .55); }
+    .dx-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .dx-photo.is-small { z-index: 3; right: auto; left: 0; top: auto; bottom: 64px; width: min(250px, 44%); aspect-ratio: 4 / 3; border: 6px solid var(--linho); }
+    .dx-photo figcaption { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 99px; background: rgba(33, 33, 33, .78); color: var(--linho); font-size: 11px; font-weight: 600; }
+    .dx-float { left: auto; right: 26px; bottom: 28px; }
+    .dx-float .float-icon { background: hsl(0 80% 94%); color: var(--carmim); }
+    .dx-stage .stage-badge { width: 170px; }
+    .dx-caption { position: absolute; left: 0; bottom: 8px; margin: 0; color: var(--text-muted); font-size: 12px; }
+
+    /* ---------- Ponto de partida ---------- */
+    .mfacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--grafite); margin-bottom: clamp(56px, 7vw, 88px); }
+    .mfact { padding: 24px clamp(16px, 2.4vw, 28px) 26px 0; border-bottom: 1px solid var(--dark-line); }
+    .mfact + .mfact { padding-left: clamp(16px, 2.4vw, 28px); border-left: 1px solid var(--dark-line); }
+    .mfact strong { display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; font-variation-settings: "wdth" 116; line-height: 1; letter-spacing: -.02em; }
+    .mfact strong.is-sm { font-size: clamp(20px, 2vw, 26px); line-height: 1.1; }
+    .mfact span { color: var(--text-soft); font-size: 14px; }
+    .emp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); }
+    .emp-media { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--grafite); aspect-ratio: 16 / 10; }
+    .emp-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .emp:hover .emp-media img { transform: scale(1.035); }
+    .emp-media figcaption { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 99px; background: rgba(33, 33, 33, .78); color: var(--linho); font-size: 12px; font-weight: 600; }
+    .emp h3 { margin: 22px 0 6px; font-family: var(--font-display); font-size: clamp(28px, 2.8vw, 38px); font-weight: 780; font-variation-settings: "wdth" 114; line-height: 1; letter-spacing: -.02em; }
+    .emp > p { margin: 0 0 18px; color: var(--text-soft); font-size: 16px; }
+    .emp .case-facts div { grid-template-columns: 110px 1fr; }
+
+    /* ---------- Ativos que merecem mais destaque ---------- */
+    .assets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .assets li { padding: clamp(22px, 2.6vw, 30px) clamp(18px, 2.4vw, 32px) clamp(24px, 2.8vw, 34px) 0; border-bottom: 1px solid var(--dark-line); }
+    .assets li:not(:nth-child(3n+1)) { padding-left: clamp(18px, 2.4vw, 32px); border-left: 1px solid var(--dark-line); }
+    .assets small { color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .assets h3 { margin: 8px 0 8px; font-family: var(--font-display); font-size: clamp(21px, 2vw, 26px); font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.08; letter-spacing: -.015em; }
+    .assets p { margin: 0; color: var(--text-soft); font-size: 15px; }
+
+    /* ---------- Matriz de benchmarking (faixa Grafite) ---------- */
+    .matrix-wrap { overflow-x: auto; border-top: 1px solid var(--dark-line-strong); -webkit-overflow-scrolling: touch; }
+    .matrix { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14.5px; }
+    .matrix th, .matrix td { padding: 14px 10px; border-bottom: 1px solid var(--dark-line); text-align: center; vertical-align: middle; }
+    .matrix thead th { padding-top: 18px; color: var(--text-muted); font-size: 12.5px; font-weight: 700; line-height: 1.25; vertical-align: bottom; }
+    .matrix th[scope="row"], .matrix thead th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 0; background: var(--grafite); color: var(--text); font-weight: 600; text-align: left; min-width: 230px; }
+    .matrix thead th:first-child { color: var(--text-muted); }
+    .matrix .is-marx { background: rgba(238, 35, 36, .14); }
+    .matrix thead .is-marx { color: var(--rose-soft); }
+    .mk { display: inline-block; vertical-align: middle; width: 12px; height: 12px; border-radius: 50%; }
+    .mk.is-yes { background: var(--linho); }
+    .mk.is-part { box-shadow: inset 0 0 0 1.5px var(--linho); background: linear-gradient(90deg, var(--linho) 50%, transparent 50%); }
+    .mk.is-no { width: 12px; height: 2px; border-radius: 1px; background: var(--dark-line-strong); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; color: var(--text-muted); font-size: 13px; }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .scroll-hint { display: none; margin: 0 0 10px; color: var(--text-muted); font-size: 12.5px; }
+    .read { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: clamp(40px, 5vw, 56px); }
+    .read div { padding: 22px 24px; border-radius: var(--radius); }
+    .read .is-have { border: 1px solid var(--dark-line-strong); }
+    .read .is-gap { background: var(--carmim); }
+    .read small { color: var(--text-soft); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .read p { margin: 8px 0 0; color: var(--text); font-size: 16px; }
+
+    .bench { margin-top: clamp(64px, 8vw, 104px); border-top: 1px solid var(--dark-line-strong); }
+    .bench-head, .bench-row { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 44px); }
+    .bench-head { padding: 14px 0; color: var(--text-muted); font-size: 13px; font-weight: 700; }
+    .bench-row { padding: 24px 0; border-top: 1px solid var(--dark-line); }
+    .bench-name strong { display: block; font-family: var(--font-display); font-size: clamp(22px, 2vw, 28px); font-weight: 740; font-variation-settings: "wdth" 112; line-height: 1.05; letter-spacing: -.02em; }
+    .bench-name a { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--text-muted); font-size: 13px; text-decoration: underline; text-decoration-color: var(--dark-line-strong); text-underline-offset: .3em; transition: color .2s ease; }
+    .bench-name a:hover { color: var(--rose-soft); }
+    .bench-name a svg { width: 12px; height: 12px; }
+    .bench-row ul { display: grid; gap: 6px; }
+    .bench-row li { position: relative; padding-left: 16px; color: var(--text-soft); font-size: 14.5px; }
+    .bench-row li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--text-muted); }
+    .bench-opp { margin: 0; padding-left: 16px; border-left: 2px solid var(--cadmio); color: var(--text); font-size: 15px; font-weight: 600; }
+    .bench-opp span { display: none; }
+    .bench-close { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--dark-line-strong); }
+    .bench-close p { margin: 0; color: var(--text-soft); font-size: 16px; }
+    .bench-close .why-motto { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.08; letter-spacing: -.02em; color: var(--text); }
+
+    /* ---------- Diagnóstico ---------- */
+    .shift { border-top: 1px solid var(--grafite); }
+    .shift-head, .shift-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); }
+    .shift-head { padding: 16px 0 14px; color: var(--text-muted); font-size: 13px; font-weight: 700; }
+    .shift-head span:last-child { color: var(--carmim); }
+    .shift-row { padding: 18px 0; border-top: 1px solid var(--dark-line); }
+    .shift-row p { display: flex; gap: 12px; align-items: flex-start; margin: 0; font-size: 15px; }
+    .shift-row svg { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; }
+    .shift-row .was { color: var(--text-muted); }
+    .shift-row .now { color: var(--text); font-weight: 600; }
+    .shift-row .now svg { color: var(--carmim); }
+    .shift-k { display: none; }
+
+    /* ---------- O que podemos fazer ---------- */
+    .flow { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: clamp(64px, 8vw, 104px); }
+    .flow::before { content: ''; position: absolute; left: 0; right: 0; top: 21px; height: 2px; background: linear-gradient(90deg, var(--cadmio), var(--carmim) 60%, var(--grafite)); }
+    .flow li { position: relative; padding: 0 clamp(10px, 1.4vw, 20px) 0 0; }
+    .flow-dot { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: var(--radius-sm); background: var(--linho); border: 2px solid var(--grafite); color: var(--grafite); }
+    .flow li:first-child .flow-dot { background: var(--cadmio); border-color: var(--cadmio); color: var(--branco); }
+    .flow li:last-child .flow-dot { background: var(--grafite); color: var(--linho); }
+    .flow-dot svg { width: 20px; height: 20px; }
+    .flow small { display: block; color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .flow h3 { margin: 4px 0 8px; font-family: var(--font-display); font-size: clamp(20px, 1.8vw, 25px); font-weight: 740; font-variation-settings: "wdth" 112; line-height: 1.05; letter-spacing: -.02em; }
+    .flow p { margin: 0; color: var(--text-soft); font-size: 14px; }
+    .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .offer { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--dark-line-strong); border-radius: var(--radius); background: var(--linho); transition: border-color .35s var(--ease), transform .6s var(--ease); }
+    .offer:hover { border-color: var(--grafite); transform: translateY(-3px); }
+    .offer-media { position: relative; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; background: var(--grafite); }
+    .offer-media img { width: 100%; height: 100%; object-fit: cover; }
+    .offer-media.is-pattern { display: grid; place-items: center; background: repeating-linear-gradient(135deg, hsl(30 6% 20%) 0 14px, hsl(30 6% 24%) 14px 28px); color: var(--linho); }
+    .offer-media.is-pattern svg { width: 40px; height: 40px; }
+    .offer-media.is-carmim { display: grid; place-items: center; background: var(--carmim); color: var(--linho); }
+    .offer-media.is-carmim svg { width: 40px; height: 40px; }
+    .offer-body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 24px; }
+    .offer-body small { color: var(--carmim); font-size: 12px; font-weight: 700; }
+    .offer-body h3 { margin: 6px 0 8px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 27px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.05; letter-spacing: -.02em; }
+    .offer-body > p { margin: 0 0 16px; color: var(--text-soft); font-size: 15px; }
+    .offer-body ul { display: grid; gap: 0; margin-top: auto; border-top: 1px solid var(--dark-line); }
+    .offer-body li { display: flex; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 14px; }
+    .offer-body li svg { width: 14px; height: 14px; flex: 0 0 auto; margin-top: 4px; color: var(--carmim); }
+
+    /* ---------- Atendimento com IA (faixa Grafite) ---------- */
+    .chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: clamp(40px, 7vw, 96px); align-items: center; }
+    .chat-copy .section-title { margin-bottom: 20px; }
+    .chat-copy > p { color: var(--text-soft); font-size: 17px; max-width: 52ch; }
+    .cmp { margin-top: 28px; border-top: 1px solid var(--dark-line-strong); }
+    .cmp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--dark-line); font-size: 14.5px; }
+    .cmp-row.is-head { color: var(--text-muted); font-size: 12.5px; font-weight: 700; }
+    .cmp-row.is-head span:last-child { color: var(--rose-soft); }
+    .cmp-row span:first-child { color: var(--text-muted); }
+    .cmp-row:not(.is-head) span:last-child { color: var(--text); font-weight: 600; }
+    .wa { width: 100%; max-width: 360px; margin-inline: auto; padding: 8px; border-radius: 30px; background: #0f0f0f; box-shadow: 0 0 0 1px rgba(239, 239, 239, .14), 0 50px 80px -40px rgba(0, 0, 0, .9); }
+    .wa-screen { overflow: hidden; border-radius: 23px; background: #ece5dd; color: #1f1f1f; }
+    .wa-head { display: flex; align-items: center; gap: 10px; padding: 16px 14px 12px; background: hsl(168 62% 20%); color: #fff; }
+    .wa-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; overflow: hidden; flex: 0 0 auto; }
+    .wa-avatar img { width: 30px; height: auto; }
+    .wa-head strong { display: block; font-size: 14px; line-height: 1.2; }
+    .wa-head small { display: block; color: rgba(255, 255, 255, .78); font-size: 11.5px; }
+    .wa-body { display: flex; flex-direction: column; gap: 7px; min-height: 452px; padding: 14px 12px 16px; font-size: 13.5px; line-height: 1.42; }
+    .wa-day { align-self: center; margin-bottom: 4px; padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, .8); color: #54656f; font-size: 11px; font-weight: 600; }
+    .msg { position: relative; max-width: 86%; padding: 7px 10px 5px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .08); }
+    .msg.is-me { align-self: flex-end; background: #d9fdd3; }
+    .msg time { display: block; margin-top: 2px; color: #4f5f68; font-size: 10.5px; text-align: right; }
+    .msg.is-tag { align-self: center; max-width: none; padding: 6px 12px; background: hsl(36 60% 92%); color: hsl(30 40% 26%); font-size: 11.5px; font-weight: 700; text-align: center; box-shadow: none; }
+    .motion-ready .chat:not(.is-live) .msg { opacity: 0; transform: translateY(8px); }
+    .chat.is-live .msg { animation: msgIn .55s var(--ease) both; animation-delay: calc(var(--i) * .85s); }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+    .chat-note { margin: 14px 0 0; color: var(--text-muted); font-size: 12.5px; text-align: center; }
+
+    /* ---------- Convite para a reunião (painel Carmim) ---------- */
+    .meet .avg-value strong.is-word { display: block; margin-top: 14px; font-family: var(--font-display); font-size: clamp(44px, 5.4vw, 76px); font-weight: 860; font-variation-settings: "wdth" 118; line-height: .95; letter-spacing: -.03em; }
+    .meet .avg-value small { display: block; margin-top: 16px; max-width: 36ch; color: var(--text-soft); font-size: 15px; }
+    .meet .avg-value .button { margin-top: 26px; }
+    .meet-list { display: grid; border-top: 1px solid var(--dark-line-strong); counter-reset: meet; }
+    .meet-list li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--dark-line); counter-increment: meet; }
+    .meet-list li::before { content: counter(meet, decimal-leading-zero); color: var(--text-soft); font-size: 13px; font-weight: 700; padding-top: 4px; }
+    .meet-list strong { display: block; font-family: var(--font-display); font-size: clamp(19px, 1.8vw, 23px); font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.15; }
+    .meet-list span { display: block; margin-top: 3px; color: var(--text-soft); font-size: 14px; }
+    .closing-motto { margin: -8px 0 28px; color: var(--text-muted); font-size: 15px; }
+    .closing-motto strong { color: var(--text); }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 1100px) {
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+      .flow::before { display: none; }
+      .offers { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 1040px) {
+      .bench-head { display: none; }
+      .bench-row { grid-template-columns: 1fr 1fr; }
+      .bench-name { grid-column: 1 / -1; }
+      .chat-layout, .bench-close { grid-template-columns: 1fr; }
+      .mfacts { grid-template-columns: 1fr 1fr; }
+      .mfact + .mfact { padding-left: 0; border-left: 0; }
+      .mfact:nth-child(even) { padding-left: clamp(16px, 2.4vw, 28px); border-left: 1px solid var(--dark-line); }
+      .assets { grid-template-columns: 1fr 1fr; }
+      .assets li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+      .assets li:nth-child(even) { padding-left: clamp(18px, 2.4vw, 32px); border-left: 1px solid var(--dark-line); }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 860px) {
+      .emp-grid, .read { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .shift-head { display: none; }
+      .shift-row { grid-template-columns: 1fr; gap: 10px; }
+      .shift-k { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+      .shift-row .now .shift-k { color: var(--carmim); }
+      .bench-row { grid-template-columns: 1fr; }
+      .bench-opp span { display: block; margin-bottom: 2px; color: var(--rose-soft); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .offers { grid-template-columns: 1fr; }
+      .assets { grid-template-columns: 1fr; }
+      .assets li:nth-child(even) { padding-left: 0; border-left: 0; }
+      .matrix th[scope="row"], .matrix thead th:first-child { min-width: 168px; font-size: 13.5px; }
+    }
+    @media (max-width: 540px) {
+      .stage.dx-stage { min-height: 470px; margin-bottom: 40px; }
+      .dx-photo { width: 88%; }
+      .dx-photo.is-small { bottom: 40px; width: 52%; }
+      .dx-stage .stage-badge { width: 140px; }
+      .dx-float { right: 0; bottom: -6px; width: 210px; }
+      .dx-caption { bottom: -34px; }
+      .dx-photo:not(.is-small) figcaption { display: none; }
+      .mfacts { grid-template-columns: 1fr; }
+      .mfact:nth-child(even) { padding-left: 0; border-left: 0; }
+      .flow { grid-template-columns: 1fr; }
+      .wa-body { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-ready .chat:not(.is-live) .msg { opacity: 1; transform: none; }
+      .chat.is-live .msg { animation: none; }
+    }
+    @media print {
+      .motion-ready .chat:not(.is-live) .msg { opacity: 1; transform: none; }
+      .matrix { min-width: 0; }
+    }
+  </style>
+</head>
+<body data-whatsapp="Olá, Victor! Aqui é da Marx Construtora. Vi a análise de mercado e quero agendar a reunião presencial para conhecer a proposta.">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 8-6 4 6 4z"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="j-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="j-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></symbol>
+    <symbol id="j-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="j-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="j-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="j-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../" aria-label="Victor Santos · VS Experience, página inicial"><img src="../../assets/images/brand/logotipo-grafite.svg" alt="" width="198" height="24"></a>
+      <p class="client-chip">Análise de mercado · <span aria-current="page">Marx Construtora</span></p>
+      <nav class="nav-links" aria-label="Navegação da análise">
+        <a href="#ponto-de-partida" data-spy-link="ponto-de-partida">Ponto de partida</a>
+        <a href="#mercado" data-spy-link="mercado">Mercado</a>
+        <a href="#diagnostico" data-spy-link="diagnostico">Diagnóstico</a>
+        <a href="#o-que-fazer" data-spy-link="o-que-fazer">O que fazer</a>
+        <a class="nav-cta" href="#reuniao"><span>Agendar reunião</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="container"><p class="svc-word" data-svc-word>Diagnóstico</p></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title"><span class="context-line">Análise de mercado para a Marx Construtora</span> <span class="display">O mercado da região já se movimenta. <em>A Marx tem tudo para ir além.</em></span></h1>
+          <p class="hero-lead">Analisamos sete construtoras do Vale do Paraíba, percorremos os canais atuais da Marx e cruzamos tudo com o que vocês nos contaram. O resultado é um retrato honesto de onde a Marx está, do que o mercado já faz bem e de um caminho para transformar o acervo da construtora em vendas.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#mercado">Ver a análise <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="button button-secondary" href="#reuniao">Agendar reunião</a>
+          </div>
+          <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span>Análise feita em 2 de dezembro de 2026 a partir dos sites públicos das empresas citadas.</span></div>
+        </div>
+
+        <div class="stage dx-stage" role="group" aria-label="Imagens oficiais dos empreendimentos da Marx">
+          <div class="stage-inner">
+            <figure class="dx-photo"><img src="../img/cb-arquitetura.webp" alt="Perspectiva das torres do Residencial Campo Bello" width="1000" height="1028"><figcaption>Residencial Campo Bello · perspectiva ilustrativa</figcaption></figure>
+            <figure class="dx-photo is-small"><img src="../img/cb-lazer.webp" alt="Piscina do Residencial Campo Bello" width="1000" height="1028"><figcaption>Lazer · Campo Bello</figcaption></figure>
+            <div class="float-card dx-float" aria-hidden="true">
+              <span class="float-icon"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
+              <div><strong>6 frentes de oportunidade</strong><span>da presença digital à inteligência comercial</span><small>Diagnóstico · Marx Construtora</small></div>
+            </div>
+            <div class="stage-badge"><strong>7</strong><span>construtoras do Vale do Paraíba analisadas</span></div>
+          </div>
+          <p class="dx-caption">Imagens oficiais da Marx · perspectivas ilustrativas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FICHA ============ -->
+    <section class="spec-band" aria-label="Resumo da análise">
+      <div class="container spec-grid">
+        <div class="spec-item"><span>Construtoras analisadas</span><strong>7</strong></div>
+        <div class="spec-item"><span>Empreendimentos da Marx avaliados</span><strong>2</strong></div>
+        <div class="spec-item"><span>Frentes de oportunidade</span><strong>6</strong></div>
+        <div class="spec-item"><span>Próximo passo</span><strong>Reunião presencial</strong></div>
+      </div>
+    </section>
+
+    <!-- ============ PONTO DE PARTIDA ============ -->
+    <section class="section" id="ponto-de-partida" data-spy="ponto-de-partida" aria-labelledby="partida-titulo">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="partida-titulo">A Marx já tem o que muita construtora procura.</h2>
+          <p class="reveal delay-1">Trajetória desde 2008, certificações de qualidade, empreendimentos com lazer completo e um acervo rico de perspectivas, plantas e decorados. O ponto de partida é forte.</p>
+        </div>
+        <div class="mfacts reveal">
+          <div class="mfact"><strong class="num">2008</strong><span>início da trajetória da Marx em Caçapava</span></div>
+          <div class="mfact"><strong class="num">180</strong><span>imóveis construídos, entre casas e apartamentos</span></div>
+          <div class="mfact"><strong class="is-sm">ISO 9001 · PBQP-H</strong><span>e garantia GERIC da Caixa</span></div>
+          <div class="mfact"><strong class="is-sm">Caçapava e Vale do Paraíba</strong><span>região de atuação</span></div>
+        </div>
+        <div class="emp-grid">
+          <article class="emp reveal">
+            <figure class="emp-media"><img src="../img/cb-sala-jantar.webp" alt="Sala de jantar do apartamento decorado do Campo Bello" width="1600" height="1644" loading="lazy"><figcaption>Decorado · imagem ilustrativa</figcaption></figure>
+            <h3>Residencial Campo Bello</h3>
+            <p>Apresentado pela Marx como o primeiro empreendimento com sustentabilidade de Caçapava, com projeto assinado pela arquiteta Natalia Pieroni e pela designer de interiores Patrícia Tosta.</p>
+            <dl class="case-facts">
+              <div><dt>Sustentabilidade</dt><dd>Placas solares, reúso de água, coleta seletiva, washcar e bikes compartilhadas</dd></div>
+              <div><dt>Lazer</dt><dd>Mais de 10 opções, de piscina e academia a coworking e espaço pet</dd></div>
+              <div><dt>Plantas</dt><dd>59,85 m² e 62,12 m², com decorado e tour 360°</dd></div>
+            </dl>
+          </article>
+          <article class="emp reveal delay-1">
+            <figure class="emp-media"><img src="../img/sg-sacada.webp" alt="Sacada de apartamento do Residencial Sonho Grande" width="1544" height="1080" loading="lazy"><figcaption>Imagem ilustrativa</figcaption></figure>
+            <h3>Residencial Sonho Grande</h3>
+            <p>O primeiro empreendimento assinado pela Marx com a Caixa Econômica Federal, na Borda da Mata, perto de escolas, supermercados, posto de saúde e da Dutra.</p>
+            <dl class="case-facts">
+              <div><dt>Localização</dt><dd>Borda da Mata, Caçapava, a 1 km da Dutra</dd></div>
+              <div><dt>Lazer</dt><dd>Playground, área fitness, quadra, salões de festas e de jogos</dd></div>
+              <div><dt>Apartamentos</dt><dd>Sacada ampla, cozinha americana e sala integrada</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <h3 class="sub-title reveal">Ativos que merecem mais destaque</h3>
+        <ul class="assets">
+          <li class="reveal"><small>Trajetória</small><h3>Quase duas décadas em Caçapava</h3><p>Uma história iniciada em 2008, que pode ser contada com o peso que tem.</p></li>
+          <li class="reveal delay-1"><small>Qualidade</small><h3>Certificações reconhecidas</h3><p>ISO 9001, PBQP-H e a garantia GERIC da Caixa são provas de qualidade que convencem o comprador.</p></li>
+          <li class="reveal delay-2"><small>Assinatura</small><h3>Projeto premiado</h3><p>Campo Bello assinado por profissionais vencedoras do Prêmio Estilo Design 2021.</p></li>
+          <li class="reveal"><small>Sustentabilidade</small><h3>Um diferencial raro na região</h3><p>Placas solares, reúso de água e mobilidade compartilhada contam uma história que vai além do preço.</p></li>
+          <li class="reveal delay-1"><small>Localização</small><h3>A 1 km da Dutra</h3><p>Acesso rápido e serviços por perto, um argumento direto para quem trabalha na região.</p></li>
+          <li class="reveal delay-2"><small>Experiência</small><h3>Decorado e tour 360°</h3><p>Material de alto valor que hoje fica escondido no site e pode alimentar anúncios e conteúdos.</p></li>
+        </ul>
+        <p class="fine">Informações conferidas no site oficial da Marx em 2 de dezembro de 2026. As perspectivas são ilustrativas, como o próprio site indica.</p>
+      </div>
+    </section>
+
+    <!-- ============ MERCADO ============ -->
+    <section class="section anatomy" id="mercado" data-spy="mercado" aria-labelledby="mercado-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <h2 class="section-title reveal" id="mercado-titulo">O que o mercado da região já faz bem.</h2>
+          <p class="reveal delay-1">Sete construtoras do Vale do Paraíba, as mesmas boas práticas observadas lado a lado, e a Marx na última coluna. O objetivo não é copiar ninguém: é entender o padrão que o comprador da região já encontra.</p>
+        </div>
+
+        <p class="scroll-hint">Arraste a tabela para o lado para ver todas as empresas.</p>
+        <div class="matrix-wrap reveal" tabindex="0" role="region" aria-label="Matriz de boas práticas por construtora">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Boa prática observada</th>
+                <th scope="col">Reflora</th>
+                <th scope="col">Caveni</th>
+                <th scope="col">BPPlan</th>
+                <th scope="col">Sousa Araujo</th>
+                <th scope="col">Emplanej</th>
+                <th scope="col">RDC</th>
+                <th scope="col">Marcondes Cesar</th>
+                <th scope="col" class="is-marx">Marx hoje</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Portfólio organizado por estágio da obra</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">Página dedicada a cada empreendimento</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Plantas e galeria de imagens</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Tour virtual</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Formulário de interesse ou qualificação</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">História e trajetória em destaque</th>
+                <td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-part"></span><span class="sr-only">Parcial</span></td><td class="is-marx"><span class="mk is-yes"></span><span class="sr-only">Observado</span></td></tr>
+              <tr><th scope="row">Depoimentos e provas sociais</th>
+                <td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td class="is-marx"><span class="mk is-part"></span><span class="sr-only">Parcial</span></td></tr>
+              <tr><th scope="row">Blog ou conteúdo educativo</th>
+                <td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">Portal ou área do cliente</th>
+                <td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+              <tr><th scope="row">Busca de imóveis por cidade</th>
+                <td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-no"></span><span class="sr-only">Não observado</span></td><td><span class="mk is-yes"></span><span class="sr-only">Observado</span></td><td class="is-marx"><span class="mk is-no"></span><span class="sr-only">Não observado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="legend" aria-hidden="true"><span><i class="mk is-yes"></i>Observado</span><span><i class="mk is-part"></i>Parcial</span><span><i class="mk is-no"></i>Não observado no site</span></div>
+
+        <div class="read">
+          <div class="is-have reveal"><small>Onde a Marx já está</small><p>Páginas próprias para os empreendimentos, plantas, galeria e tour 360°. A base de conteúdo é tão boa quanto a das maiores da região.</p></div>
+          <div class="is-gap is-carmim reveal delay-1"><small>Onde a Marx pode avançar</small><p>Organização por estágio de obra, formulários de qualificação, conteúdo educativo, provas sociais reunidas e uma área do cliente.</p></div>
+        </div>
+
+        <div class="bench" role="table" aria-label="O que cada construtora faz bem e a oportunidade para a Marx">
+          <div class="bench-head" role="row"><span role="columnheader">Empresa</span><span role="columnheader">O que observamos no site</span><span role="columnheader">Oportunidade para a Marx</span></div>
+          <div class="bench-row reveal" role="row">
+            <div class="bench-name" role="cell"><strong>Reflora</strong><a href="https://www.reflora.com.br/" target="_blank" rel="noopener">reflora.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <ul role="cell"><li>Portfólio separado por estágio: lançamento, em obra, pronto e obras entregues</li><li>Páginas com plantas, perspectivas, decorado, tour virtual e formulário</li><li>Acesso a um portal do cliente</li></ul>
+            <p class="bench-opp" role="cell"><span>Oportunidade</span>Organizar e apresentar comercialmente os imóveis, classificados por estágio de construção.</p>
+          </div>
+          <div class="bench-row reveal" role="row">
+            <div class="bench-name" role="cell"><strong>Caveni</strong><a href="https://www.caveniconstrutora.com.br/" target="_blank" rel="noopener">caveniconstrutora.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <ul role="cell"><li>Propósito e trajetória em destaque</li><li>Conta a origem da empresa a partir da experiência dos fundadores</li><li>Empreendimentos com plantas e itens de lazer</li></ul>
+            <p class="bench-opp" role="cell"><span>Oportunidade</span>Fortalecer a história da Marx desde 2008 e sua autoridade regional.</p>
+          </div>
+          <div class="bench-row reveal" role="row">
+            <div class="bench-name" role="cell"><strong>BPPlan</strong><a href="https://www.bpplan.com.br/" target="_blank" rel="noopener">bpplan.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <ul role="cell"><li>Filtro do portfólio entre obras em andamento e entregues</li><li>Página por empreendimento com galeria, plantas e diferenciais</li><li>Formulário “Consultar unidades” e blog</li></ul>
+            <p class="bench-opp" role="cell"><span>Oportunidade</span>Transformar as páginas dos empreendimentos em ferramentas de venda.</p>
+          </div>
+          <div class="bench-row reveal" role="row">
+            <div class="bench-name" role="cell"><strong>Sousa Araujo</strong><a href="https://sousaaraujo.com.br/" target="_blank" rel="noopener">sousaaraujo.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <ul role="cell"><li>Comunicação emocional: “O nosso sonho é construir o seu”</li><li>Vídeos de depoimentos e de entrega de chaves</li><li>Filtros por estágio e por cidade</li></ul>
+            <p class="bench-opp" role="cell"><span>Oportunidade</span>Uma comunicação mais humana e próxima, baseada em provas sociais.</p>
+          </div>
+          <div class="bench-row reveal" role="row">
+            <div class="bench-name" role="cell"><strong>Emplanej</strong><a href="https://emplanej.com.br/" target="_blank" rel="noopener">emplanej.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <ul role="cell"><li>Blog com conteúdos para a decisão de compra</li><li>Formulário “Encontre seu lar ideal”, que pergunta dormitórios e metragem</li><li>Depoimentos curtos e área do cliente</li></ul>
+            <p class="bench-opp" role="cell"><span>Oportunidade</span>Melhorar a jornada de atendimento e criar conteúdos que ajudem a decidir.</p>
+          </div>
+          <div class="bench-row reveal" role="row">
+            <div class="bench-name" role="cell"><strong>RDC Construtora</strong><a href="https://www.rdcconstrutora.com.br/" target="_blank" rel="noopener">rdcconstrutora.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <ul role="cell"><li>Portfólio filtrado em cinco estágios, de lançamento a pronto para morar</li><li>Cards com tipo, metragem e dormitórios; banners amplos</li><li>Portal com posição financeira e pós-obra</li></ul>
+            <p class="bench-opp" role="cell"><span>Oportunidade</span>Fortalecer a percepção de qualidade e modernizar a experiência digital.</p>
+          </div>
+          <div class="bench-row reveal" role="row">
+            <div class="bench-name" role="cell"><strong>Marcondes Cesar</strong><a href="https://marcondescesar.com.br/" target="_blank" rel="noopener">marcondescesar.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <ul role="cell"><li>Catálogo com filtro por cidade, incluindo Caçapava</li><li>Empreendimentos na própria cidade da Marx</li><li>Blog e ferramentas como calculadora</li></ul>
+            <p class="bench-opp" role="cell"><span>Oportunidade</span>Disputar a mesma busca em Caçapava com mais competitividade e facilidade de descoberta.</p>
+          </div>
+        </div>
+        <div class="bench-close">
+          <p class="why-motto reveal">A Marx tem os ativos. Falta a estrutura digital para explorá-los.</p>
+          <p class="reveal delay-1">Observações feitas nos sites públicos em 2 de dezembro de 2026, apenas sobre o que está visível neles. “Não observado” não significa que a empresa não tenha o recurso. Não incluímos dados de tráfego, investimento em anúncios ou resultados comerciais, que não são públicos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DIAGNÓSTICO ============ -->
+    <section class="section" id="diagnostico" data-spy="diagnostico" aria-labelledby="diagnostico-titulo">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="diagnostico-titulo">O que os canais de hoje ainda não mostram.</h2>
+          <p class="reveal delay-1">Percorremos o site atual página por página. Nada aqui exige recomeçar do zero: é organizar, atualizar e colocar o acervo para trabalhar todos os dias.</p>
+        </div>
+        <div class="shift reveal" role="table" aria-label="Comparação entre o cenário atual e o que é possível">
+          <div class="shift-head" role="row"><span role="columnheader">Hoje</span><span role="columnheader">O que é possível</span></div>
+          <div class="shift-row" role="row">
+            <p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="shift-k">Hoje</b>O item “Empreendimentos” do menu não leva a uma página própria.</span></p>
+            <p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="shift-k">Possível</b>Um catálogo organizado por estágio, pronto para os próximos lançamentos.</span></p>
+          </div>
+          <div class="shift-row" role="row">
+            <p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="shift-k">Hoje</b>Não existe uma página de evolução das obras, e o andamento não aparece no site.</span></p>
+            <p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="shift-k">Possível</b>Registros frequentes da obra, em vídeo e foto, como prova de transparência.</span></p>
+          </div>
+          <div class="shift-row" role="row">
+            <p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="shift-k">Hoje</b>Alguns textos ficaram datados, como “ainda em 2022” e “14 anos de história”.</span></p>
+            <p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="shift-k">Possível</b>Uma comunicação atual, que conta a trajetória desde 2008 e valoriza as certificações.</span></p>
+          </div>
+          <div class="shift-row" role="row">
+            <p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="shift-k">Hoje</b>Os depoimentos de compradores estão espalhados e a página de depoimentos traz apenas uma imagem.</span></p>
+            <p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="shift-k">Possível</b>Histórias de compradores e entregas de chaves reunidas, com autorização.</span></p>
+          </div>
+          <div class="shift-row" role="row">
+            <p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="shift-k">Hoje</b>O atendimento automático segue respostas e menus predefinidos.</span></p>
+            <p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="shift-k">Possível</b>Um assistente com IA que entende perguntas abertas, qualifica e encaminha ao corretor.</span></p>
+          </div>
+          <div class="shift-row" role="row">
+            <p class="was" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dash"/></svg><span><b class="shift-k">Hoje</b>Sem blog nem conteúdos para quem pesquisa sobre comprar imóvel em Caçapava.</span></p>
+            <p class="now" role="cell"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><b class="shift-k">Possível</b>Ser encontrada no Google por quem procura imóvel na região, além da mídia paga.</span></p>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal">Seis frentes de oportunidade</h3>
+        <div class="outcomes">
+          <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-2"/></svg></span><h3>Presença digital</h3><p>Modernizar a comunicação e reforçar a percepção de qualidade, profissionalismo e autoridade.</p></div>
+          <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-1"/></svg></span><h3>Marketing de performance</h3><p>Uma operação contínua de aquisição de compradores, com planejamento, testes e otimização.</p></div>
+          <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cam"/></svg></span><h3>Produção de conteúdo</h3><p>Os próprios empreendimentos como fonte: qualidade construtiva, evolução das obras e diferenciais.</p></div>
+          <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-3"/></svg></span><h3>Inteligência comercial</h3><p>Um atendimento que compreende perguntas, qualifica compradores e encaminha oportunidades.</p></div>
+          <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Crescimento orgânico</h3><p>Uma estrutura digital que amplia a visibilidade no Google e gera oportunidades além da mídia paga.</p></div>
+          <div class="outcome reveal"><span class="outcome-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-6"/></svg></span><h3>Inteligência de dados</h3><p>Ligar o investimento em marketing aos indicadores e, com integração, aos resultados comerciais.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O QUE PODEMOS FAZER ============ -->
+    <section class="section" id="o-que-fazer" data-spy="o-que-fazer" aria-labelledby="fazer-titulo" style="padding-top: 0">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="fazer-titulo">O que podemos fazer pela Marx.</h2>
+          <p class="reveal delay-1">Mais do que presença digital: uma estrutura completa de crescimento, em que marketing, tecnologia, audiovisual e inteligência artificial trabalham como uma só operação.</p>
+        </div>
+        <ol class="flow">
+          <li class="reveal"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-1"/></svg></span><small>01</small><h3>Atração</h3><p>Tráfego pago, redes sociais e pesquisas orgânicas.</p></li>
+          <li class="reveal delay-1"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-2"/></svg></span><small>02</small><h3>Captação</h3><p>Website, formulários e WhatsApp.</p></li>
+          <li class="reveal delay-2"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-3"/></svg></span><small>03</small><h3>Qualificação</h3><p>Atendimento inteligente com IA.</p></li>
+          <li class="reveal"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-4"/></svg></span><small>04</small><h3>Relacionamento</h3><p>Encaminhamento para a equipe comercial.</p></li>
+          <li class="reveal delay-1"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-5"/></svg></span><small>05</small><h3>Conversão</h3><p>Visitas, propostas e vendas.</p></li>
+          <li class="reveal delay-2"><span class="flow-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-6"/></svg></span><small>06</small><h3>Inteligência</h3><p>Análise dos resultados e otimização contínua.</p></li>
+        </ol>
+
+        <div class="offers">
+          <article class="offer reveal">
+            <figure class="offer-media"><img src="../img/cb-lazer.webp" alt="" width="1000" height="1028" loading="lazy"></figure>
+            <div class="offer-body"><small>01 · Performance</small><h3>Anúncios que trazem compradores</h3><p>Campanhas no Meta e no Google planejadas por empreendimento e otimizadas pela qualidade dos contatos, não só pelo volume.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento mensal por empreendimento</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Criativos em rotação constante</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Testes e otimização contínuos</li></ul></div>
+          </article>
+          <article class="offer reveal delay-1">
+            <figure class="offer-media"><img src="../img/cb-sala-estar.webp" alt="" width="593" height="612" loading="lazy"></figure>
+            <div class="offer-body"><small>02 · Conteúdo</small><h3>Criativos toda semana</h3><p>Novas peças para anúncios e redes sobre lazer, plantas, decorado, localização e a conquista da casa própria.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Estáticos, carrosséis e vídeos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Roteiros, legendas e design</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Calendário editorial</li></ul></div>
+          </article>
+          <article class="offer reveal delay-2">
+            <figure class="offer-media is-pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cam"/></svg></figure>
+            <div class="offer-body"><small>03 · Audiovisual</small><h3>A obra em tempo real</h3><p>Visitas frequentes aos empreendimentos para registrar a evolução da obra e produzir material para campanhas e redes.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Visitas quinzenais</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Vídeos de atualização de obra</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Banco de imagens próprio</li></ul></div>
+          </article>
+          <article class="offer reveal">
+            <figure class="offer-media is-carmim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></figure>
+            <div class="offer-body"><small>04 · Atendimento</small><h3>Um assistente com IA</h3><p>No lugar das respostas fixas, um atendimento que entende o comprador, qualifica e encaminha ao corretor, inclusive fora do horário comercial.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Linguagem natural, sem menus</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Somente informações oficiais da Marx</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Transferência para atendimento humano</li></ul></div>
+          </article>
+          <article class="offer reveal delay-1">
+            <figure class="offer-media"><img src="../img/cb-arquitetura.webp" alt="" width="1000" height="1028" loading="lazy" style="object-position: center 30%"></figure>
+            <div class="offer-body"><small>05 · Website e SEO</small><h3>Um site que vende</h3><p>Catálogo por estágio, páginas de empreendimento que funcionam como vendedor, evolução das obras e blog, tudo preparado para o Google.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Novo visual, pensado primeiro para o celular</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>SEO local para Caçapava e região</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Painel para cadastrar lançamentos</li></ul></div>
+          </article>
+          <article class="offer reveal delay-2">
+            <figure class="offer-media is-pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#j-6"/></svg></figure>
+            <div class="offer-body"><small>06 · Dados</small><h3>Decisões com base em números</h3><p>Indicadores de marketing reunidos num relatório claro, com uma conversa estratégica todo mês para definir os próximos passos.</p>
+              <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Custo por lead qualificado</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Relatório mensal</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Reunião estratégica</li></ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ATENDIMENTO COM IA ============ -->
+    <section class="section anatomy" id="ia" aria-labelledby="ia-titulo">
+      <div class="container chat-layout">
+        <div class="chat-copy">
+          <span class="concept-tag reveal">Demonstração conceitual</span>
+          <h2 class="section-title reveal" id="ia-titulo" style="margin-top: 18px">Do “olá” ao especialista certo.</h2>
+          <p class="reveal delay-1">Uma prévia de como o atendimento da Marx pode funcionar: acolher, entender o momento de quem chega e conduzir ao próximo passo, sem prometer o que só a equipe comercial pode confirmar.</p>
+          <div class="cmp reveal delay-2" role="table" aria-label="Chatbot convencional comparado ao assistente com IA">
+            <div class="cmp-row is-head" role="row"><span role="columnheader">Chatbot convencional</span><span role="columnheader">Assistente com IA</span></div>
+            <div class="cmp-row" role="row"><span role="cell">Respostas predefinidas</span><span role="cell">Respostas contextualizadas</span></div>
+            <div class="cmp-row" role="row"><span role="cell">Dependência de menus</span><span role="cell">Linguagem natural</span></div>
+            <div class="cmp-row" role="row"><span role="cell">Qualificação limitada</span><span role="cell">Qualificação contextualizada</span></div>
+            <div class="cmp-row" role="row"><span role="cell">Pouco personalizado</span><span role="cell">Adaptado a cada comprador</span></div>
+          </div>
+        </div>
+        <div class="reveal delay-1">
+          <div class="wa chat" id="chatDemo" role="img" aria-label="Demonstração conceitual de conversa entre um cliente e o assistente da Marx no WhatsApp">
+            <div class="wa-screen">
+              <div class="wa-head"><span class="wa-avatar"><img src="../img/logo-marx.webp" alt="" width="640" height="253"></span><div><strong>Marx Construtora</strong><small>Assistente · online</small></div></div>
+              <div class="wa-body" aria-hidden="true">
+                <span class="wa-day">Hoje</span>
+                <div class="msg is-me" style="--i:0">Olá! Gostaria de conhecer os apartamentos da Marx em Caçapava.<time>19:42</time></div>
+                <div class="msg" style="--i:1">Olá! Que bom receber seu contato. Posso ajudar você a conhecer nossos empreendimentos. Está buscando seu primeiro imóvel, um imóvel para sua família ou uma oportunidade de investimento?<time>19:42</time></div>
+                <div class="msg is-me" style="--i:2">Meu primeiro apartamento.<time>19:43</time></div>
+                <div class="msg" style="--i:3">Entendi! Você gostaria de conhecer as opções disponíveis ou conversar com nossa equipe sobre possibilidades de financiamento?<time>19:43</time></div>
+                <div class="msg is-me" style="--i:4">Quero conhecer as opções disponíveis.<time>19:43</time></div>
+                <div class="msg" style="--i:5">Perfeito! Vou ajudar você a encontrar as informações mais adequadas e, caso deseje, encaminhar seu atendimento para um de nossos especialistas.<time>19:44</time></div>
+                <div class="msg is-tag" style="--i:6">Perfil registrado · primeiro imóvel · pronto para o corretor</div>
+              </div>
+            </div>
+          </div>
+          <p class="chat-note">Demonstração conceitual · não é um atendimento real</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONVITE PARA A REUNIÃO ============ -->
+    <section class="section meet" id="reuniao" aria-labelledby="reuniao-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="reuniao-titulo">O plano completo, apresentado pessoalmente.</h2>
+          <p class="section-lead reveal delay-1">Preparamos uma proposta com dois projetos independentes e complementares, desenhada para o momento da Marx. Ela merece uma conversa olho no olho, com espaço para perguntas e ajustes.</p>
+        </div>
+        <div class="avg-panel reveal">
+          <div class="avg-value">
+            <span>Escopo e investimento</span>
+            <strong class="is-word">Na reunião.</strong>
+            <small>Inclui uma condição especial para quem implantar o novo website e o assistente de IA juntos.</small>
+            <a class="button button-primary" href="https://wa.me/5512991833641" data-whatsapp target="_blank" rel="noopener">Agendar reunião presencial <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg></a>
+          </div>
+          <ol class="meet-list" aria-label="O que será apresentado na reunião">
+            <li><div><strong>O plano de crescimento para os próximos meses</strong><span>Prioridades, empreendimentos e jornada de cada comprador.</span></div></li>
+            <li><div><strong>A operação de marketing, frente por frente</strong><span>Tráfego pago, criativos, captação de obras, IA e dados.</span></div></li>
+            <li><div><strong>O conceito do novo website</strong><span>Telas, estrutura de páginas e a estratégia de SEO para Caçapava.</span></div></li>
+            <li><div><strong>Investimento e condições</strong><span>Valores por projeto, formas de pagamento e a condição especial de implantação conjunta.</span></div></li>
+            <li><div><strong>Cronograma e primeiros passos</strong><span>O que acontece nas primeiras semanas depois da aprovação.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FECHAMENTO ============ -->
+    <section class="closing" id="contato" aria-labelledby="contato-titulo">
+      <canvas class="closing-canvas" data-gradient="cortina" data-curtain="300" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="container">
+        <div class="closing-grid">
+          <div class="closing-copy reveal">
+            <h2 class="closing-title" id="contato-titulo">Vamos marcar <span>uma conversa?</span></h2>
+            <p>A Marx Construtora constrói espaços que transformam a vida das pessoas. Queremos mostrar, pessoalmente, como construir junto com vocês uma estrutura digital à altura dessa responsabilidade. Levamos a apresentação até a Marx ou onde for melhor para vocês.</p>
+            <p class="closing-motto"><strong>VS Experience</strong> · Design. Tecnologia. Estratégia.</p>
+            <div class="closing-actions">
+              <a class="button button-primary" href="https://wa.me/5512991833641" data-whatsapp target="_blank" rel="noopener">Agendar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></a>
+              <button class="button button-secondary" id="copyLink" type="button">Copiar link</button>
+            </div>
+          </div>
+          <div class="proposal-meta reveal delay-1">
+            <div class="meta-row"><span>Cliente</span><strong>Marx Construtora</strong></div>
+            <div class="meta-row"><span>Material</span><strong>Análise de mercado e diagnóstico</strong></div>
+            <div class="meta-row"><span>Construtoras analisadas</span><strong>7 no Vale do Paraíba</strong></div>
+            <div class="meta-row"><span>Próximo passo</span><strong>Reunião presencial</strong></div>
+            <div class="meta-row"><span>Na reunião</span><strong>Plano, conceito do site e investimento</strong></div>
+          </div>
+        </div>
+        <div class="signature"><img src="../../assets/images/brand/logotipo-linho.svg" alt="Victor Santos · VS Experience" width="198" height="24" loading="lazy"><span>Victor Santos · CNPJ 63.282.462/0001-69 · (12) 99183-3641 · vsexperience.com.br</span><span>Análise de mercado · 2 de dezembro de 2026</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Link copiado</div>
+  <script src="../../assets/js/vendor/lenis.min.js?v=06586536"></script>
+  <script src="../../assets/js/vs-gradient.js?v=ccf7558b"></script>
+  <script src="../../servicos/assets/servicos.js?v=be2356e0"></script>
+  <script>
+    /* Conversa de demonstração: as mensagens entram em sequência quando o celular aparece. */
+    (function () {
+      var chat = document.getElementById('chatDemo');
+      if (!chat) return;
+      if (!('IntersectionObserver' in window)) { chat.classList.add('is-live'); return; }
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { chat.classList.add('is-live'); io.disconnect(); }
+      }, { threshold: 0.4 });
+      io.observe(chat);
+    })();
+  </script>
+</body>
+</html>
