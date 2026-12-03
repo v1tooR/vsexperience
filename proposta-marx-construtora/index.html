@@ -13,6 +13,16 @@
   <meta property="og:site_name" content="VS Experience">
   <meta property="og:title" content="Proposta · Marx Construtora × VS Social e VS Experience">
   <meta property="og:description" content="Mais do que presença digital. Uma estrutura completa de crescimento.">
+  <meta property="og:url" content="https://vsexperience.com.br/proposta-marx-construtora/">
+  <meta property="og:image" content="https://vsexperience.com.br/proposta-marx-construtora/img/og-proposta.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Proposta comercial para a Marx Construtora · VS Social e VS Experience">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proposta · Marx Construtora × VS Social e VS Experience">
+  <meta name="twitter:description" content="Mais do que presença digital. Uma estrutura completa de crescimento.">
+  <meta name="twitter:image" content="https://vsexperience.com.br/proposta-marx-construtora/img/og-proposta.jpg">
   <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
   <script>document.documentElement.classList.add('motion-ready');</script>
@@ -727,6 +737,39 @@
       .spec-item:nth-child(4) { border-right: 0; }
       .spec-item:nth-child(5) { grid-column: 1 / -1; padding-left: 0; }
     }
+    /* ---------- Investimento em três partes ---------- */
+    .inv { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+    .inv-card { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 32px); border: 1px solid var(--grafite); border-radius: var(--radius); }
+    .inv-card.is-main { background: var(--carmim); border-color: var(--carmim); color: var(--text); }
+    .inv-card.is-ext { border-style: dashed; }
+    .inv-tag { margin-bottom: 6px; color: var(--text-soft); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .inv-line { padding: 18px 0; border-bottom: 1px solid var(--dark-line); }
+    .inv-line:last-child { padding-bottom: 0; border-bottom: 0; }
+    .inv-line span { display: block; font-size: 15px; font-weight: 600; }
+    .inv-line strong { display: block; margin-top: 8px; font-family: var(--font-display); font-size: clamp(24px, 2.3vw, 30px); font-weight: 820; font-variation-settings: "wdth" 114; line-height: 1; letter-spacing: -.02em; }
+    .inv-card.is-main .inv-line strong { font-size: clamp(34px, 3.4vw, 46px); font-weight: 860; }
+    .inv-line strong em { margin-left: 6px; font-family: var(--font); font-size: 14px; font-style: normal; font-weight: 600; letter-spacing: 0; opacity: .85; }
+    .inv-line small { display: block; margin-top: 8px; color: var(--text-soft); font-size: 13.5px; }
+    .pay-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--grafite); counter-reset: none; }
+    .pay-steps li { display: grid; align-content: start; gap: 4px; padding: 22px 22px 6px 0; }
+    .pay-steps li + li { padding-left: 22px; border-left: 1px solid var(--dark-line); }
+    .pay-steps b { color: var(--carmim); font-size: 13px; font-weight: 700; }
+    .pay-steps span { color: var(--text-soft); font-size: 14px; font-weight: 600; }
+    .pay-steps strong { font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); font-weight: 860; font-variation-settings: "wdth" 116; line-height: 1.05; letter-spacing: -.02em; }
+    .pay-steps strong em { margin-left: 6px; color: var(--text-muted); font-family: var(--font); font-size: 14px; font-style: normal; font-weight: 600; letter-spacing: 0; }
+    .pay-steps small { color: var(--text-soft); font-size: 14px; }
+    #investimento .combo-note { margin-top: clamp(32px, 4vw, 44px); }
+    @media (max-width: 960px) {
+      .inv { grid-template-columns: 1fr; }
+      .pay-steps { grid-template-columns: 1fr; }
+      .pay-steps li, .pay-steps li + li { padding: 18px 0; border-left: 0; }
+      .pay-steps li + li { border-top: 1px solid var(--dark-line); }
+    }
+    @media print {
+      .inv-card.is-main { background: #fff !important; color: #212121 !important; border: 1px solid var(--carmim); --text: #212121; --text-soft: #444; --text-muted: #555; --dark-line: rgba(33, 33, 33, .14); }
+    }
+    .mx-stage .browser-url, .mx-stage .browser-live { font-size: 11px; }
+    .prop-price strong em, .ia-care strong.num em { font-size: 14px; }
   </style>
 </head>
 <body data-whatsapp="Olá, Victor! Aqui é da Marx Construtora. Li a proposta da VS Social e da VS Experience e quero conversar sobre os próximos passos.">
@@ -1237,7 +1280,7 @@
           <div class="drone-copy">
             <span class="drone-tag">Incluído na mensalidade</span>
             <h3>Drone nas captações, sem mudar o investimento.</h3>
-            <p>As duas visitas do mês também registram os empreendimentos do alto. A gravação com drone já está dentro dos R$ 5.889.</p>
+            <p>As duas visitas do mês também registram os empreendimentos do alto. A gravação com drone já está dentro da mensalidade da VS Social, sem custo extra.</p>
             <ul class="drone-uses">
               <li><strong>O conjunto inteiro</strong><span>Torres, lazer e implantação num único plano, como nenhuma foto do chão consegue mostrar.</span></li>
               <li><strong>A obra vista do alto</strong><span>O mesmo ponto e a mesma altura a cada visita, para o avanço ficar evidente em segundos.</span></li>
@@ -1293,28 +1336,9 @@
     <section class="section plans-section" id="composicao" aria-labelledby="composicao-titulo" style="padding-top: 0">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title reveal" id="composicao-titulo">Sete frentes, um investimento mensal.</h2>
-          <p class="section-lead reveal delay-1">Os valores individuais mostram como o pacote integrado se compõe. Eles não são necessariamente os preços de cada serviço contratado separadamente.</p>
+          <h2 class="section-title reveal" id="composicao-titulo">O que a Marx recebe todo mês.</h2>
+          <p class="section-lead reveal delay-1">Sete frentes, uma equipe e um só planejamento. Na prática, a operação mensal da VS Social entrega:</p>
         </div>
-        <div class="avg-panel reveal">
-          <div class="avg-value">
-            <span>Mensalidade VS Social</span>
-            <strong class="num">R$ 5.889</strong>
-            <small>Honorários da VS Social pela operação completa. Pagamento mensal antecipado, contrato inicial sugerido de seis meses.</small>
-          </div>
-          <div class="ledger" role="table" aria-label="Composição do investimento mensal">
-            <div class="ledger-row" role="row"><span role="cell">Estratégia e análise da concorrência</span><strong class="num" role="cell">R$ 689</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Planejamento editorial, legendas e roteiros</span><strong class="num" role="cell">R$ 489</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Duas captações presenciais de foto, vídeo e drone</span><strong class="num" role="cell">R$ 1.290</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Design e produção das 8 publicações para o feed</span><strong class="num" role="cell">R$ 1.590</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Aprovação, agendamento e publicação</span><strong class="num" role="cell">R$ 390</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Gestão de Google Ads e Meta Ads<small>inclui as 4 publicações exclusivas para tráfego</small></span><strong class="num" role="cell">R$ 1.189</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Relatório de desempenho e recomendações</span><strong class="num" role="cell">R$ 252</strong></div>
-            <div class="ledger-row is-total" role="row"><span role="cell">Mensalidade VS Social</span><strong class="num" role="cell">R$ 5.889</strong></div>
-          </div>
-        </div>
-
-        <h3 class="sub-title reveal">O que a Marx recebe todo mês</h3>
         <div class="deliv reveal">
           <div><strong class="num">8</strong><span>publicações para o feed</span></div>
           <div><strong class="num">4</strong><span>publicações exclusivas para tráfego</span></div>
@@ -1412,7 +1436,7 @@
           <div class="prop-price reveal delay-2">
             <span>Investimento</span>
             <strong class="num">R$ 4.000</strong>
-            <small>Pagamento único, com o assistente de IA incluso · prazo estimado de 30 a 45 dias úteis.</small>
+            <small>Pagamento único, com o assistente de IA incluso. Prazo estimado de 30 a 45 dias úteis e suporte corretivo por 30 dias após a publicação.</small>
           </div>
         </div>
 
@@ -1551,22 +1575,6 @@
         </div>
         <p class="promise reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Uma base para crescer de forma consistente.</strong> Não prometemos posições específicas no Google nem quantidades garantidas de leads: posicionamento orgânico depende de tempo, concorrência e da continuidade do trabalho.</span></p>
 
-        <div class="avg-panel reveal" style="margin-top: clamp(56px, 7vw, 88px)">
-          <div class="avg-value">
-            <span>Website com assistente de IA · pagamento único</span>
-            <strong class="num">R$ 4.000</strong>
-            <small>Prazo estimado de 30 a 45 dias úteis, condicionado ao recebimento de materiais, acessos e aprovações. Suporte corretivo por 30 dias após a publicação.</small>
-          </div>
-          <div class="ledger" role="table" aria-label="Composição do investimento no website">
-            <div class="ledger-row" role="row"><span role="cell">Diagnóstico, arquitetura e pesquisa SEO</span><strong class="num" role="cell">R$ 450</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">UI/UX Design e copywriting</span><strong class="num" role="cell">R$ 650</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Desenvolvimento e painel administrativo</span><strong class="num" role="cell">R$ 1.150</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">SEO técnico, performance e migração</span><strong class="num" role="cell">R$ 600</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Integrações, rastreamento e publicação</span><strong class="num" role="cell">R$ 300</strong></div>
-            <div class="ledger-row" role="row"><span role="cell">Implantação do assistente de IA no WhatsApp<small>detalhada na seção do assistente</small></span><strong class="num" role="cell">R$ 850</strong></div>
-            <div class="ledger-row is-total" role="row"><span role="cell">Investimento total</span><strong class="num" role="cell">R$ 4.000</strong></div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1707,11 +1715,11 @@
             <h3>Gestão contínua de SEO</h3>
             <p>Para ampliar, mês a mês, a presença da Marx nos mecanismos de busca.</p>
             <div class="pay-rows">
-              <div class="pay-row"><span>Pesquisa de oportunidades e palavras-chave</span><strong>R$ 200</strong></div>
-              <div class="pay-row"><span>Dois artigos estratégicos mensais</span><strong>R$ 400</strong></div>
-              <div class="pay-row"><span>Otimizações técnicas e on-page</span><strong>R$ 250</strong></div>
-              <div class="pay-row"><span>Gestão de SEO local</span><strong>R$ 200</strong></div>
-              <div class="pay-row"><span>Monitoramento de posicionamento</span><strong>R$ 150</strong></div>
+              <div class="pay-row"><span>Pesquisa de oportunidades e palavras-chave</span></div>
+              <div class="pay-row"><span>Dois artigos estratégicos mensais</span></div>
+              <div class="pay-row"><span>Otimizações técnicas e on-page</span></div>
+              <div class="pay-row"><span>Gestão de SEO local</span></div>
+              <div class="pay-row"><span>Monitoramento de posicionamento</span></div>
             </div>
             <div class="care-price"><strong class="num">R$ 1.200</strong><span>por mês</span></div>
           </div>
@@ -1723,44 +1731,38 @@
     <section class="section" id="investimento" data-spy="investimento" aria-labelledby="investimento-titulo" style="padding-top: 0">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title reveal" id="investimento-titulo">Resumo dos investimentos.</h2>
-          <p class="section-lead reveal delay-1">Cada item aparece separado, para ficar claro o que é mensalidade da VS Social, o que são projetos e serviços da VS Experience e o que é verba de mídia paga direto às plataformas.</p>
+          <h2 class="section-title reveal" id="investimento-titulo">Investimento, em três partes.</h2>
+          <p class="section-lead reveal delay-1">Para não misturar valores: o que a Marx paga à VS para começar, o que vai direto para as plataformas e o que é opcional, para contratar quando fizer sentido.</p>
         </div>
 
-        <div class="sum reveal" role="table" aria-label="Resumo dos investimentos">
-          <div class="sum-head" role="row"><span role="columnheader">Serviço</span><span role="columnheader">Investimento</span><span role="columnheader">Modalidade</span></div>
-          <div class="sum-row" role="row"><span role="cell">Social media e tráfego · VS Social</span><strong class="num" role="cell">R$ 5.889</strong><em role="cell">Mensal</em></div>
-          <div class="sum-row" role="row"><span role="cell">Produção para YouTube · VS Social</span><strong role="cell">Sob orçamento</strong><em role="cell">Opcional</em></div>
-          <div class="sum-row" role="row"><span role="cell">Website com assistente de IA · VS Experience</span><strong class="num" role="cell">R$ 4.000</strong><em role="cell">Único</em></div>
-          <div class="sum-row" role="row"><span role="cell">Gestão contínua do assistente de IA</span><strong class="num" role="cell">R$ 600</strong><em role="cell">Mensal e opcional</em></div>
-          <div class="sum-row" role="row"><span role="cell">SEO contínuo</span><strong class="num" role="cell">R$ 1.200</strong><em role="cell">Mensal e opcional</em></div>
-          <div class="sum-row is-media" role="row"><span role="cell">Verba publicitária sugerida · paga às plataformas</span><strong class="num" role="cell">R$ 3.000 a R$ 5.000</strong><em role="cell">Mensal</em></div>
-          <div class="sum-row is-bonus" role="row"><span role="cell">Consultoria de engenharia de processos · Lauany Toledo</span><strong role="cell"><s class="num">R$ 5.200</s> Bônus</strong><em role="cell">VS Social + website</em></div>
+        <div class="inv">
+          <div class="inv-card is-main is-carmim reveal">
+            <span class="inv-tag">Para começar · pago à VS</span>
+            <div class="inv-line"><span>Social media e tráfego · VS Social</span><strong class="num">R$ 5.889<em>/mês</em></strong><small>Contrato inicial sugerido de 6 meses, com pagamento mensal antecipado.</small></div>
+            <div class="inv-line"><span>Website com assistente de IA · VS Experience</span><strong class="num">R$ 4.000<em>único</em></strong><small>50% na aprovação e 50% na entrega. A implantação da IA já está inclusa.</small></div>
+          </div>
+          <div class="inv-card is-ext reveal delay-1">
+            <span class="inv-tag">Direto às plataformas</span>
+            <div class="inv-line"><span>Verba de anúncios no Google e na Meta</span><strong class="num">R$ 3.000 a 5.000<em>/mês</em></strong><small>Começa em R$ 3.000, conforme o estudo de mídia, e só aumenta com aprovação da Marx.</small></div>
+            <div class="inv-line"><span>Serviços usados pelo assistente de IA</span><strong>Conforme o uso</strong><small>Modelo de IA, API oficial do WhatsApp e, se houver, CRM. Estimados antes da implantação.</small></div>
+          </div>
+          <div class="inv-card reveal delay-2">
+            <span class="inv-tag">Opcionais</span>
+            <div class="inv-line"><span>Gestão contínua do assistente de IA</span><strong class="num">R$ 600<em>/mês</em></strong><small>Começa depois da implantação.</small></div>
+            <div class="inv-line"><span>SEO contínuo</span><strong class="num">R$ 1.200<em>/mês</em></strong><small>Dois artigos por mês, otimizações e SEO local.</small></div>
+            <div class="inv-line"><span>Produção para YouTube</span><strong>Sob orçamento</strong><small>Por vídeo, por empreendimento ou em série.</small></div>
+          </div>
         </div>
+
+        <h3 class="sub-title reveal">Na prática, com as duas propostas contratadas</h3>
+        <ol class="pay-steps reveal">
+          <li><b>01</b><span>Na aprovação</span><strong class="num">R$ 7.889</strong><small>1ª mensalidade da VS Social (R$&nbsp;5.889) + 50% do website (R$&nbsp;2.000).</small></li>
+          <li><b>02</b><span>Na entrega do website</span><strong class="num">R$ 2.000</strong><small>Os 50% restantes, em 30 a 45 dias úteis.</small></li>
+          <li><b>03</b><span>Nos meses seguintes</span><strong class="num">R$ 5.889<em>/mês</em></strong><small>Só a mensalidade da VS Social, durante o contrato inicial.</small></li>
+        </ol>
+        <p class="fine">A verba de anúncios é paga pela Marx direto ao Google e à Meta e não entra nesses valores. Ela não é remuneração da VS Social nem da VS Experience.</p>
 
         <p class="combo-note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Bônus na contratação conjunta.</strong> Fechando a VS Social e o novo website, a consultoria de engenharia de processos conduzida por Lauany Toledo, que sai avulsa por R$ 5.200, entra sem custo adicional. <a href="#consultoria">Veja como funciona</a>.</span></p>
-
-        <div class="equation" role="group" aria-label="Honorários mais verba de mídia resultam no investimento mensal consolidado">
-          <div class="eq is-fee is-carmim reveal">
-            <small>Mensalidade da VS Social</small>
-            <strong class="num">R$ 5.889<em> /mês</em></strong>
-            <p>Estratégia, conteúdo, captações com drone e gestão de Google Ads e Meta Ads, com as 4 publicações exclusivas para tráfego.</p>
-          </div>
-          <span class="eq-op" aria-hidden="true">+</span>
-          <div class="eq is-media reveal delay-1">
-            <small>Investimento em mídia paga</small>
-            <strong class="num">R$ 3.000 a 5.000<em> /mês</em></strong>
-            <p>Paga pela Marx diretamente ao Google e à Meta, conforme o estudo de mídia. Não é remuneração da VS Social.</p>
-          </div>
-          <span class="eq-op" aria-hidden="true">=</span>
-          <div class="eq is-total is-dark reveal delay-2">
-            <small>Investimento mensal consolidado</small>
-            <strong class="num">R$ 8.889 a 10.889<em> /mês</em></strong>
-            <p>Mensalidade somada à verba de mídia. Website com IA, SEO e YouTube ficam à parte.</p>
-          </div>
-        </div>
-
-        <p class="fine">A verba publicitária é paga diretamente às plataformas e não representa remuneração da VS Social nem da VS Experience.</p>
       </div>
     </section>
 
