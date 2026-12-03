@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#efefef">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="author" content="Victor Santos">
+  <meta name="description" content="Proposta para a Educa Baby e Kids: plataforma inteligente de cantina escolar com créditos via Pix, pedidos antecipados, retirada expressa e controle dos responsáveis, sem mensalidade fixa.">
+  <title>Proposta · Cantina inteligente · Educa Baby e Kids | VS Experience</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="VS Experience">
+  <meta property="og:title" content="Proposta · Cantina inteligente · Educa Baby e Kids">
+  <meta property="og:description" content="Menos filas, mais tempo de intervalo. Pais, alunos e cantina conectados em uma única plataforma.">
+  <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/brand/apple-touch-icon.png">
+  <script>document.documentElement.classList.add('motion-ready');</script>
+  <link rel="preload" href="../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Roboto Flex'; font-style: normal; font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap; src: url(../assets/fonts/roboto-flex-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+  <link rel="stylesheet" href="../servicos/assets/servicos.css?v=dd113124">
+  <style>
+    /* ============================================================
+       Proposta · Cantina inteligente · Educa Baby e Kids
+       Só o que é desta página: mockups da Educa (--c-*), animação
+       do fluxo (fx-), simulação de fila (sim-), créditos, semana,
+       painéis da equipe, manutenção e transparência.
+       ============================================================ */
+
+    .ic { width: 16px; height: 16px; flex: 0 0 auto; }
+
+    /* ---------- Hero ---------- */
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; max-width: 54ch; margin: 0 0 30px; }
+    .hero-chips li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 10px; border: 1px solid var(--dark-line-strong); border-radius: 4px; background: rgba(239, 239, 239, .8); color: var(--text); font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+    .hero-chips svg { width: 14px; height: 14px; color: var(--carmim); }
+    .motion-ready .hero-copy > :nth-child(5) { animation-delay: .65s; }
+
+    /* ---------- Mockups da Educa (cores da escola só aqui) ---------- */
+    .ct {
+      --c-accent: hsl(222 69% 34%);
+      --c-on-accent: #fff;
+      --c-tint: hsl(222 70% 96%);
+      --c-sky-soft: hsl(198 78% 93%);
+      --c-sky-ink: hsl(204 72% 28%);
+      --c-pink: hsl(334 80% 92%);
+      --c-pink-ink: hsl(334 55% 36%);
+      --c-ok: hsl(162 72% 25%);
+      --c-ok-soft: hsl(162 50% 91%);
+      --c-warn: hsl(32 92% 31%);
+      --c-warn-soft: hsl(40 90% 90%);
+      --c-no: hsl(0 62% 40%);
+      --c-no-soft: hsl(0 70% 95%);
+    }
+    .stage.ct-stage { min-height: 630px; }
+    .ct-phone { position: absolute; z-index: 3; left: 0; top: 8px; width: 262px; height: 548px; padding: 8px; border-radius: 40px; background: var(--grafite); box-shadow: 0 40px 70px -30px rgba(33, 33, 33, .6), inset 0 0 0 1px rgba(239, 239, 239, .14); }
+    .ct-notch { position: absolute; z-index: 4; top: 17px; left: 50%; width: 66px; height: 18px; margin-left: -33px; border-radius: 99px; background: var(--grafite); }
+    .ct-phone .screen { height: 100%; min-height: 0; border-radius: 32px; background: var(--m-surface); }
+    .ct-status { display: flex; justify-content: space-between; align-items: center; height: 38px; padding: 4px 24px 0; font-size: 8px; font-weight: 700; }
+    .ct-status i { width: 22px; height: 7px; border-radius: 2px; background: var(--m-ink); opacity: .8; }
+    .ct-url { display: flex; align-items: center; justify-content: center; gap: 4px; height: 20px; margin: 0 14px; border-radius: 99px; background: var(--m-canvas); color: var(--m-soft); font-size: 7px; font-weight: 600; }
+    .ct-url img { width: 10px; height: 10px; }
+    .ct-page { position: absolute; inset: 64px 0 0; padding: 8px 16px 70px; overflow: hidden; }
+    .ct-tabbar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 10px 18px; border-top: 1px solid var(--m-line); background: #fff; color: var(--m-muted); font-size: 6.3px; font-weight: 700; text-align: center; }
+    .ct-tabbar svg { width: 14px; height: 14px; margin: 0 auto 3px; }
+    .ct-tabbar .is-on { color: var(--c-accent); }
+
+    .ct-hello { margin: 0 0 6px; font-size: 13px; font-weight: 750; letter-spacing: -.03em; }
+    .ct-kicker { margin: 4px 0 0; color: var(--c-accent); font-size: 6.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .ct-h { margin: 2px 0 9px; font-size: 14px; font-weight: 750; line-height: 1.1; letter-spacing: -.03em; }
+    .ct-kids { display: flex; gap: 4px; margin-bottom: 9px; }
+    .ct-kids span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 3px; border: 1px solid var(--m-line); border-radius: 99px; color: var(--m-soft); font-size: 6.5px; font-weight: 700; }
+    .ct-kids .is-on { border-color: var(--c-accent); color: var(--c-accent); background: var(--c-tint); }
+    .ct-av { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--c-sky-soft); color: var(--c-sky-ink); font-size: 7px; font-style: normal; font-weight: 800; }
+    .ct-av.is-pink { background: var(--c-pink); color: var(--c-pink-ink); }
+    .ct-balance { padding: 12px 12px 11px; margin-bottom: 10px; border-radius: 12px; background: var(--c-accent); color: #fff; }
+    .ct-balance small { display: block; opacity: .82; font-size: 6.8px; font-weight: 600; }
+    .ct-balance strong { display: block; margin: 2px 0 1px; font-size: 25px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+    .ct-balance strong em { margin-left: 3px; font-size: 9px; font-style: normal; font-weight: 700; letter-spacing: 0; opacity: .85; }
+    .ct-balance > span:not(.m-btn) { display: block; margin-bottom: 9px; opacity: .82; font-size: 6.8px; }
+    .ct-balance .m-btn { background: #fff; color: var(--c-accent); }
+    .ct-sec { display: flex; justify-content: space-between; margin: 0 0 5px; font-size: 7.8px; font-weight: 700; }
+    .ct-sec span { color: var(--c-accent); font-size: 6.5px; }
+    .ct-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; padding: 8px 9px; margin-bottom: 9px; border: 1px solid var(--m-line); border-radius: 9px; }
+    .ct-card strong { display: block; font-size: 7.6px; }
+    .ct-card span { display: block; color: var(--m-muted); font-size: 6.4px; }
+    .ct-pill { flex: 0 0 auto; display: inline-block; padding: 3px 7px; border-radius: 99px; background: var(--m-canvas); color: var(--m-soft); font-size: 6.2px; font-weight: 700; font-style: normal; white-space: nowrap; }
+    .ct-pill.is-ok { background: var(--c-ok-soft); color: var(--c-ok); }
+    .ct-pill.is-warn { background: var(--c-warn-soft); color: var(--c-warn); }
+    .ct-pill.is-no { background: var(--c-no-soft); color: var(--c-no); }
+    .ct-pill.is-info { background: var(--c-tint); color: var(--c-accent); }
+    .ct-hist div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--m-line); font-size: 7px; }
+    .ct-hist span { color: var(--m-soft); }
+    .ct-hist b { font-weight: 700; }
+    .ct-hist .is-in { color: var(--c-ok); }
+
+    .ct-cats { display: flex; gap: 4px; margin-bottom: 9px; }
+    .ct-cats span { padding: 4px 8px; border: 1px solid var(--m-line); border-radius: 99px; color: var(--m-soft); font-size: 6.4px; font-weight: 700; }
+    .ct-cats .is-on { border-color: var(--c-accent); background: var(--c-accent); color: #fff; }
+    .ct-item { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--m-line); }
+    .ct-item strong { display: block; font-size: 7.6px; }
+    .ct-item span { display: block; color: var(--m-muted); font-size: 6.2px; }
+    .ct-item b { display: inline-flex; align-items: center; gap: 4px; font-size: 7.4px; }
+    .ct-add { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--m-line); color: var(--c-accent); font-size: 9px; font-style: normal; font-weight: 700; }
+    .ct-add.is-on { background: var(--c-accent); color: #fff; box-shadow: none; }
+    .ct-add svg { width: 8px; height: 8px; }
+    .th { display: block; width: 34px; height: 34px; border-radius: 8px; }
+    .th.is-pq { background: radial-gradient(circle at 35% 35%, hsl(44 85% 72%) 0 34%, hsl(36 70% 52%) 36% 60%, hsl(40 60% 90%) 62%); }
+    .th.is-suco { background: linear-gradient(160deg, hsl(36 95% 60%), hsl(22 90% 52%)); }
+    .th.is-sand { background: linear-gradient(180deg, hsl(38 60% 74%) 0 30%, hsl(110 45% 48%) 30% 46%, hsl(8 70% 60%) 46% 58%, hsl(38 60% 74%) 58%); }
+    .th.is-bolo { background: linear-gradient(180deg, hsl(18 45% 34%) 0 34%, hsl(36 70% 78%) 34% 46%, hsl(18 45% 34%) 46%); }
+    .ct-cart { position: absolute; left: 12px; right: 12px; bottom: 58px; display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 11px; border-radius: 10px; background: var(--m-ink); color: #fff; font-size: 7px; }
+    .ct-cart b { display: block; font-size: 8.5px; }
+    .ct-cart .m-btn { background: #fff; color: var(--m-ink); }
+
+    .ct-amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 10px; }
+    .ct-amounts span { padding: 7px 0; border: 1px solid var(--m-line); border-radius: 7px; text-align: center; font-size: 7px; font-weight: 700; }
+    .ct-amounts .is-on { border-color: var(--c-accent); background: var(--c-accent); color: #fff; }
+    .ct-pixbox { display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: center; padding: 10px; margin-bottom: 10px; border: 1px solid var(--m-line); border-radius: 10px; }
+    .ct-pixbox strong { display: block; font-size: 14px; letter-spacing: -.03em; }
+    .ct-pixbox span { display: block; color: var(--c-ok); font-size: 7px; font-weight: 700; }
+    .ct-pixbox small { display: block; margin-top: 5px; color: var(--m-muted); font-size: 6.2px; }
+    .ct-qr { display: block; width: 100%; height: auto; aspect-ratio: 1; color: var(--m-ink); }
+    .ct-wide { width: 100%; padding: 9px; font-size: 7.5px; }
+    .ct-foot { margin: 8px 0 0; color: var(--m-muted); font-size: 6.4px; text-align: center; }
+
+    .ct-ticket { display: grid; justify-items: center; gap: 7px; padding: 12px; margin-bottom: 9px; border: 1px dashed hsl(222 30% 78%); border-radius: 10px; background: var(--c-tint); }
+    .ct-ticket .ct-qr { width: 86px; }
+    .ct-rows div { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--m-line); font-size: 7px; }
+    .ct-rows span { color: var(--m-muted); }
+    .ct-rows { margin-bottom: 10px; }
+
+    .ct-browser { width: min(470px, 68%); top: 44px; }
+    .screen.ct-kds { min-height: 0; padding: 16px 18px 20px; background: var(--m-canvas); }
+    .ct-kh { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+    .ct-kh small { display: block; color: var(--m-muted); font-size: 7px; font-weight: 600; }
+    .ct-kh p { margin: 2px 0 0; font-size: 13px; font-weight: 750; letter-spacing: -.03em; }
+    .ct-prod { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .ct-prod div { padding: 9px 10px; border: 1px solid var(--m-line); border-radius: 7px; background: #fff; }
+    .ct-prod strong { display: block; font-size: 18px; letter-spacing: -.04em; line-height: 1.05; }
+    .ct-prod span { display: block; color: var(--m-muted); font-size: 6.5px; font-weight: 600; }
+    .ct-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ct-col { padding: 7px; border-radius: 7px; background: hsl(222 20% 93%); }
+    .ct-col > p { display: flex; justify-content: space-between; margin: 0 0 6px; color: var(--m-soft); font-size: 6.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .ct-tk { padding: 7px 8px; margin-top: 5px; border-radius: 6px; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .05); }
+    .ct-tk strong { display: block; font-size: 7.4px; }
+    .ct-tk span { display: block; color: var(--m-muted); font-size: 6.2px; }
+    .ct-tk.is-hl { box-shadow: inset 2px 0 0 var(--c-ok); }
+    .ct-float { right: 22px; bottom: 74px; }
+    .ct-float .float-icon { background: hsl(162 50% 90%); color: hsl(162 72% 25%); }
+    .ct-caption { position: absolute; left: 0; bottom: 8px; margin: 0; color: var(--text-muted); font-size: 12px; }
+
+    /* ---------- O problema ---------- */
+    .pb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .pb-col { padding: 28px 28px 32px 0; }
+    .pb-col + .pb-col { padding-left: 28px; border-left: 1px solid var(--dark-line); }
+    .pb-col h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 26px); font-weight: 720; font-variation-settings: "wdth" 110; letter-spacing: -.02em; }
+    .pb-col h3 span { color: var(--carmim); font-size: 13px; font-weight: 700; font-family: var(--font); }
+    .pb-col li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 15px; }
+    .pb-col li svg { width: 14px; height: 14px; margin-top: 5px; color: var(--carmim); }
+    .quote { max-width: 22ch; margin: clamp(72px, 9vw, 120px) 0 22px; font-family: var(--font-display); font-size: clamp(2.2rem, 5.2vw, 4.75rem); font-weight: 320; font-variation-settings: "wdth" 104, "opsz" 144; line-height: 1; letter-spacing: -.03em; }
+    .quote em { color: var(--carmim); font-style: normal; font-weight: 760; font-variation-settings: "wdth" 116, "opsz" 144; }
+    .quote-after { max-width: 60ch; color: var(--text-soft); font-size: 17px; }
+
+    /* ---------- Solução (faixa Grafite) ---------- */
+    .publics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--dark-line-strong); }
+    .public { padding: 30px 26px 34px 0; }
+    .public + .public { padding-left: 26px; border-left: 1px solid var(--dark-line); }
+    .public svg { width: 26px; height: 26px; color: var(--cadmio); }
+    .public h3 { margin: 22px 0 10px; font-family: var(--font-display); font-size: clamp(22px, 2vw, 28px); font-weight: 740; font-variation-settings: "wdth" 110; line-height: 1.04; letter-spacing: -.02em; }
+    .public p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .without { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: clamp(56px, 7vw, 88px); padding-top: 32px; border-top: 1px solid var(--dark-line); }
+    .without h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 30px); font-weight: 740; font-variation-settings: "wdth" 112; letter-spacing: -.02em; line-height: 1.05; }
+    .without p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .no-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .no-list li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px; border: 1px solid var(--dark-line-strong); border-radius: 4px; color: var(--text); font-size: 14px; font-weight: 600; }
+    .no-list svg { width: 14px; height: 14px; color: var(--rose-soft); }
+
+    /* ---------- Fluxo animado ---------- */
+    .fx-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+    .fx-steps { border-top: 1px solid var(--grafite); }
+    .fx-step { position: relative; border-bottom: 1px solid var(--dark-line); }
+    .fx-step::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--cadmio); transform: scaleX(0); transform-origin: left; }
+    .fx.is-playing .fx-step.is-current::after { animation: tabRun var(--fx-ms, 6000ms) linear both; }
+    .fx-step-btn { position: relative; width: 100%; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px; min-height: 54px; padding: 10px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+    .fx-num { color: var(--carmim); font-family: var(--font-display); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .fx-title { font-family: var(--font-display); font-size: clamp(18px, 1.55vw, 21px); font-weight: 640; font-variation-settings: "wdth" 104; line-height: 1.15; letter-spacing: -.01em; transition: font-variation-settings .5s var(--ease), color .3s var(--ease); }
+    .fx-step-btn:hover .fx-title { color: var(--carmim); }
+    .fx-step.is-current .fx-title { font-weight: 760; font-variation-settings: "wdth" 114; }
+    .fx-desc { padding: 0 0 18px 48px; }
+    .fx-desc p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .fx-ready .fx-desc { display: grid; grid-template-rows: 0fr; padding-bottom: 0; transition: grid-template-rows .55s var(--ease), padding .55s var(--ease); }
+    .fx-ready .fx-desc > div { overflow: hidden; }
+    .fx-ready .fx-step.is-current .fx-desc { grid-template-rows: 1fr; padding-bottom: 18px; }
+
+    .fx-board { position: sticky; top: calc(var(--header-h) + 20px); container: fx / inline-size; padding: 16px clamp(14px, 2vw, 22px) 18px; border-radius: var(--radius-lg); background-color: var(--grafite); background-image: radial-gradient(circle at 1.5px 1.5px, rgba(239, 239, 239, .11) 1.1px, transparent 1.5px); background-size: 22px 22px; color: var(--linho); }
+    .fx-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 40px; }
+    .fx-cap { margin: 0; color: var(--linho); font-size: 13px; font-weight: 650; }
+    .fx-cap b { color: #ff7a7b; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .fx-controls { display: none; gap: 4px; }
+    .fx-ready .fx-controls { display: flex; }
+    .fx-ctl { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid rgba(239, 239, 239, .2); border-radius: var(--radius-sm); background: transparent; color: var(--linho); cursor: pointer; transition: background-color .3s var(--ease), border-color .3s var(--ease); }
+    .fx-ctl:hover { background: rgba(239, 239, 239, .1); border-color: rgba(239, 239, 239, .4); }
+    .fx-ctl svg { width: 16px; height: 16px; }
+    .fx-ctl .i-play, .fx.is-playing .fx-ctl .i-pause { display: block; }
+    .fx-ctl .i-pause, .fx.is-playing .fx-ctl .i-play { display: none; }
+    .fx-foot { margin: 14px 0 0; color: #9a9a9a; font-size: 12px; }
+
+    .fx-grid { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: "resp pix cant" "resp hub cant" "resp hub balc"; grid-template-rows: auto auto 1fr; gap: 18px 42px; margin-top: 14px; }
+    .fx-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .fx-wires line { stroke: rgba(239, 239, 239, .2); stroke-width: 1.5; stroke-dasharray: 3 5; transition: stroke .4s ease; }
+    .fx-wires line.is-live { stroke: var(--cadmio); stroke-width: 2; animation: wireRun 1s linear infinite; }
+    @keyframes wireRun { to { stroke-dashoffset: -16; } }
+    .fx-slot { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; }
+    .fx-tag { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; color: #c4c4c4; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .fx-tag svg { width: 13px; height: 13px; color: #ff7a7b; }
+    .fx-s-resp { grid-area: resp; justify-content: center; }
+    .fx-s-pix { grid-area: pix; }
+    .fx-s-hub { grid-area: hub; }
+    .fx-s-cant { grid-area: cant; }
+    .fx-s-balc { grid-area: balc; }
+
+    .fx-node { position: relative; border-radius: 10px; background: var(--m-surface); color: var(--m-ink); font-size: 11px; line-height: 1.35; opacity: .62; transition: opacity .5s var(--ease), box-shadow .5s var(--ease), transform .5s var(--ease); }
+    .fx-node.is-hot { opacity: 1; box-shadow: 0 0 0 2px var(--cadmio), 0 22px 40px -22px rgba(0, 0, 0, .8); }
+    .fx-node.is-ping { animation: fxPing .8s var(--ease); }
+    @keyframes fxPing { 0% { transform: scale(1); } 35% { transform: scale(1.035); } 100% { transform: scale(1); } }
+    .fx-nh { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--m-line); color: var(--m-soft); font-size: 10.5px; font-weight: 700; }
+    .fx-nh em { padding: 2px 7px; border-radius: 99px; background: var(--c-tint); color: var(--c-accent); font-size: 9.5px; font-style: normal; }
+    .fx-body { padding: 9px 10px 10px; }
+
+    .fx-phone { width: 100%; max-width: 214px; margin: 0 auto; padding: 6px; border-radius: 28px; background: #111; box-shadow: inset 0 0 0 1px rgba(239, 239, 239, .18); opacity: .62; }
+    .fx-phone.is-hot { opacity: 1; box-shadow: inset 0 0 0 1px rgba(239, 239, 239, .18), 0 0 0 2px var(--cadmio), 0 22px 40px -22px rgba(0, 0, 0, .8); }
+    .fx-pscreen { position: relative; aspect-ratio: 9 / 17; border-radius: 22px; overflow: hidden; background: var(--m-surface); color: var(--m-ink); line-height: 1.35; container-type: inline-size; font-size: clamp(8px, 5.4cqi, 11px); }
+    .fx-pscreen::before { content: ''; position: absolute; z-index: 3; top: 6px; left: 50%; width: 34%; height: 11px; transform: translateX(-50%); border-radius: 99px; background: #111; }
+    .fx-scr { position: absolute; inset: 0; padding: 30px 10% 10px; }
+    .fx-scr.is-on { animation: fxScr .5s var(--ease) both; }
+    @keyframes fxScr { from { opacity: 0; transform: translateY(8px); } }
+    .fx-k { margin: 0; color: var(--c-accent); font-size: .78em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .fx-h { margin: .15em 0 .5em; font-size: 1.32em; font-weight: 780; line-height: 1.08; letter-spacing: -.03em; }
+    .fx-t { margin: 0 0 .7em; color: var(--m-muted); font-size: .86em; }
+    .fx-kid { display: flex; align-items: center; gap: .5em; padding: .45em .5em; margin-bottom: .4em; border: 1px solid var(--m-line); border-radius: .7em; font-size: .9em; }
+    .fx-kid span { flex: 1; font-weight: 700; line-height: 1.2; }
+    .fx-kid small { display: block; color: var(--m-muted); font-size: .85em; font-weight: 500; }
+    .fx-kid svg { width: 1.1em; height: 1.1em; color: var(--c-ok); }
+    .fx-av { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; flex: 0 0 auto; border-radius: 50%; background: var(--c-sky-soft); color: var(--c-sky-ink); font-size: .85em; font-style: normal; font-weight: 800; }
+    .fx-av.is-pink { background: var(--c-pink); color: var(--c-pink-ink); }
+    .fx-btn { display: block; margin-top: .6em; padding: .65em; border-radius: .55em; background: var(--c-accent); color: #fff; font-size: .86em; font-weight: 700; text-align: center; }
+    .fx-btn.is-ghost { background: transparent; color: var(--m-ink); box-shadow: inset 0 0 0 1px var(--m-line); }
+    .fx-qr { display: block; width: 62%; height: auto; margin: .2em auto .5em; aspect-ratio: 1; color: var(--m-ink); }
+    .fx-swap { display: grid; justify-items: start; margin-top: .6em; }
+    .fx-swap > * { grid-area: 1 / 1; }
+    .fx-scr .fx-swap { justify-items: center; }
+    .fx-pill { display: inline-block; padding: .3em .75em; border-radius: 99px; background: var(--m-canvas); color: var(--m-soft); font-size: .82em; font-style: normal; font-weight: 700; white-space: nowrap; }
+    .fx-pill.is-ok { background: var(--c-ok-soft); color: var(--c-ok); }
+    .fx-pill.is-warn { background: var(--c-warn-soft); color: var(--c-warn); }
+    .fx-pill.is-no { background: var(--c-no-soft); color: var(--c-no); }
+    .fx-item { display: grid; grid-template-columns: 2.1em 1fr auto auto; gap: .5em; align-items: center; padding: .38em 0; border-bottom: 1px solid var(--m-line); font-size: .88em; }
+    .fx-item .th { width: 2.1em; height: 2.1em; border-radius: .5em; }
+    .fx-item span { font-weight: 650; line-height: 1.15; }
+    .fx-item b { color: var(--m-soft); font-size: .92em; }
+    .fx-tick { display: grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--m-line); }
+    .fx-tick svg { width: .85em; height: .85em; color: #fff; opacity: 0; }
+    .is-on .fx-tick.fx-check { animation: fxTick .35s var(--ease) var(--d, 0s) both; }
+    .is-on .fx-tick.fx-check svg { animation: fxIn .2s ease var(--d, 0s) both; }
+    @keyframes fxTick { from { background: transparent; } to { background: var(--c-accent); box-shadow: none; } }
+    .fx-cart { display: flex; justify-content: space-between; align-items: center; margin-top: .7em; padding: .6em .7em; border-radius: .6em; background: var(--m-ink); color: #fff; font-size: .86em; }
+    .fx-cart b { font-size: 1.05em; }
+    .fx-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .35em; margin-bottom: .55em; }
+    .fx-opts span { padding: .5em 0; border: 1px solid var(--m-line); border-radius: .5em; text-align: center; font-size: .86em; font-weight: 700; }
+    .fx-lbl { display: block; margin: 0 0 .3em; color: var(--m-muted); font-size: .78em; font-weight: 700; }
+    .is-on .fx-sel { animation: fxSel .35s var(--ease) var(--d, 0s) both; }
+    @keyframes fxSel { to { background: var(--c-accent); border-color: var(--c-accent); color: #fff; } }
+    .is-on .fx-press { animation: fxPress .5s var(--ease) var(--d, 0s) both; }
+    @keyframes fxPress { 40% { transform: scale(.93); box-shadow: 0 0 0 .45em color-mix(in oklch, var(--c-accent) 25%, transparent); } 100% { transform: none; } }
+    .fx-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3em; margin: .4em 0 .8em; }
+    .fx-track span { padding-top: .45em; border-top: 2px solid var(--m-line); color: var(--m-muted); font-size: .74em; font-weight: 650; }
+    .fx-track .is-done { border-color: var(--c-accent); color: var(--m-ink); }
+    .fx-veil { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; gap: .5em; padding: 14%; background: rgba(33, 33, 33, .82); color: var(--linho); text-align: center; font-size: .95em; font-weight: 700; line-height: 1.3; }
+    .fx-veil svg { width: 2.2em; height: 2.2em; margin: 0 auto; color: #ff7a7b; }
+    .fx-notif { position: absolute; z-index: 2; left: 6%; right: 6%; top: 34px; padding: .6em .7em; border-radius: .8em; background: rgba(255, 255, 255, .97); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45), 0 0 0 1px var(--m-line); font-size: .88em; }
+    .fx-notif b { display: block; color: var(--c-ok); }
+    .fx-notif span { color: var(--m-soft); }
+    .fx-rows div { display: flex; justify-content: space-between; gap: .4em; padding: .45em 0; border-bottom: 1px solid var(--m-line); font-size: .86em; }
+    .fx-rows span { color: var(--m-soft); }
+    .fx-rows .is-in { color: var(--c-ok); }
+
+    .fx-pix { display: flex; align-items: center; gap: 9px; padding: 9px 10px; }
+    .fx-pix strong { display: block; font-size: 11.5px; }
+    .fx-pix div > span { display: block; color: var(--m-muted); font-size: 10.5px; }
+    .fx-pix .fx-swap { display: grid; margin: 0; }
+    .fx-pixmark { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 8px; background: hsl(170 55% 92%); color: hsl(172 70% 26%); }
+    .fx-pixmark svg { width: 16px; height: 16px; }
+    .fx-wallet { padding: 10px 10px 9px; border-bottom: 1px solid var(--m-line); }
+    .fx-wallet small { display: block; color: var(--m-muted); font-size: 10.5px; font-weight: 600; }
+    .fx-wallet strong { display: flex; align-items: baseline; gap: 5px; font-size: 30px; font-weight: 820; letter-spacing: -.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .fx-wallet strong em { color: var(--m-soft); font-size: 11px; font-style: normal; font-weight: 700; letter-spacing: 0; }
+    .fx-wallet > span { display: block; color: var(--m-muted); font-size: 10px; }
+    .fx-feed { display: grid; gap: 5px; padding: 9px 10px 10px; min-height: 92px; }
+    .fx-feed li { display: flex; gap: 6px; color: var(--m-soft); font-size: 10.5px; line-height: 1.3; }
+    .fx-feed li::before { content: ''; width: 6px; height: 6px; margin-top: 4px; flex: 0 0 auto; border-radius: 2px; background: var(--m-line); }
+    .fx-feed li:first-child { color: var(--m-ink); font-weight: 650; }
+    .fx-feed li:first-child::before { background: var(--cadmio); }
+    .fx-feed li.is-new { animation: fxIn .5s var(--ease) both; }
+
+    .fx-prod { padding: 6px 10px 4px; }
+    .fx-prod li { display: flex; justify-content: space-between; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--m-line); font-size: 10.5px; }
+    .fx-prod li span { color: var(--m-soft); }
+    .fx-prod b { font-variant-numeric: tabular-nums; }
+    .fx-bump { display: inline-block; color: var(--c-ok); }
+    .is-on.fx-bump { animation: fxBump .6s var(--ease) var(--d, 0s) both; }
+    @keyframes fxBump { 0% { transform: translateY(-6px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .fx-order { padding: 8px 10px 10px; min-height: 50px; }
+    .fx-wait { display: block; color: var(--m-muted); font-size: 10.5px; }
+    .fx-tk { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 8px; border-radius: 7px; background: var(--c-tint); font-size: 10.5px; }
+    .fx-tk b { font-weight: 750; }
+    .fx-tk .fx-swap { margin: 0; justify-items: end; }
+    .fx-tk.is-done { background: var(--m-canvas); color: var(--m-muted); }
+
+    .fx-student { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--m-line); }
+    .fx-student .fx-av { font-size: 11px; }
+    .fx-student b { display: block; font-size: 11.5px; }
+    .fx-student small { display: block; color: var(--m-muted); font-size: 10px; }
+    .fx-bstate { padding: 8px 10px 10px; font-size: 10.5px; }
+    .fx-clockline { display: flex; align-items: center; gap: 6px; color: var(--m-muted); }
+    .fx-clockline svg { width: 13px; height: 13px; }
+    .fx-ids { display: flex; gap: 4px; margin-bottom: 6px; }
+    .fx-ids span { padding: 3px 7px; border: 1px solid var(--m-line); border-radius: 99px; color: var(--m-soft); font-size: 9.5px; font-weight: 700; }
+    .fx-search { display: flex; align-items: center; gap: 5px; padding: 5px 8px; margin-bottom: 6px; border: 1px solid var(--m-line); border-radius: 6px; color: var(--m-ink); }
+    .fx-search svg { width: 11px; height: 11px; color: var(--m-muted); }
+    .fx-type { display: inline-block; font-weight: 700; clip-path: inset(0 100% 0 0); }
+    .is-on .fx-type { animation: fxType .9s steps(4) var(--d, 0s) both; }
+    @keyframes fxType { to { clip-path: inset(0 0 0 0); } }
+    .fx-found { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; background: var(--c-ok-soft); color: var(--c-ok); font-weight: 700; }
+    .fx-found svg { width: 12px; height: 12px; }
+    .fx-block { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: var(--c-no-soft); color: var(--c-no); font-weight: 700; }
+    .fx-block svg { width: 12px; height: 12px; }
+
+    .fx [data-at]:not(.is-on) { display: none !important; }
+    .is-on .fx-in, .is-on.fx-in { animation: fxIn .5s var(--ease) var(--d, 0s) both; }
+    .is-on .fx-out, .is-on.fx-out { animation: fxOut .3s ease var(--d, 0s) both; }
+    .is-on .fx-mid { animation: fxIn .4s var(--ease) var(--d, 0s) both, fxOut .3s ease var(--d2, 9s) forwards; }
+    @keyframes fxIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes fxOut { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+    .fx-packet { position: absolute; z-index: 4; left: 0; top: 0; padding: 5px 11px; border-radius: 99px; background: var(--carmim); color: var(--linho); font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; pointer-events: none; opacity: 0; box-shadow: 0 0 0 4px rgba(238, 35, 36, .28), 0 10px 24px -8px rgba(0, 0, 0, .7); }
+
+    @container fx (max-width: 640px) {
+      .fx-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "pix pix" "resp hub" "resp balc" "cant cant"; grid-template-rows: auto auto 1fr auto; gap: 22px 18px; }
+      .fx-s-resp { justify-content: flex-start; }
+      .fx-phone { max-width: 176px; }
+      .fx-tag { font-size: 10px; }
+      .fx-node, .fx-feed li, .fx-prod li, .fx-bstate, .fx-tk { font-size: 10px; }
+      .fx-wallet strong { font-size: 24px; }
+      .fx-feed { min-height: 0; }
+      .fx-feed li:nth-child(n+3) { display: none; }
+    }
+    @container fx (max-width: 400px) {
+      .fx-grid { column-gap: 12px; }
+      .fx-tag { letter-spacing: 0; }
+      .fx-ids span:first-child { display: none; }
+    }
+
+    /* ---------- Retirada expressa (faixa Grafite) ---------- */
+    .lanes { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--dark-line-strong); }
+    .lane { padding: 30px 30px 34px 0; }
+    .lane + .lane { padding-left: 30px; border-left: 1px solid var(--dark-line); }
+    .lane-k { display: block; margin-bottom: 6px; color: var(--rose-soft); font-size: 13px; font-weight: 700; }
+    .lane h3 { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 32px); font-weight: 740; font-variation-settings: "wdth" 112; line-height: 1.02; letter-spacing: -.02em; }
+    .lane > p { margin: 0 0 22px; color: var(--text-soft); font-size: 15px; }
+    .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .chain li { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); font-size: 14px; font-weight: 600; }
+    .chain li span { padding: 8px 12px; border: 1px solid var(--dark-line-strong); border-radius: 4px; }
+    .chain li:not(:last-child)::after { content: ''; width: 12px; height: 1px; background: var(--dark-line-strong); }
+    .chain .is-key span { border-color: var(--cadmio); background: rgba(238, 35, 36, .12); color: var(--linho); }
+    .chain .is-gone span { border-style: dashed; color: #9a9a9a; text-decoration: line-through; text-decoration-color: rgba(255, 122, 123, .8); }
+
+    .sim { margin-top: clamp(56px, 7vw, 88px); padding: clamp(24px, 3.4vw, 44px); border: 1px solid var(--dark-line-strong); border-radius: var(--radius-lg); }
+    .sim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; margin-bottom: 30px; }
+    .sim-head h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 36px); font-weight: 760; font-variation-settings: "wdth" 112; letter-spacing: -.02em; line-height: 1.02; }
+    .sim-head p { max-width: 64ch; margin: 0; color: var(--text-soft); font-size: 15px; }
+    .sim-replay { min-height: 44px; }
+    .is-dark .sim-replay, .anatomy .sim-replay { color: var(--linho); }
+    .sim-lane { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(0, 3fr) minmax(120px, .9fr); gap: clamp(16px, 2.6vw, 36px); align-items: center; padding: 22px 0; border-top: 1px solid var(--dark-line); }
+    .sim-lane strong { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 720; font-variation-settings: "wdth" 108; }
+    .sim-lane small { display: block; color: var(--text-muted); font-size: 13px; }
+    .sim-dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 4px; }
+    .sim-dots i { aspect-ratio: 1; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(239, 239, 239, .28); transition: background-color .25s ease, box-shadow .25s ease; }
+    .sim-dots i.is-served { background: #c4c4c4; box-shadow: none; }
+    .sim-lane.is-express .sim-dots i.is-served { background: var(--cadmio); }
+    .sim-bar { height: 4px; margin-top: 12px; border-radius: 2px; background: rgba(239, 239, 239, .12); overflow: hidden; }
+    .sim-bar span { display: block; height: 100%; background: #c4c4c4; transform-origin: left; }
+    .sim-lane.is-express .sim-bar span { background: var(--cadmio); }
+    .sim-time { text-align: right; }
+    .sim-time b { display: block; font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 46px); font-weight: 820; font-variation-settings: "wdth" 40; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .sim-lane.is-express .sim-time b { color: #ff7a7b; }
+    .sim-time span { color: var(--text-muted); font-size: 13px; }
+    .sim-result { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; align-items: center; padding-top: 26px; border-top: 1px solid var(--dark-line-strong); }
+    .sim-result strong { font-family: var(--font-display); font-size: clamp(56px, 7vw, 104px); font-weight: 880; font-variation-settings: "wdth" 120, "opsz" 144; line-height: .9; letter-spacing: -.03em; color: var(--cadmio); }
+    .sim-result p { max-width: 58ch; margin: 0; color: var(--text-soft); font-size: 15px; }
+    .sim-result p b { color: var(--text); }
+    .sim-note { margin: 22px 0 0; padding: 14px 16px; border-left: 2px solid var(--cadmio); background: rgba(239, 239, 239, .05); color: var(--text-soft); font-size: 14px; }
+    .impact { max-width: 30ch; margin: clamp(56px, 7vw, 88px) 0 0; font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 340; font-variation-settings: "wdth" 104, "opsz" 144; line-height: 1.06; letter-spacing: -.025em; }
+    .impact em { color: #ff7a7b; font-style: normal; font-weight: 740; font-variation-settings: "wdth" 114, "opsz" 144; }
+
+    /* ---------- Créditos ---------- */
+    .cr-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+    .cr-rate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 26px 0; border-block: 1px solid var(--grafite); }
+    .cr-rate strong { white-space: nowrap; font-family: var(--font-display); font-size: clamp(30px, 4.4vw, 60px); font-weight: 840; font-variation-settings: "wdth" 104, "opsz" 144; line-height: .95; letter-spacing: -.03em; }
+    .cr-rate strong em { color: var(--carmim); font-style: normal; }
+    .cr-rate span { color: var(--text-soft); font-size: 15px; }
+    .cr-notes { display: grid; gap: 14px; margin-top: 28px; }
+    .cr-notes p { display: flex; gap: 12px; margin: 0; color: var(--text-soft); font-size: 15px; }
+    .cr-notes svg { width: 18px; height: 18px; margin-top: 3px; color: var(--carmim); }
+    .cr-notes strong { color: var(--text); }
+    .cr-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-top: 30px; border-top: 1px solid var(--dark-line); }
+    .cr-feats li { display: flex; gap: 9px; padding: 10px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 14px; }
+    .cr-feats svg { width: 14px; height: 14px; margin-top: 4px; color: var(--carmim); }
+    .receipt { position: relative; padding: 26px 26px 22px; border-radius: var(--radius-lg); background: var(--branco); box-shadow: 0 1px 0 rgba(33, 33, 33, .08), 0 30px 60px -36px rgba(33, 33, 33, .5); }
+    .receipt::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 9px; background: radial-gradient(circle at 6px 0, var(--branco) 6px, transparent 6.5px) 0 0 / 12px 9px repeat-x; }
+    .receipt-k { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+    .receipt-open { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 18px; }
+    .receipt-open strong { font-family: var(--font-display); font-size: 40px; font-weight: 820; font-variation-settings: "wdth" 116; letter-spacing: -.02em; line-height: 1; }
+    .receipt-open span { color: var(--text-soft); font-size: 14px; }
+    .receipt-line { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px dashed rgba(33, 33, 33, .2); font-size: 15px; transition: opacity .6s var(--ease), transform .7s var(--ease); }
+    .receipt-line .th { width: 30px; height: 30px; border-radius: 6px; }
+    .receipt-line b { font-variant-numeric: tabular-nums; }
+    .receipt-total { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--grafite); font-weight: 700; }
+    .receipt-left { display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; }
+    .receipt-left span { color: var(--text-soft); font-size: 14px; }
+    .receipt-left strong { font-family: var(--font-display); font-size: 48px; font-weight: 860; font-variation-settings: "wdth" 120; line-height: 1; letter-spacing: -.02em; color: var(--carmim); }
+    .receipt-meter { height: 8px; margin-top: 16px; border-radius: 2px; background: rgba(33, 33, 33, .1); overflow: hidden; }
+    .receipt-meter span { display: block; height: 100%; background: var(--carmim); transform: scaleX(.8); transform-origin: left; transition: transform 1.2s .9s var(--ease); }
+    .motion-ready .receipt:not(.is-visible) .receipt-meter span { transform: scaleX(1); }
+    .motion-ready .receipt:not(.is-visible) .receipt-line { opacity: 0; transform: translateX(-10px); }
+    .receipt-line:nth-of-type(2) { transition-delay: .15s; }
+    .receipt-line:nth-of-type(3) { transition-delay: .3s; }
+    .receipt-line:nth-of-type(4) { transition-delay: .45s; }
+    .receipt-cap { margin: 18px 0 0; color: var(--text-muted); font-size: 12px; }
+
+    /* ---------- Cardápio e comprovante ---------- */
+    .menu-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); align-items: center; margin-top: clamp(80px, 10vw, 140px); }
+    .menu-grid h3 { margin-bottom: 14px; font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.02; letter-spacing: -.02em; }
+    .menu-grid > div > p { color: var(--text-soft); font-size: 16px; }
+    .mini-h { margin: 26px 0 12px; color: var(--text-muted); font-size: 13px; font-weight: 700; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-list li { padding: 7px 12px; border: 1px solid var(--dark-line-strong); border-radius: 4px; color: var(--text-soft); font-size: 14px; }
+    .order-path { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 26px; border-top: 1px solid var(--grafite); }
+    .order-path li { position: relative; padding: 16px 14px 0 0; color: var(--text-soft); font-size: 14px; }
+    .order-path li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 2px; background: var(--carmim); }
+    .order-path b { display: block; color: var(--text); font-size: 15px; }
+    .voucher { position: relative; display: grid; grid-template-columns: 132px 1fr; gap: 22px; padding: 26px; border-radius: var(--radius-lg); background: var(--branco); box-shadow: 0 1px 0 rgba(33, 33, 33, .08), 0 30px 60px -36px rgba(33, 33, 33, .5); }
+    .voucher .ct-qr { width: 132px; color: var(--grafite); }
+    .voucher-code { margin-top: 10px; text-align: center; font-family: var(--font-display); font-size: 26px; font-weight: 800; font-variation-settings: "wdth" 120; letter-spacing: .06em; }
+    .voucher-code small { display: block; color: var(--text-muted); font-family: var(--font); font-size: 11px; font-weight: 600; letter-spacing: 0; }
+    .voucher dl { margin: 0; }
+    .voucher dl div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--dark-line); font-size: 14px; }
+    .voucher dt { color: var(--text-muted); }
+    .voucher dd { margin: 0; font-weight: 650; text-align: right; }
+    .voucher-status { display: inline-block; padding: 3px 9px; border-radius: 99px; background: hsl(162 50% 90%); color: hsl(162 72% 22%); font-size: 12px; font-weight: 700; }
+    .voucher-note { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px dashed rgba(33, 33, 33, .2); color: var(--text-soft); font-size: 14px; }
+    .voucher-note strong { color: var(--text); }
+    .demo-tag { position: absolute; top: -11px; right: 18px; padding: 4px 9px; border-radius: 4px; background: var(--grafite); color: var(--linho); font-size: 11px; font-weight: 700; }
+
+    /* ---------- Semana (painel Carmim) ---------- */
+    .week-panel { padding: clamp(28px, 4.4vw, 56px); background: var(--carmim); }
+    .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .day { display: flex; flex-direction: column; min-height: 186px; padding: 16px 14px 14px; border-radius: var(--radius); background: var(--branco); color: var(--grafite); transition: transform .7s var(--ease), opacity .6s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    .motion-ready .week-panel:not(.is-visible) .day { opacity: 0; transform: translateY(18px); }
+    .day > span { color: var(--text-muted); font-size: 13px; font-weight: 700; }
+    .day h3 { margin: 6px 0 12px; font-family: var(--font-display); font-size: 20px; font-weight: 740; font-variation-settings: "wdth" 108; line-height: 1.05; }
+    .day ul { display: flex; gap: 4px; margin-bottom: 12px; }
+    .day ul .th { width: 28px; height: 28px; border-radius: 6px; }
+    .day p { margin: 0 0 12px; color: var(--text-soft); font-size: 14px; line-height: 1.35; }
+    .day b { margin-top: auto; font-family: var(--font-display); font-size: 26px; font-weight: 820; font-variation-settings: "wdth" 116; line-height: 1; }
+    .day b small { color: var(--text-muted); font-family: var(--font); font-size: 12px; font-weight: 600; }
+    .week-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 32px; align-items: end; margin-top: 28px; }
+    .week-bar { grid-column: 1 / -1; display: flex; height: 12px; border-radius: 2px; overflow: hidden; background: rgba(239, 239, 239, .22); }
+    .week-bar span { display: block; height: 100%; background: var(--linho); width: 59%; transform-origin: left; transition: transform 1.2s .5s var(--ease); }
+    .motion-ready .week-panel:not(.is-visible) .week-bar span { transform: scaleX(0); }
+    .week-sum p { margin: 0; color: #f6d3d4; font-size: 15px; }
+    .week-sum p strong { color: var(--linho); }
+    .week-sum .num-big { font-family: var(--font-display); font-size: clamp(36px, 4vw, 56px); font-weight: 860; font-variation-settings: "wdth" 118; line-height: .95; color: var(--linho); text-align: right; }
+    .week-sum .num-big small { display: block; color: #f6d3d4; font-family: var(--font); font-size: 13px; font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 84px); margin-top: clamp(48px, 6vw, 72px); }
+    .two-col h3 { margin-bottom: 16px; font-family: var(--font-display); font-size: 24px; font-weight: 720; font-variation-settings: "wdth" 110; letter-spacing: -.015em; }
+    .two-col p { color: var(--text-soft); font-size: 15px; }
+    .check-list { border-top: 1px solid var(--grafite); }
+    .check-list li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 15px; }
+    .check-list svg { width: 15px; height: 15px; margin-top: 4px; color: var(--carmim); }
+    .anatomy .check-list { border-top-color: var(--dark-line-strong); }
+    .anatomy .check-list svg { color: var(--rose-soft); }
+
+    /* ---------- Portal (faixa Grafite) ---------- */
+    .phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); margin-bottom: clamp(56px, 7vw, 88px); }
+    .phones figure { margin: 0; }
+    .phones figcaption { margin-top: 12px; color: var(--text-soft); font-size: 13px; font-weight: 600; text-align: center; }
+    .phones figcaption b { color: #ff7a7b; margin-right: 4px; }
+    .mini-phone { padding: 6px; border-radius: 28px; background: #111; box-shadow: inset 0 0 0 1px rgba(239, 239, 239, .16), 0 30px 50px -30px rgba(0, 0, 0, .9); transition: transform .9s var(--ease), opacity .7s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    .motion-ready .phones:not(.is-visible) .mini-phone { opacity: 0; transform: translateY(26px); }
+    .mini-phone .screen { position: relative; min-height: 0; aspect-ratio: 9 / 16; border-radius: 22px; padding: 30px 12px 12px; font-size: 7.4px; }
+    .mini-phone .screen > * { zoom: 1.28; }
+    .mini-phone .screen::before { content: ''; position: absolute; top: 7px; left: 50%; width: 34%; height: 11px; transform: translateX(-50%); border-radius: 99px; background: #111; }
+    .mini-phone .ct-balance strong { font-size: 22px; }
+    .mini-phone .ct-h { font-size: 12px; }
+    .mp-week div { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--m-line); }
+    .mp-week span { color: var(--m-soft); }
+    .mp-week b { font-weight: 700; }
+    .mp-total { display: flex; justify-content: space-between; margin-top: 8px; padding: 8px 9px; border-radius: 8px; background: var(--c-tint); color: var(--c-accent); font-weight: 700; }
+    .mp-bars { display: flex; align-items: flex-end; gap: 4px; height: 58px; padding: 8px 0 0; margin-bottom: 8px; border-bottom: 1px solid var(--m-line); }
+    .mp-bars i { flex: 1; border-radius: 3px 3px 0 0; background: var(--c-sky-soft); }
+    .mp-bars i.is-on { background: var(--c-accent); }
+    .portal-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 84px); }
+    .portal-grid h3 { margin-bottom: 14px; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 30px); font-weight: 740; font-variation-settings: "wdth" 112; letter-spacing: -.02em; line-height: 1.04; }
+    .portal-grid p { color: var(--text-soft); font-size: 15px; }
+    .feat-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .feat-2 .plan-feature { font-size: 14px; }
+    .student-box { padding: clamp(24px, 3vw, 36px); border: 1px solid var(--dark-line-strong); border-radius: var(--radius-lg); }
+    .student-box .opt { display: inline-block; margin-bottom: 14px; padding: 4px 9px; border-radius: 4px; background: var(--linho); color: var(--grafite); font-size: 12px; font-weight: 750; }
+
+    /* ---------- Painéis da equipe ---------- */
+    .team-tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; margin-bottom: 28px; border-radius: var(--radius); background: var(--grafite); }
+    .team-tabs .mockup-tab { min-height: 42px; padding: 0 18px; font-size: 14px; }
+    .team-panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .team-panel[hidden] { display: none; }
+    .team-panel:not([hidden]) { animation: pageIn .6s var(--ease); }
+    .win { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--grafite); box-shadow: 0 1px 0 rgba(33, 33, 33, .4), 0 40px 70px -36px rgba(33, 33, 33, .55); }
+    .win .screen { min-height: 0; padding: 16px 18px 20px; background: var(--m-canvas); font-size: 9px; }
+    .win .ct-kh p { font-size: 15px; }
+    .win .ct-prod strong { font-size: 22px; }
+    .win .ct-prod span, .win .ct-col > p, .win .ct-tk span { font-size: 8px; }
+    .win .ct-tk strong { font-size: 9px; }
+    .win .ct-pill { font-size: 7.5px; }
+    .win .ct-kh small { font-size: 8.5px; }
+    .win-cap { margin: 12px 0 0; color: var(--text-muted); font-size: 12px; }
+    .team-copy h3 { margin-bottom: 12px; font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 34px); font-weight: 760; font-variation-settings: "wdth" 112; letter-spacing: -.02em; line-height: 1.02; }
+    .team-copy > p { color: var(--text-soft); font-size: 15px; }
+    .team-copy .plan-features { margin-bottom: 0; }
+
+    .pdv { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+    .pdv-box { padding: 10px; border: 1px solid var(--m-line); border-radius: 8px; background: #fff; }
+    .pdv-search { display: flex; align-items: center; gap: 6px; padding: 7px 9px; margin-bottom: 8px; border: 1px solid var(--m-line); border-radius: 6px; color: var(--m-ink); font-weight: 600; }
+    .pdv-search svg { width: 11px; height: 11px; color: var(--m-muted); }
+    .pdv-student { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--m-line); }
+    .pdv-student b { display: block; font-size: 10px; }
+    .pdv-student small { display: block; color: var(--m-muted); font-size: 8px; }
+    .pdv-student .ct-av { width: 26px; height: 26px; font-size: 11px; }
+    .pdv-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+    .pdv-meta div { padding: 6px 7px; border-radius: 6px; background: var(--m-canvas); }
+    .pdv-meta span { display: block; color: var(--m-muted); font-size: 7.5px; }
+    .pdv-meta strong { font-size: 12px; }
+    .pdv-prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .pdv-prods div { display: grid; gap: 4px; justify-items: center; padding: 7px 4px; border: 1px solid var(--m-line); border-radius: 6px; text-align: center; font-size: 8px; font-weight: 650; }
+    .pdv-prods .th { width: 26px; height: 26px; }
+    .pdv-prods .is-off { opacity: .45; text-decoration: line-through; }
+    .pdv-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--m-line); font-size: 9px; }
+    .pdv-total { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0; font-weight: 700; }
+    .pdv-total strong { font-size: 18px; letter-spacing: -.03em; }
+    .pdv .m-btn { width: 100%; padding: 9px; font-size: 9px; }
+    .pdv-warn { margin-top: 8px; padding: 6px 8px; border-radius: 6px; background: var(--c-no-soft); color: var(--c-no); font-size: 8px; font-weight: 700; }
+
+    .adm-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .adm-kpis div { padding: 9px 10px; border: 1px solid var(--m-line); border-radius: 7px; background: #fff; }
+    .adm-kpis span { display: block; color: var(--m-muted); font-size: 7.5px; font-weight: 600; }
+    .adm-kpis strong { display: block; font-size: 17px; letter-spacing: -.03em; }
+    .adm-kpis .sk { width: 62%; height: 13px; margin-top: 6px; border-radius: 3px; background: var(--m-line); }
+    .adm-kpis div:nth-child(2) .sk { width: 44%; } .adm-kpis div:nth-child(3) .sk { width: 52%; } .adm-kpis div:nth-child(4) .sk { width: 36%; }
+    .adm-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+    .adm-box { padding: 10px; border: 1px solid var(--m-line); border-radius: 7px; background: #fff; }
+    .adm-box > p { margin: 0 0 8px; font-size: 9px; font-weight: 700; }
+    .adm-bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; }
+    .adm-bars div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; color: var(--m-muted); font-size: 7px; }
+    .adm-bars i { width: 100%; border-radius: 3px 3px 0 0; background: var(--c-sky-soft); }
+    .adm-bars i.is-peak { background: var(--c-accent); }
+    .adm-top li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--m-line); font-size: 8.5px; }
+    .adm-top span { color: var(--m-soft); }
+
+    .admin-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(64px, 8vw, 104px); border-top: 1px solid var(--grafite); }
+    .admin-group { padding: 24px 20px 28px 0; }
+    .admin-group + .admin-group { padding-left: 20px; border-left: 1px solid var(--dark-line); }
+    .admin-group h3 { margin-bottom: 14px; font-family: var(--font-display); font-size: 20px; font-weight: 740; font-variation-settings: "wdth" 108; line-height: 1.08; }
+    .admin-group li { padding: 6px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 14px; }
+    .admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; margin-top: clamp(64px, 8vw, 104px); }
+    .admin-head + .admin-groups { margin-top: 22px; }
+    .admin-head h3 { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 36px); font-weight: 760; font-variation-settings: "wdth" 112; letter-spacing: -.02em; }
+    .admin-head p { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+    /* ---------- Asaas ---------- */
+    .pay-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: clamp(48px, 6vw, 72px); border-top: 1px solid var(--grafite); }
+    .pay-flow li { position: relative; padding: 22px 22px 0 0; }
+    .pay-flow li + li { padding-left: 22px; border-left: 1px solid var(--dark-line); }
+    .pay-flow li::after { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 2px; background: var(--carmim); transition: transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 140ms + 200ms); }
+    .pay-flow li + li::after { left: -5px; }
+    .motion-ready .pay-flow:not(.is-visible) li::after { transform: scale(0); }
+    .pay-flow span { display: block; margin-bottom: 8px; color: var(--carmim); font-size: 13px; font-weight: 700; }
+    .pay-flow h3 { margin-bottom: 8px; font-family: var(--font-display); font-size: clamp(20px, 1.9vw, 24px); font-weight: 720; font-variation-settings: "wdth" 110; line-height: 1.06; }
+    .pay-flow p { margin: 0; color: var(--text-soft); font-size: 14px; }
+
+    /* ---------- Segurança e tecnologia ---------- */
+    .sec-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--dark-line-strong); }
+    .sec-list li { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 15px; }
+    .sec-list svg { width: 15px; height: 15px; margin-top: 4px; color: var(--rose-soft); }
+    .sec-note { display: flex; gap: 12px; align-items: flex-start; max-width: 80ch; margin-top: 32px; color: var(--text-soft); font-size: 15px; }
+    .sec-note svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--cadmio); }
+    .stack-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack li { padding: 10px 15px; border: 1px solid var(--dark-line-strong); border-radius: 4px; font-family: var(--font-display); font-size: 17px; font-weight: 650; font-variation-settings: "wdth" 108; transition: background-color .3s var(--ease), color .3s var(--ease); }
+    .stack li:hover { background: var(--linho); color: var(--grafite); }
+    .pwa { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--dark-line); color: var(--text-soft); font-size: 15px; }
+    .pwa-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--branco); }
+    .pwa-icon img { width: 34px; height: 34px; }
+
+    /* ---------- Benefícios ---------- */
+    .benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .benefit { padding: 28px 24px 30px 0; }
+    .benefit + .benefit { padding-left: 24px; border-left: 1px solid var(--dark-line); }
+    .benefit > span { display: block; color: var(--carmim); font-size: 13px; font-weight: 700; }
+    .benefit h3 { margin: 6px 0 18px; font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 44px); font-weight: 780; font-variation-settings: "wdth" 116; line-height: .98; letter-spacing: -.025em; }
+    .benefit li { padding: 8px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 15px; }
+
+    /* ---------- Cronograma ---------- */
+    .gantt { margin-top: 36px; }
+    .gantt-head, .gantt-row { display: grid; grid-template-columns: 112px repeat(8, minmax(0, 1fr)); align-items: center; }
+    .gantt-head span { padding-bottom: 6px; color: var(--text-muted); font-size: 11px; font-weight: 700; text-align: center; }
+    .gantt-row { min-height: 30px; border-top: 1px solid var(--dark-line); }
+    .gantt-row > b { padding-right: 8px; color: var(--text-soft); font-size: 12.5px; font-weight: 650; }
+    .gantt-row > i { height: 12px; border-radius: 2px; background: var(--grafite); transform-origin: left; transition: transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 110ms + 150ms); }
+    .gantt-row > i.is-buffer { background: repeating-linear-gradient(135deg, rgba(170, 31, 35, .55) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px rgba(170, 31, 35, .5); }
+    .gantt-row > i.is-ongoing { background: linear-gradient(90deg, var(--carmim), rgba(170, 31, 35, 0)); }
+    .motion-ready .gantt:not(.is-visible) .gantt-row > i { transform: scaleX(0); }
+    .gantt-cap { margin: 12px 0 0; color: var(--text-muted); font-size: 13px; }
+
+    /* ---------- Investimento ---------- */
+    .milestones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ms { position: relative; padding-top: 22px; }
+    .ms::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 2px; background: var(--linho); transform-origin: left; transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 140ms + 200ms); }
+    .motion-ready .milestones:not(.is-visible) .ms::before { transform: scaleX(0); }
+    .ms b { display: block; color: var(--text-soft); font-size: 13px; font-weight: 700; }
+    .ms strong { display: block; margin: 4px 0 6px; font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 36px); font-weight: 780; font-variation-settings: "wdth" 114; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+    .ms span { display: block; color: var(--text-soft); font-size: 14px; line-height: 1.35; }
+    .avg-value .special { display: inline-block; margin-top: 18px; padding: 6px 11px; border-radius: 4px; background: var(--linho); color: var(--carmim); font-size: 13px; font-weight: 750; }
+    .includes { margin-top: clamp(48px, 6vw, 72px); }
+    .includes h3 { margin-bottom: 18px; font-family: var(--font-display); font-size: 24px; font-weight: 720; font-variation-settings: "wdth" 110; letter-spacing: -.015em; }
+    .includes ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--grafite); }
+    .includes li { display: flex; gap: 9px; padding: 10px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 14px; }
+    .includes svg { width: 14px; height: 14px; margin-top: 4px; color: var(--carmim); }
+
+    /* ---------- Manutenção (faixa Grafite) ---------- */
+    .mt-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+    .mt-rate { padding: clamp(28px, 3.4vw, 44px); border-radius: var(--radius-lg); background: var(--carmim); color: var(--linho); }
+    .mt-rate > span { display: block; color: #f6d3d4; font-size: 14px; font-weight: 600; }
+    .mt-big { display: block; margin: 8px 0 14px; font-family: var(--font-display); font-size: clamp(96px, 13vw, 184px); font-weight: 900; font-variation-settings: "wdth" 125, "opsz" 144; line-height: .8; letter-spacing: -.04em; }
+    .mt-rate p { margin: 0; color: #f6d3d4; font-size: 15px; }
+    .mt-rate p strong { color: var(--linho); }
+    .zero-rows .pay-row strong { font-family: var(--font-display); font-size: 20px; font-weight: 760; font-variation-settings: "wdth" 112; }
+    .zero-rows .pay-row strong.is-zero { color: #ff7a7b; }
+    .month-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 26px; }
+    .month-demo div { padding: 16px 18px; border: 1px solid var(--dark-line-strong); border-radius: var(--radius); }
+    .month-demo span { display: block; color: var(--text-muted); font-size: 13px; }
+    .month-demo strong { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 22px; font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.1; }
+    .covers { margin-top: clamp(56px, 7vw, 88px); }
+    .covers h3 { margin-bottom: 18px; font-family: var(--font-display); font-size: 24px; font-weight: 720; font-variation-settings: "wdth" 110; }
+    .covers ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--dark-line-strong); }
+    .covers li { display: flex; gap: 9px; padding: 10px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 14px; }
+    .covers svg { width: 14px; height: 14px; margin-top: 4px; color: var(--rose-soft); }
+    .covers .note { margin: 20px 0 0; color: var(--text-muted); font-size: 14px; max-width: 76ch; }
+
+    /* ---------- Transparência ---------- */
+    .tp-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+    .tp-rows .pay-row strong { font-variant-numeric: tabular-nums; }
+    .tp-rows .pay-row.is-minus strong { color: var(--text-soft); font-weight: 600; }
+    .tp-rows .pay-row.is-final { border-bottom: 1px solid var(--grafite); }
+    .tp-rows .pay-row.is-final span, .tp-rows .pay-row.is-final strong { color: var(--text); font-weight: 750; }
+    .tp-bar { display: flex; height: 54px; margin-top: 28px; border-radius: 4px; overflow: hidden; }
+    .tp-bar span { height: 100%; transform-origin: left; transition: transform 1s var(--ease); }
+    .tp-bar .is-cantina { width: 95.07%; background: var(--carmim); }
+    .tp-bar .is-vs { width: 2.94%; background: var(--grafite); transition-delay: .5s; }
+    .tp-bar .is-asaas { width: 1.99%; background: #9a9a9a; transition-delay: .7s; }
+    .motion-ready .tp-wrap:not(.is-visible) .tp-bar span { transform: scaleX(0); }
+    .tp-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; color: var(--text-soft); font-size: 13px; }
+    .tp-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .tp-legend i { width: 10px; height: 10px; border-radius: 2px; }
+    .credit-card { padding: clamp(28px, 3.4vw, 40px); border-radius: var(--radius-lg); background: var(--grafite); color: var(--linho); }
+    .credit-card > span { color: #c4c4c4; font-size: 14px; }
+    .credit-card strong { display: block; margin: 10px 0 6px; font-family: var(--font-display); font-size: clamp(72px, 8vw, 120px); font-weight: 900; font-variation-settings: "wdth" 122, "opsz" 144; line-height: .85; letter-spacing: -.04em; color: #ff7a7b; }
+    .credit-card b { display: block; margin-bottom: 16px; font-size: 17px; }
+    .credit-card p { margin: 0; padding-top: 16px; border-top: 1px solid rgba(239, 239, 239, .16); color: #c4c4c4; font-size: 14px; }
+    .tp-notes { display: grid; gap: 10px; margin-top: 30px; }
+    .tp-notes p { display: flex; gap: 10px; margin: 0; color: var(--text-soft); font-size: 14px; }
+    .tp-notes svg { width: 16px; height: 16px; margin-top: 3px; color: var(--carmim); }
+
+    /* ---------- Escopo e evolução ---------- */
+    .scope-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin-top: 36px; border-top: 1px solid var(--grafite); }
+    .scope-notes p { margin: 0; padding: 18px 0; color: var(--text-soft); font-size: 14px; }
+    .scope-notes strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 15px; }
+    .future { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .future .note { margin: 18px 0 0; color: var(--text-muted); font-size: 14px; }
+
+    .closing-tag { margin: 0 0 30px; font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 680; font-variation-settings: "wdth" 110; color: var(--linho); }
+    .proposal-meta .meta-row { padding: 12px 0; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 1180px) {
+      .fx-layout { grid-template-columns: 1fr; }
+      .fx-board { position: relative; top: auto; order: -1; }
+      .fx-steps { columns: 2; column-gap: 32px; border-top: 0; }
+      .fx-step { break-inside: avoid; }
+      .fx-step:first-child, .fx-step:nth-child(5) { border-top: 1px solid var(--grafite); }
+      .includes ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1040px) {
+      .publics, .benefits { grid-template-columns: 1fr 1fr; }
+      .public:nth-child(3), .benefit:nth-child(3) { padding-left: 0; border-left: 0; }
+      .public:nth-child(n+3), .benefit:nth-child(n+3) { border-top: 1px solid var(--dark-line); }
+      .pb-grid { grid-template-columns: 1fr; }
+      .pb-col, .pb-col + .pb-col { padding-left: 0; border-left: 0; }
+      .without, .cr-grid, .menu-grid, .portal-grid, .team-panel, .mt-grid, .tp-grid, .stack-row, .future { grid-template-columns: 1fr; }
+      .phones { grid-template-columns: repeat(5, minmax(170px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+      .phones figure { scroll-snap-align: start; }
+      .admin-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .admin-group:nth-child(4) { padding-left: 0; border-left: 0; }
+      .admin-group:nth-child(n+4) { border-top: 1px solid var(--dark-line); }
+      .sec-list, .covers ul { grid-template-columns: 1fr 1fr; }
+      .scope-notes { grid-template-columns: 1fr; }
+      .pay-flow { grid-template-columns: 1fr 1fr; }
+      .pay-flow li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .pay-flow li:nth-child(3)::after { left: 0; }
+      .pay-flow li:nth-child(n+3) { margin-top: 22px; border-top: 1px solid var(--dark-line); }
+    }
+    @media (max-width: 860px) {
+      .week { grid-template-columns: 1fr; }
+      .day { display: grid; grid-template-columns: 82px 1fr auto; align-items: center; gap: 4px 14px; min-height: 0; }
+      .day > span { grid-row: 1 / 3; }
+      .day h3 { margin: 0; font-size: 17px; }
+      .day ul { display: none; }
+      .day p { margin: 0; grid-column: 2; }
+      .day b { grid-row: 1 / 3; grid-column: 3; margin: 0; }
+      .lanes { grid-template-columns: 1fr; }
+      .lane, .lane + .lane { padding-left: 0; border-left: 0; }
+      .lane + .lane { border-top: 1px solid var(--dark-line); }
+      .sim-lane { grid-template-columns: 1fr auto; }
+      .sim-lane .sim-viz { grid-column: 1 / -1; grid-row: 2; }
+      .includes ul { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 780px) {
+      .stage.ct-stage { min-height: 640px; }
+      .ct-browser { display: none; }
+      .ct-phone { left: 50%; margin-left: -131px; }
+      .ct-float { right: 0; bottom: 150px; }
+      .fx-steps { columns: 1; }
+      .fx-step:nth-child(5) { border-top: 0; }
+      .two-col, .cr-feats, .feat-2 { grid-template-columns: 1fr; }
+      .month-demo { grid-template-columns: 1fr; }
+      .gantt-head, .gantt-row { grid-template-columns: 92px repeat(8, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .publics, .benefits, .admin-groups, .sec-list, .covers ul, .pay-flow, .includes ul { grid-template-columns: 1fr; }
+      .public, .public + .public, .benefit, .benefit + .benefit, .admin-group, .admin-group + .admin-group, .pay-flow li, .pay-flow li + li { padding-left: 0; border-left: 0; }
+      .public + .public, .benefit + .benefit, .admin-group + .admin-group { border-top: 1px solid var(--dark-line); }
+      .pay-flow li::after, .pay-flow li + li::after { left: 0; }
+      .pay-flow li + li { margin-top: 22px; border-top: 1px solid var(--dark-line); }
+      .voucher { grid-template-columns: 1fr; justify-items: center; }
+      .voucher dl { width: 100%; }
+      .order-path { grid-template-columns: 1fr; }
+      .order-path li { padding-bottom: 14px; }
+      .order-path li + li { border-top: 1px solid var(--dark-line); }
+      .order-path li + li::before { top: -5px; }
+      .sim-dots { grid-template-columns: repeat(20, 1fr); gap: 3px; }
+      .sim-result { grid-template-columns: 1fr; }
+      .week-sum { grid-template-columns: 1fr; }
+      .week-sum .num-big { text-align: left; }
+    }
+    @media (max-width: 540px) {
+      .stage.ct-stage { min-height: 610px; margin-bottom: 30px; }
+      .ct-phone { left: 0; margin-left: 0; }
+      .ct-stage .stage-badge { display: none; }
+      .ct-caption { bottom: -30px; }
+      .fx-board { margin-inline: calc(var(--gutter) * -1 + 8px); }
+      .team-tabs .mockup-tab { padding: 0 12px; font-size: 13px; }
+      .pdv, .adm-row { grid-template-columns: 1fr; }
+      .adm-kpis { grid-template-columns: 1fr 1fr; }
+      .ct-prod { grid-template-columns: 1fr 1fr; }
+      .ct-cols { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-wires line.is-live { animation: none; }
+      .fx-packet { display: none; }
+    }
+    @media print {
+      .fx-board { position: static; }
+      .fx-controls { display: none !important; }
+      .fx-ready .fx-desc { grid-template-rows: 1fr; padding-bottom: 18px; }
+      .ms::before { background: #212121; }
+      .week-panel, .mt-rate, .credit-card { background: #fff !important; color: #212121 !important; box-shadow: inset 0 0 0 1px #212121; }
+    }
+  </style>
+</head>
+<body data-whatsapp="Olá, Victor! Li a proposta da cantina inteligente da Educa Baby e Kids e quero avançar.">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></g></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="6" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 21a5.5 5.5 0 0 1 11 0M13 21a4 4 0 0 1 8 0"/></g></symbol>
+    <symbol id="i-cook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v20M3 2v6a3 3 0 0 0 6 0V2M18 22V2c-2.2 0-4 2.5-4 6v5h4"/></g></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 9.5V20h14V9.5M10 20v-5h4v5"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></g></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 2.5 9.5 9.5-9.5 9.5L2.5 12z"/><path d="m7.5 12 4.5-4.5 4.5 4.5-4.5 4.5z"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></g></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></g></symbol>
+    <symbol id="qr-demo" viewBox="-1 -1 27 27"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/><path fill="currentColor" d="M0 0h7v1h-7zM8 0h5v1h-5zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h6v1h-6zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM12 2h1v1h-1zM14 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h3v1h-3zM13 7h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM11 8h1v1h-1zM15 8h2v1h-2zM18 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM0 9h1v1h-1zM2 9h3v1h-3zM8 9h1v1h-1zM11 9h2v1h-2zM16 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM9 10h2v1h-2zM13 10h3v1h-3zM19 10h2v1h-2zM0 11h3v1h-3zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM5 12h2v1h-2zM9 12h1v1h-1zM14 12h2v1h-2zM17 12h2v1h-2zM23 12h1v1h-1zM5 13h1v1h-1zM8 13h6v1h-6zM15 13h3v1h-3zM20 13h2v1h-2zM23 13h1v1h-1zM0 14h2v1h-2zM5 14h3v1h-3zM13 14h1v1h-1zM15 14h1v1h-1zM19 14h5v1h-5zM0 15h1v1h-1zM3 15h3v1h-3zM9 15h7v1h-7zM17 15h4v1h-4zM22 15h1v1h-1zM24 15h1v1h-1zM1 16h6v1h-6zM8 16h4v1h-4zM16 16h5v1h-5zM22 16h1v1h-1zM10 17h1v1h-1zM15 17h2v1h-2zM20 17h1v1h-1zM22 17h2v1h-2zM0 18h7v1h-7zM10 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h2v1h-2zM11 19h3v1h-3zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM14 20h1v1h-1zM16 20h6v1h-6zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h3v1h-3zM15 21h3v1h-3zM21 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM12 22h1v1h-1zM14 22h2v1h-2zM17 22h1v1h-1zM20 22h4v1h-4zM0 23h1v1h-1zM6 23h1v1h-1zM11 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM23 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h3v1h-3zM21 24h2v1h-2zM24 24h1v1h-1z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="../" aria-label="Victor Santos · VS Experience, página inicial"><img src="../assets/images/brand/logotipo-grafite.svg" alt="" width="198" height="24"></a>
+      <p class="client-chip">Proposta · <span aria-current="page">Educa Baby e Kids</span></p>
+      <nav class="nav-links" aria-label="Navegação da proposta">
+        <a href="#solucao" data-spy-link="solucao">Solução</a>
+        <a href="#fluxo" data-spy-link="fluxo">Como funciona</a>
+        <a href="#investimento" data-spy-link="investimento">Investimento</a>
+        <a href="#manutencao" data-spy-link="manutencao">Sem mensalidade</a>
+        <a class="nav-cta" href="#contato"><span>Aprovar proposta</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="container"><p class="svc-word" data-svc-word>Cantina Educa</p></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title"><span class="context-line">Proposta para a Educa Baby e Kids</span> <span class="display">Uma nova experiência para a cantina escolar. <em>Menos filas, mais intervalo.</em></span></h1>
+          <p class="hero-lead">Pais, alunos e cantina conectados em uma única plataforma. Os responsáveis recarregam créditos via Pix e antecipam o lanche; a cantina sabe o que preparar antes do sinal; o aluno só retira. Sem cartões, pulseiras ou equipamentos proprietários.</p>
+          <ul class="hero-chips" aria-label="Destaques">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pix"/></svg>Pagamentos digitais</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>Pedidos antecipados</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"/></svg>Retirada expressa</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Controle parental</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Sem mensalidade fixa</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#fluxo">Ver como funciona <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="button button-secondary" href="#investimento">Investimento</a>
+          </div>
+          <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span>Enviada em 3 de dezembro de 2026. As telas desta página são ilustrativas: mostram como a plataforma vai funcionar, não um produto pronto.</span></div>
+        </div>
+
+        <div class="stage ct-stage" data-nosnippet role="group" aria-label="Exemplo das telas do celular do responsável e da central de produção">
+          <div class="stage-inner">
+            <div class="browser ct-browser" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Central de produção · cantina</span><span class="browser-live">Ao vivo</span></div>
+              <div class="screen ct ct-kds">
+                <div class="ct-kh"><div><small>Hoje · intervalo das 09h30</small><p>O que preparar</p></div><span class="ct-pill is-warn">Faltam 18 min</span></div>
+                <div class="ct-prod">
+                  <div><strong>32</strong><span>Pães de queijo</span></div>
+                  <div><strong>28</strong><span>Sucos naturais</span></div>
+                  <div><strong>19</strong><span>Sanduíches</span></div>
+                  <div><strong>15</strong><span>Fatias de bolo</span></div>
+                </div>
+                <div class="ct-cols">
+                  <div class="ct-col"><p>Confirmados <span>2</span></p><div class="ct-tk"><strong>#4830 · Lara</strong><span>Jardim I · 2 itens</span></div><div class="ct-tk"><strong>#4827 · Davi</strong><span>2º ano · 1 item</span></div></div>
+                  <div class="ct-col"><p>Em preparação <span>2</span></p><div class="ct-tk"><strong>#4824 · Bia</strong><span>Maternal I · 2 itens</span></div><div class="ct-tk"><strong>#4822 · Enzo</strong><span>1º ano · 3 itens</span></div></div>
+                  <div class="ct-col"><p>Prontos <span>1</span></p><div class="ct-tk is-hl"><strong>#4821 · Théo</strong><span>Maternal II · 3 itens</span></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ct-phone">
+              <span class="ct-notch" aria-hidden="true"></span>
+              <div class="screen ct">
+                <div class="ct-status" aria-hidden="true"><span>9:41</span><i></i></div>
+                <div class="ct-url" aria-hidden="true"><img src="assets/educa-logo.png" alt="" width="10" height="10">Cantina Educa</div>
+
+                <div class="mock-page ct-page" id="ct-inicio" role="tabpanel" aria-labelledby="ct-tab-inicio">
+                  <p class="ct-hello">Olá, Juliana</p>
+                  <div class="ct-kids"><span class="is-on"><i class="ct-av">T</i>Théo · Maternal II</span><span><i class="ct-av is-pink">A</i>Alice · 1º ano</span></div>
+                  <div class="ct-balance">
+                    <small>Saldo do Théo</small>
+                    <strong>80<em>créditos</em></strong>
+                    <span>Limite diário definido por você: 25 créditos</span>
+                    <span class="m-btn">Recarregar via Pix</span>
+                  </div>
+                  <p class="ct-sec">Próximo pedido <span>Ver todos</span></p>
+                  <div class="ct-card"><div><strong>#4821 · amanhã, 09h30</strong><span>Pão de queijo, suco e sanduíche natural</span></div><em class="ct-pill is-ok">Confirmado</em></div>
+                  <p class="ct-sec">Movimentações</p>
+                  <div class="ct-hist">
+                    <div><span>Recarga via Pix</span><b class="is-in">+100</b></div>
+                    <div><span>Pedido #4821</span><b>−20</b></div>
+                  </div>
+                </div>
+
+                <div class="mock-page ct-page" id="ct-cardapio" role="tabpanel" aria-labelledby="ct-tab-cardapio" hidden>
+                  <p class="ct-kicker">Cardápio · Théo</p>
+                  <p class="ct-h">O que vai no lanche?</p>
+                  <div class="ct-cats"><span class="is-on">Todos</span><span>Salgados</span><span>Bebidas</span><span>Doces</span></div>
+                  <div class="ct-item"><i class="th is-pq"></i><div><strong>Pão de queijo</strong><span>Salgados</span></div><b>5 cr <i class="ct-add is-on"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i></b></div>
+                  <div class="ct-item"><i class="th is-suco"></i><div><strong>Suco natural</strong><span>Bebidas</span></div><b>6 cr <i class="ct-add is-on"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i></b></div>
+                  <div class="ct-item"><i class="th is-sand"></i><div><strong>Sanduíche natural</strong><span>Salgados</span></div><b>9 cr <i class="ct-add is-on"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i></b></div>
+                  <div class="ct-item"><i class="th is-bolo"></i><div><strong>Bolo (fatia)</strong><span>Doces</span></div><b>7 cr <i class="ct-add">+</i></b></div>
+                  <div class="ct-cart"><div>3 itens<b>20 créditos</b></div><span class="m-btn">Escolher horário</span></div>
+                </div>
+
+                <div class="mock-page ct-page" id="ct-pix" role="tabpanel" aria-labelledby="ct-tab-pix" hidden>
+                  <p class="ct-kicker">Recarga · Théo</p>
+                  <p class="ct-h">Quanto quer adicionar?</p>
+                  <div class="ct-amounts"><span>R$ 30</span><span>R$ 50</span><span class="is-on">R$ 100</span><span>Outro</span></div>
+                  <div class="ct-pixbox"><svg class="ct-qr" viewBox="-1 -1 27 27"><use href="#qr-demo"/></svg><div><strong>R$ 100,00</strong><span>= 100 créditos</span><small>Pix gerado pelo Asaas</small></div></div>
+                  <span class="m-btn ct-wide">Copiar Pix copia e cola</span>
+                  <p class="ct-foot">Os créditos entram assim que o pagamento é confirmado, sem desconto de tarifas.</p>
+                </div>
+
+                <div class="mock-page ct-page" id="ct-retirada" role="tabpanel" aria-labelledby="ct-tab-retirada" hidden>
+                  <p class="ct-kicker">Comprovante</p>
+                  <p class="ct-h">Pedido #4821</p>
+                  <div class="ct-ticket"><svg class="ct-qr" viewBox="-1 -1 27 27"><use href="#qr-demo"/></svg><em class="ct-pill is-ok">Pronto para retirada</em></div>
+                  <div class="ct-rows">
+                    <div><span>Aluno</span><b>Théo · Maternal II</b></div>
+                    <div><span>Retirada</span><b>Amanhã · 09h30</b></div>
+                    <div><span>Itens</span><b>3 produtos</b></div>
+                    <div><span>Total</span><b>20 créditos</b></div>
+                  </div>
+                  <span class="m-btn ct-wide">Mostrar código 4821</span>
+                  <p class="ct-foot">Sem celular? A cantina encontra pelo nome, turma ou matrícula.</p>
+                </div>
+
+                <div class="ct-tabbar" aria-hidden="true">
+                  <span class="is-on"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg>Início</span>
+                  <span><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg>Cardápio</span>
+                  <span><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg>Pedidos</span>
+                  <span><svg viewBox="0 0 24 24"><use href="#i-user"/></svg>Conta</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="float-card ct-float" aria-hidden="true">
+              <span class="float-icon"><svg viewBox="0 0 24 24"><use href="#i-bag"/></svg></span>
+              <div><strong>Pedido #4821 pronto</strong><span>Théo · Maternal II</span><small>Retirada expressa no intervalo das 09h30</small></div>
+            </div>
+            <div class="stage-badge"><strong>R$ 0</strong><span>de mensalidade fixa. A taxa acompanha o uso.</span></div>
+          </div>
+          <div class="mockup-tabs" role="tablist" aria-label="Telas do exemplo">
+            <button class="mockup-tab" type="button" role="tab" id="ct-tab-inicio" aria-controls="ct-inicio" aria-selected="true">Saldo</button>
+            <button class="mockup-tab" type="button" role="tab" id="ct-tab-cardapio" aria-controls="ct-cardapio" aria-selected="false">Cardápio</button>
+            <button class="mockup-tab" type="button" role="tab" id="ct-tab-pix" aria-controls="ct-pix" aria-selected="false">Pix</button>
+            <button class="mockup-tab" type="button" role="tab" id="ct-tab-retirada" aria-controls="ct-retirada" aria-selected="false">Retirada</button>
+          </div>
+          <p class="ct-caption">Telas ilustrativas · nomes e números fictícios</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FICHA ============ -->
+    <section class="spec-band" aria-label="Resumo da proposta">
+      <div class="container spec-grid">
+        <div class="spec-item"><span>Desenvolvimento e implantação</span><strong>R$ 3.500</strong></div>
+        <div class="spec-item"><span>Mensalidade fixa</span><strong>R$ 0</strong></div>
+        <div class="spec-item"><span>Taxa operacional</span><strong>3% das recargas</strong></div>
+        <div class="spec-item"><span>Prazo estimado</span><strong>6 a 8 semanas</strong></div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMA ============ -->
+    <section class="section" id="problema" aria-labelledby="problema-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="problema-titulo">O intervalo virou fila.</h2>
+          <p class="section-lead reveal delay-1">A rotina da cantina escolar tem desafios que atingem, ao mesmo tempo, os alunos, os responsáveis e quem trabalha na operação.</p>
+        </div>
+        <div class="pb-grid">
+          <div class="pb-col reveal">
+            <h3><span>01</span>No intervalo</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Grandes filas durante os intervalos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Pouco tempo para os alunos se alimentarem</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Excesso de demanda em poucos minutos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Dificuldade para organizar os pedidos</li>
+            </ul>
+          </div>
+          <div class="pb-col reveal delay-1">
+            <h3><span>02</span>Para as famílias</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Uso de dinheiro em espécie</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Dinheiro perdido ou esquecido</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Pouco controle dos pais sobre o consumo</li>
+            </ul>
+          </div>
+          <div class="pb-col reveal delay-2">
+            <h3><span>03</span>Na gestão</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Difícil prever quanto preparar</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Desperdício de alimentos e insumos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Vendas e consumo sem dados consolidados</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Gerenciamento financeiro trabalhoso</li>
+            </ul>
+          </div>
+        </div>
+        <p class="quote reveal">O intervalo deve ser descanso, alimentação e convivência. <em>Não um momento de espera.</em></p>
+        <p class="quote-after reveal delay-1">A proposta da VS Experience é usar tecnologia para transformar esses problemas em uma operação organizada, previsível, segura e eficiente.</p>
+      </div>
+    </section>
+
+    <!-- ============ SOLUÇÃO ============ -->
+    <section class="section anatomy" id="solucao" data-spy="solucao" aria-labelledby="solucao-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <h2 class="section-title reveal" id="solucao-titulo">Uma plataforma. Quatro públicos conectados.</h2>
+          <p class="reveal delay-1">Um WebApp responsivo, que abre no navegador do celular, do tablet ou do computador. Não é só um meio de pagamento: é a operação inteira da cantina, do pedido à entrega.</p>
+        </div>
+        <div class="publics">
+          <article class="public reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-family"/></svg>
+            <h3>Pais e responsáveis</h3>
+            <p>Mais controle financeiro e autonomia para organizar a alimentação dos filhos.</p>
+          </article>
+          <article class="public reveal delay-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-child"/></svg>
+            <h3>Alunos</h3>
+            <p>Uma experiência de consumo mais rápida, simples e segura.</p>
+          </article>
+          <article class="public reveal delay-2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cook"/></svg>
+            <h3>Cantina</h3>
+            <p>Recebe os pedidos antes, organiza a produção e reduz as filas.</p>
+          </article>
+          <article class="public reveal delay-3">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-school"/></svg>
+            <h3>Administração escolar</h3>
+            <p>Informações centralizadas para acompanhar o financeiro e a operação.</p>
+          </article>
+        </div>
+        <div class="without">
+          <div class="reveal">
+            <h3>Sem equipamento proprietário.</h3>
+            <p>A operação usa computadores, tablets ou celulares compatíveis que a escola já tem.</p>
+          </div>
+          <ul class="no-list reveal delay-1" aria-label="A plataforma não depende de">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Cartões físicos</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Pulseiras eletrônicas</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Equipamentos NFC</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Totens proprietários</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Reconhecimento facial</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Aplicativo obrigatório</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Celular para cada aluno</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLUXO ============ -->
+    <section class="section" id="fluxo" data-spy="fluxo" aria-labelledby="fluxo-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="fluxo-titulo">Como tudo funciona.</h2>
+          <p class="section-lead reveal delay-1">Do cadastro da família ao lanche na mão do aluno, em oito etapas. A animação acompanha um pedido do começo ao fim. Pause ou escolha uma etapa para ver no seu ritmo.</p>
+        </div>
+
+        <div class="fx fx-layout" data-fx>
+          <ol class="fx-steps" aria-label="Etapas do funcionamento">
+            <li class="fx-step is-current"><button class="fx-step-btn" type="button" data-fx-go="1" aria-current="step"><span class="fx-num">01</span><span class="fx-title">Cadastro</span></button><div class="fx-desc"><div><p>O responsável acessa a plataforma e vincula um ou mais filhos matriculados na escola.</p></div></div></li>
+            <li class="fx-step"><button class="fx-step-btn" type="button" data-fx-go="2"><span class="fx-num">02</span><span class="fx-title">Recarga de créditos</span></button><div class="fx-desc"><div><p>A recarga é feita via Pix, pelo Asaas. Confirmado o pagamento, o valor vira créditos escolares na hora: R$ 100,00 = 100 créditos.</p></div></div></li>
+            <li class="fx-step"><button class="fx-step-btn" type="button" data-fx-go="3"><span class="fx-num">03</span><span class="fx-title">Escolha dos alimentos</span></button><div class="fx-desc"><div><p>No cardápio digital, o responsável ou o aluno autorizado vê os produtos disponíveis e os preços, e monta o pedido.</p></div></div></li>
+            <li class="fx-step"><button class="fx-step-btn" type="button" data-fx-go="4"><span class="fx-num">04</span><span class="fx-title">Pedido antecipado</span></button><div class="fx-desc"><div><p>O pedido é feito antes do intervalo, com o dia e o horário de retirada. Os créditos são debitados na confirmação.</p></div></div></li>
+            <li class="fx-step"><button class="fx-step-btn" type="button" data-fx-go="5"><span class="fx-num">05</span><span class="fx-title">Preparação</span></button><div class="fx-desc"><div><p>A cantina recebe o pedido na central de produção e já sabe quanto de cada alimento precisa preparar.</p></div></div></li>
+            <li class="fx-step"><button class="fx-step-btn" type="button" data-fx-go="6"><span class="fx-num">06</span><span class="fx-title">Retirada expressa</span></button><div class="fx-desc"><div><p>No intervalo, o aluno se identifica por QR Code, código do pedido, matrícula ou nome. Não precisa ter celular.</p></div></div></li>
+            <li class="fx-step"><button class="fx-step-btn" type="button" data-fx-go="7"><span class="fx-num">07</span><span class="fx-title">Confirmação</span></button><div class="fx-desc"><div><p>A equipe confirma a entrega. O histórico é atualizado e uma segunda retirada do mesmo pedido é bloqueada.</p></div></div></li>
+            <li class="fx-step"><button class="fx-step-btn" type="button" data-fx-go="8"><span class="fx-num">08</span><span class="fx-title">Acompanhamento</span></button><div class="fx-desc"><div><p>O responsável acompanha o saldo, o que foi consumido, os valores e o histórico de pedidos.</p></div></div></li>
+          </ol>
+
+          <div class="fx-board" id="fx-board">
+            <div class="fx-head">
+              <p class="fx-cap"><b data-fx-num>01</b> / 08 · <span data-fx-cap>Cadastro</span></p>
+              <div class="fx-controls">
+                <button class="fx-ctl" type="button" data-fx-prev aria-label="Etapa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                <button class="fx-ctl" type="button" data-fx-play aria-label="Reproduzir animação" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+                <button class="fx-ctl" type="button" data-fx-next aria-label="Próxima etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+            <p class="sr-only" aria-live="polite" data-fx-live></p>
+
+            <div class="fx-grid" aria-hidden="true">
+              <svg class="fx-wires" data-fx-wires></svg>
+
+              <!-- Responsável -->
+              <div class="fx-slot fx-s-resp">
+                <span class="fx-tag"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>Responsável</span>
+                <div class="fx-phone ct is-hot" data-node="resp">
+                  <div class="fx-pscreen">
+                    <div class="fx-scr is-on" data-at="1">
+                      <p class="fx-k">Cadastro</p>
+                      <p class="fx-h">Olá, Juliana</p>
+                      <p class="fx-t">Vincule os filhos matriculados</p>
+                      <div class="fx-kid fx-in" style="--d:.5s"><i class="fx-av">T</i><span>Théo<small>Maternal II</small></span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+                      <div class="fx-kid fx-in" style="--d:1.1s"><i class="fx-av is-pink">A</i><span>Alice<small>1º ano</small></span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+                      <span class="fx-btn fx-in fx-press" style="--d:1.7s">Continuar</span>
+                    </div>
+                    <div class="fx-scr" data-at="2">
+                      <p class="fx-k">Recarga · Théo</p>
+                      <p class="fx-h">R$ 100,00</p>
+                      <svg class="fx-qr" viewBox="-1 -1 27 27"><use href="#qr-demo"/></svg>
+                      <span class="fx-btn is-ghost">Pix copia e cola</span>
+                      <div class="fx-swap"><span class="fx-pill is-warn fx-out" style="--d:2.2s">Aguardando Pix</span><span class="fx-pill is-ok fx-in" style="--d:2.2s">Pago · 100 créditos</span></div>
+                    </div>
+                    <div class="fx-scr" data-at="3">
+                      <p class="fx-k">Cardápio · Théo</p>
+                      <p class="fx-h">O que vai no lanche?</p>
+                      <div class="fx-item"><i class="th is-pq"></i><span>Pão de queijo</span><b>5</b><i class="fx-tick fx-check" style="--d:2.2s"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i></div>
+                      <div class="fx-item"><i class="th is-suco"></i><span>Suco natural</span><b>6</b><i class="fx-tick fx-check" style="--d:2.8s"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i></div>
+                      <div class="fx-item"><i class="th is-sand"></i><span>Sanduíche natural</span><b>9</b><i class="fx-tick fx-check" style="--d:3.4s"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i></div>
+                      <div class="fx-item"><i class="th is-bolo"></i><span>Bolo</span><b>7</b><i class="fx-tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i></div>
+                      <div class="fx-cart fx-in" style="--d:3.9s"><span>3 itens</span><b>20 créditos</b></div>
+                    </div>
+                    <div class="fx-scr" data-at="4">
+                      <p class="fx-k">Retirada</p>
+                      <p class="fx-h">Quando o Théo pega?</p>
+                      <span class="fx-lbl">Dia</span>
+                      <div class="fx-opts"><span>Hoje</span><span class="fx-sel" style="--d:.5s">Amanhã</span></div>
+                      <span class="fx-lbl">Intervalo</span>
+                      <div class="fx-opts"><span class="fx-sel" style="--d:1.1s">09h30</span><span>15h00</span></div>
+                      <span class="fx-btn fx-press" style="--d:1.9s">Confirmar · 20 créditos</span>
+                    </div>
+                    <div class="fx-scr" data-at="5">
+                      <p class="fx-k">Pedido #4821</p>
+                      <p class="fx-h">Em preparação</p>
+                      <div class="fx-track"><span class="is-done">Confirmado</span><span class="is-done">Preparando</span><span>Pronto</span></div>
+                      <p class="fx-t">A cantina já sabe o que preparar para o intervalo das 09h30.</p>
+                    </div>
+                    <div class="fx-scr" data-at="6">
+                      <p class="fx-k">Pedido #4821</p>
+                      <p class="fx-h">Pronto para retirada</p>
+                      <div class="fx-track"><span class="is-done">Confirmado</span><span class="is-done">Preparando</span><span class="is-done">Pronto</span></div>
+                      <div class="fx-veil fx-in" style="--d:.4s"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg>O celular fica com a família. O Théo não precisa de um.</div>
+                    </div>
+                    <div class="fx-scr" data-at="7">
+                      <p class="fx-k">Pedido #4821</p>
+                      <p class="fx-h">Pronto para retirada</p>
+                      <div class="fx-track"><span class="is-done">Confirmado</span><span class="is-done">Preparando</span><span class="is-done">Pronto</span></div>
+                      <div class="fx-notif fx-in" style="--d:2.2s"><b>Pedido entregue</b><span>O Théo retirou às 09h31</span></div>
+                    </div>
+                    <div class="fx-scr" data-at="8">
+                      <p class="fx-k">Histórico · Théo</p>
+                      <p class="fx-h">80 créditos</p>
+                      <div class="fx-rows">
+                        <div><span>Recarga via Pix</span><b class="is-in">+100</b></div>
+                        <div><span>Pedido #4821</span><b>−20</b></div>
+                        <div><span>Limite diário</span><b>25</b></div>
+                        <div><span>Entregue</span><b>09h31</b></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pix -->
+              <div class="fx-slot fx-s-pix">
+                <span class="fx-tag"><svg viewBox="0 0 24 24"><use href="#i-pix"/></svg>Pagamento</span>
+                <div class="fx-node fx-pix ct" data-node="pix">
+                  <span class="fx-pixmark"><svg viewBox="0 0 24 24"><use href="#i-pix"/></svg></span>
+                  <div>
+                    <strong>Pix · Asaas</strong>
+                    <span class="is-on" data-at="1 3 4 5 6 7 8">Processa as recargas</span>
+                    <span class="fx-swap" data-at="2"><span class="fx-out" style="--d:2.2s">Cobrança gerada</span><span class="fx-in" style="--d:2.2s">Pagamento confirmado</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Plataforma -->
+              <div class="fx-slot fx-s-hub">
+                <span class="fx-tag"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg>Plataforma</span>
+                <div class="fx-node fx-hub ct is-hot" data-node="hub">
+                  <div class="fx-wallet">
+                    <small>Carteira do Théo</small>
+                    <strong><span data-fx-credits>0</span><em>créditos</em></strong>
+                    <span>Limite diário: 25 créditos</span>
+                  </div>
+                  <ul class="fx-feed" data-fx-feed><li>Juliana vinculou Théo e Alice</li></ul>
+                </div>
+              </div>
+
+              <!-- Cantina -->
+              <div class="fx-slot fx-s-cant">
+                <span class="fx-tag"><svg viewBox="0 0 24 24"><use href="#i-cook"/></svg>Cantina</span>
+                <div class="fx-node fx-cant ct" data-node="cant">
+                  <div class="fx-nh">Central de produção <em>09h30</em></div>
+                  <ul class="fx-prod">
+                    <li><span>Pães de queijo</span><b><span class="is-on" data-at="1 2 3 4">31</span><span class="fx-bump" data-at="5" style="--d:2s">32</span><span class="fx-bump" data-at="6 7 8">32</span></b></li>
+                    <li><span>Sucos naturais</span><b><span class="is-on" data-at="1 2 3 4">27</span><span class="fx-bump" data-at="5" style="--d:2.15s">28</span><span class="fx-bump" data-at="6 7 8">28</span></b></li>
+                    <li><span>Sanduíches</span><b><span class="is-on" data-at="1 2 3 4">18</span><span class="fx-bump" data-at="5" style="--d:2.3s">19</span><span class="fx-bump" data-at="6 7 8">19</span></b></li>
+                    <li><span>Fatias de bolo</span><b>15</b></li>
+                  </ul>
+                  <div class="fx-order">
+                    <span class="fx-wait is-on" data-at="1 2 3 4">Recebendo os pedidos do intervalo</span>
+                    <div class="fx-tk fx-in" data-at="5" style="--d:2s"><b>#4821 · Théo</b><span class="fx-swap"><em class="fx-pill fx-out" style="--d:3.2s">Confirmado</em><em class="fx-pill is-warn fx-mid" style="--d:3.2s; --d2:4.7s">Em preparação</em><em class="fx-pill is-ok fx-in" style="--d:4.7s">Pronto</em></span></div>
+                    <div class="fx-tk" data-at="6"><b>#4821 · Théo</b><em class="fx-pill is-ok">Pronto</em></div>
+                    <div class="fx-tk is-done" data-at="7 8"><b>#4821 · Théo</b><em class="fx-pill">Entregue</em></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Balcão -->
+              <div class="fx-slot fx-s-balc">
+                <span class="fx-tag"><svg viewBox="0 0 24 24"><use href="#i-bag"/></svg>Balcão de retirada</span>
+                <div class="fx-node fx-balc ct" data-node="balc">
+                  <div class="fx-student"><i class="fx-av">T</i><span><b>Théo</b><small>Maternal II · sem celular</small></span></div>
+                  <div class="fx-bstate is-on" data-at="1 2 3 4 5"><span class="fx-clockline"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg>Retirada no intervalo das 09h30</span></div>
+                  <div class="fx-bstate" data-at="6">
+                    <div class="fx-ids"><span>QR Code</span><span>Código</span><span class="fx-sel" style="--d:.3s">Nome</span></div>
+                    <div class="fx-search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><span class="fx-type" style="--d:.6s">Théo</span></div>
+                    <div class="fx-found fx-in" style="--d:4.4s">#4821 · 3 itens <span>Pronto</span></div>
+                  </div>
+                  <div class="fx-bstate" data-at="7">
+                    <div class="fx-found fx-in" style="--d:.2s">Entregue às 09h31 <svg viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+                    <div class="fx-block fx-in" style="--d:4.2s"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg>Nova retirada do #4821 bloqueada</div>
+                  </div>
+                  <div class="fx-bstate" data-at="8"><div class="fx-found">Entregue às 09h31 <svg viewBox="0 0 24 24"><use href="#i-check"/></svg></div></div>
+                </div>
+              </div>
+            </div>
+            <p class="fx-foot">Animação ilustrativa · nomes, pedidos e quantidades fictícios</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RETIRADA EXPRESSA ============ -->
+    <section class="section anatomy" id="retirada" aria-labelledby="retirada-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <h2 class="section-title reveal" id="retirada-titulo">Menos etapas no balcão. Menos fila no intervalo.</h2>
+          <p class="reveal delay-1">Quando o pedido chega antes, a escolha, o pagamento e a preparação saem do horário do intervalo. No balcão sobra só o que precisa acontecer ali: identificar e entregar.</p>
+        </div>
+        <div class="lanes">
+          <div class="lane reveal">
+            <span class="lane-k">Continua disponível</span>
+            <h3>Atendimento convencional</h3>
+            <p>Para quem quer escolher e comprar na hora do intervalo.</p>
+            <ol class="chain">
+              <li><span>Escolha dos produtos</span></li>
+              <li><span>Identificação do aluno</span></li>
+              <li><span>Débito dos créditos</span></li>
+              <li><span>Preparação</span></li>
+              <li><span>Entrega</span></li>
+            </ol>
+          </div>
+          <div class="lane reveal delay-1">
+            <span class="lane-k">Pedido feito antes</span>
+            <h3>Retirada expressa</h3>
+            <p>Escolha, pagamento e preparo já aconteceram. No balcão, três passos.</p>
+            <ol class="chain">
+              <li class="is-key"><span>Identificação do pedido</span></li>
+              <li class="is-key"><span>Conferência</span></li>
+              <li class="is-key"><span>Entrega</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="sim reveal" data-sim>
+          <div class="sim-head">
+            <div>
+              <h3>Simulação: 100 alunos, dois atendentes.</h3>
+              <p>Atendimento convencional com 40 segundos por aluno; retirada expressa com 8 segundos por aluno, com todos os pedidos expressos preparados antes do intervalo.</p>
+            </div>
+            <button class="button button-secondary sim-replay" type="button" data-sim-replay><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg>Rodar de novo</button>
+          </div>
+          <div class="sim-lane">
+            <div><strong>Convencional</strong><small>40 s por aluno</small></div>
+            <div class="sim-viz"><div class="sim-dots" data-sim-dots="40" aria-hidden="true"></div><div class="sim-bar"><span data-sim-bar style="transform: scaleX(1)"></span></div></div>
+            <div class="sim-time"><b data-sim-clock>33:20</b><span><span data-sim-count>100</span> de 100 atendidos</span></div>
+          </div>
+          <div class="sim-lane is-express">
+            <div><strong>Retirada expressa</strong><small>8 s por aluno</small></div>
+            <div class="sim-viz"><div class="sim-dots" data-sim-dots="8" aria-hidden="true"></div><div class="sim-bar"><span data-sim-bar style="transform: scaleX(.2)"></span></div></div>
+            <div class="sim-time"><b data-sim-clock>06:40</b><span><span data-sim-count>100</span> de 100 atendidos</span></div>
+          </div>
+          <div class="sim-result">
+            <strong>−80%</strong>
+            <p>Redução teórica do tempo total de atendimento: <b>33 minutos e 20 segundos</b> no convencional contra <b>6 minutos e 40 segundos</b> na retirada expressa.</p>
+          </div>
+          <p class="sim-note">Esses números são uma simulação operacional, não um resultado comprovado ou garantido. O resultado real depende da capacidade de produção, da organização da cantina, da infraestrutura e da adesão das famílias.</p>
+        </div>
+
+        <p class="impact reveal">Em vez de usar o intervalo para vender, receber e preparar, a cantina <em>concentra os esforços na entrega.</em></p>
+      </div>
+    </section>
+
+    <!-- ============ CRÉDITOS ============ -->
+    <section class="section" id="creditos" aria-labelledby="creditos-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="creditos-titulo">Créditos simples, só para a cantina.</h2>
+          <p class="section-lead reveal delay-1">A plataforma trabalha com créditos digitais destinados exclusivamente ao consumo na cantina da escola. A conversão é direta e transparente.</p>
+        </div>
+        <div class="cr-grid">
+          <div>
+            <div class="cr-rate reveal"><strong>R$ 1,00 <em>=</em> 1 crédito</strong><span>Sem conversões, sem letras miúdas.</span></div>
+            <div class="cr-notes reveal delay-1">
+              <p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span><strong>A família recebe tudo o que pagou.</strong> As tarifas financeiras e operacionais não são descontadas do saldo da criança.</span></p>
+              <p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Os créditos não são uma conta bancária, não podem ser transferidos entre alunos e não valem fora da cantina.</span></p>
+            </div>
+            <ul class="cr-feats reveal delay-2" aria-label="O que o sistema de créditos permite">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Recargas individuais</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Saldo controlado por aluno</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Histórico de movimentações</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Limites diários de consumo</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Restrição de produtos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Vários filhos na mesma conta</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Compras antecipadas</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Compras presenciais</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Cancelamentos e devoluções conforme as regras da escola</li>
+            </ul>
+          </div>
+          <div class="receipt reveal delay-1" aria-label="Exemplo de consumo com 100 créditos">
+            <div class="receipt-k"><span>Carteira do Théo</span><span>Exemplo</span></div>
+            <div class="receipt-open"><span>Saldo inicial</span><strong>100</strong></div>
+            <div class="receipt-line"><i class="th is-pq"></i><span>Pão de queijo</span><b>−5</b></div>
+            <div class="receipt-line"><i class="th is-suco"></i><span>Suco natural</span><b>−6</b></div>
+            <div class="receipt-line"><i class="th is-sand"></i><span>Sanduíche natural</span><b>−9</b></div>
+            <div class="receipt-total"><span>Total consumido</span><span>20 créditos</span></div>
+            <div class="receipt-left"><span>Saldo restante</span><strong>80</strong></div>
+            <div class="receipt-meter" aria-hidden="true"><span></span></div>
+            <p class="receipt-cap">Valores ilustrativos. Os preços são definidos pela cantina.</p>
+          </div>
+        </div>
+
+        <!-- Cardápio e comprovante -->
+        <div class="menu-grid" id="cardapio">
+          <div class="reveal">
+            <h3>Cardápio digital, pedido com comprovante.</h3>
+            <p>Responsáveis e alunos autorizados veem os produtos da cantina, montam o carrinho, escolhem a data e o horário de retirada e confirmam com os créditos disponíveis.</p>
+            <p class="mini-h">Cada produto pode ter</p>
+            <ul class="tag-list">
+              <li>Foto</li><li>Nome</li><li>Descrição</li><li>Categoria</li><li>Preço em créditos</li><li>Disponibilidade</li><li>Informações alimentares da cantina</li>
+            </ul>
+            <ol class="order-path">
+              <li><b>Carrinho</b>Os produtos do lanche</li>
+              <li><b>Data e horário</b>Dia e intervalo da retirada</li>
+              <li><b>Confirmação</b>Paga com créditos e gera o comprovante</li>
+            </ol>
+          </div>
+          <div class="voucher reveal delay-1">
+            <span class="demo-tag">Comprovante demonstrativo</span>
+            <div>
+              <svg class="ct-qr" viewBox="-1 -1 27 27" role="img" aria-label="QR Code demonstrativo"><use href="#qr-demo"/></svg>
+              <p class="voucher-code">4821<small>código do pedido</small></p>
+            </div>
+            <dl>
+              <div><dt>Pedido</dt><dd>#4821</dd></div>
+              <div><dt>Aluno</dt><dd>Théo</dd></div>
+              <div><dt>Turma</dt><dd>Maternal II</dd></div>
+              <div><dt>Retirada</dt><dd>Amanhã · 09h30</dd></div>
+              <div><dt>Produtos</dt><dd>Pão de queijo, suco, sanduíche</dd></div>
+              <div><dt>Total</dt><dd>20 créditos</dd></div>
+              <div><dt>Status</dt><dd><span class="voucher-status">Confirmado</span></dd></div>
+            </dl>
+            <p class="voucher-note"><strong>O QR Code é uma facilidade, não uma exigência.</strong> A cantina também encontra o pedido pelo nome, matrícula, turma ou código numérico, e confere a identidade do aluno.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEMANA ============ -->
+    <section class="section" id="semana" aria-labelledby="semana-titulo" style="padding-top: 0">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="semana-titulo">A semana do lanche, planejada em minutos.</h2>
+          <p class="section-lead reveal delay-1">Os responsáveis podem organizar com antecedência os lanches dos filhos para a semana inteira. Exemplo com uma recarga de 100 créditos:</p>
+        </div>
+        <div class="week-panel reveal">
+          <ol class="week">
+            <li class="day" style="--i:0"><span>Segunda</span><h3>Pão de queijo e suco</h3><ul aria-hidden="true"><li class="th is-pq"></li><li class="th is-suco"></li></ul><b>11 <small>créditos</small></b></li>
+            <li class="day" style="--i:1"><span>Terça</span><h3>Sanduíche natural e suco</h3><ul aria-hidden="true"><li class="th is-sand"></li><li class="th is-suco"></li></ul><b>15 <small>créditos</small></b></li>
+            <li class="day" style="--i:2"><span>Quarta</span><h3>Bolo e suco</h3><ul aria-hidden="true"><li class="th is-bolo"></li><li class="th is-suco"></li></ul><b>13 <small>créditos</small></b></li>
+            <li class="day" style="--i:3"><span>Quinta</span><h3>Sanduíche natural</h3><ul aria-hidden="true"><li class="th is-sand"></li></ul><b>9 <small>créditos</small></b></li>
+            <li class="day" style="--i:4"><span>Sexta</span><h3>Pão de queijo e suco</h3><ul aria-hidden="true"><li class="th is-pq"></li><li class="th is-suco"></li></ul><b>11 <small>créditos</small></b></li>
+          </ol>
+          <div class="week-sum">
+            <div class="week-bar" aria-hidden="true"><span></span></div>
+            <p><strong>Total da semana: 59 créditos.</strong> De uma recarga de 100, continuam disponíveis 41 créditos para os próximos dias.</p>
+            <p class="num-big">41<small>créditos livres</small></p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="reveal">
+            <h3>O que muda na rotina</h3>
+            <ul class="check-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Mais praticidade para as famílias</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Alimentação organizada com antecedência</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Controle do orçamento familiar</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Demanda previsível para a cantina</li>
+            </ul>
+          </div>
+          <div class="reveal delay-1">
+            <h3>&nbsp;</h3>
+            <ul class="check-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Melhor planejamento de estoque</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Potencial redução de desperdícios</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Trabalho da equipe mais bem distribuído</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>A cantina define horário-limite para pedidos e capacidade máxima por intervalo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTAL ============ -->
+    <section class="section anatomy" id="portal" aria-labelledby="portal-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <h2 class="section-title reveal" id="portal-titulo">Tranquilidade para quem não está na escola.</h2>
+          <p class="reveal delay-1">O portal dos responsáveis é pensado primeiro para o celular. Dá controle sobre o consumo dos filhos, mesmo de longe.</p>
+        </div>
+
+        <div class="phones reveal" aria-label="Telas ilustrativas do portal dos responsáveis">
+          <figure>
+            <div class="mini-phone" style="--i:0" aria-hidden="true">
+              <div class="screen ct">
+                <p class="ct-hello">Olá, Juliana</p>
+                <div class="ct-kids"><span class="is-on"><i class="ct-av">T</i>Théo</span><span><i class="ct-av is-pink">A</i>Alice</span></div>
+                <div class="ct-balance"><small>Saldo do Théo</small><strong>80<em>créditos</em></strong><span>Limite diário: 25</span><span class="m-btn">Recarregar</span></div>
+                <div class="ct-card"><div><strong>#4821 · amanhã</strong><span>Intervalo das 09h30</span></div><em class="ct-pill is-ok">Ok</em></div>
+                <div class="ct-card"><div><strong>Saldo baixo da Alice</strong><span>Restam 12 créditos</span></div><em class="ct-pill is-warn">Alerta</em></div>
+              </div>
+            </div>
+            <figcaption><b>1</b>Saldo dos filhos</figcaption>
+          </figure>
+          <figure>
+            <div class="mini-phone" style="--i:1" aria-hidden="true">
+              <div class="screen ct">
+                <p class="ct-kicker">Cardápio</p><p class="ct-h">Lanche do Théo</p>
+                <div class="ct-item"><i class="th is-pq"></i><div><strong>Pão de queijo</strong></div><b>5</b></div>
+                <div class="ct-item"><i class="th is-suco"></i><div><strong>Suco natural</strong></div><b>6</b></div>
+                <div class="ct-item"><i class="th is-sand"></i><div><strong>Sanduíche</strong></div><b>9</b></div>
+                <div class="ct-item"><i class="th is-bolo"></i><div><strong>Bolo</strong></div><b>7</b></div>
+              </div>
+            </div>
+            <figcaption><b>2</b>Cardápio digital</figcaption>
+          </figure>
+          <figure>
+            <div class="mini-phone" style="--i:2" aria-hidden="true">
+              <div class="screen ct">
+                <p class="ct-kicker">Recarga</p><p class="ct-h">R$ 100,00</p>
+                <div class="ct-ticket"><svg class="ct-qr" viewBox="-1 -1 27 27"><use href="#qr-demo"/></svg></div>
+                <span class="m-btn ct-wide">Pix copia e cola</span>
+                <p class="ct-foot">= 100 créditos para o Théo</p>
+              </div>
+            </div>
+            <figcaption><b>3</b>Recarga via Pix</figcaption>
+          </figure>
+          <figure>
+            <div class="mini-phone" style="--i:3" aria-hidden="true">
+              <div class="screen ct">
+                <p class="ct-kicker">Semana</p><p class="ct-h">Lanches do Théo</p>
+                <div class="mp-week">
+                  <div><span>Seg</span><b>11</b></div><div><span>Ter</span><b>15</b></div><div><span>Qua</span><b>13</b></div><div><span>Qui</span><b>9</b></div><div><span>Sex</span><b>11</b></div>
+                </div>
+                <div class="mp-total"><span>Semana</span><span>59 créditos</span></div>
+              </div>
+            </div>
+            <figcaption><b>4</b>Planejamento semanal</figcaption>
+          </figure>
+          <figure>
+            <div class="mini-phone" style="--i:4" aria-hidden="true">
+              <div class="screen ct">
+                <p class="ct-kicker">Histórico</p><p class="ct-h">Consumo do Théo</p>
+                <div class="mp-bars"><i style="height:44%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:36%"></i><i class="is-on" style="height:80%"></i></div>
+                <div class="ct-hist"><div><span>Recarga via Pix</span><b class="is-in">+100</b></div><div><span>Pedido #4821</span><b>−20</b></div><div><span>Balcão</span><b>−6</b></div></div>
+              </div>
+            </div>
+            <figcaption><b>5</b>Histórico de consumo</figcaption>
+          </figure>
+        </div>
+
+        <div class="portal-grid">
+          <div class="reveal">
+            <h3>No portal dos responsáveis</h3>
+            <ul class="plan-features feat-2">
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Cadastro e login</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Um ou mais filhos vinculados</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Saldo de cada filho</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Recarga via Pix</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Cardápio digital</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pedidos antecipados</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Agendamento da retirada</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento semanal</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Histórico de compras</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Histórico de recargas</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Status dos pedidos</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Limites diários</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Produtos permitidos</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Alertas de saldo baixo</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Comprovantes</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Dados da conta</li>
+            </ul>
+          </div>
+          <div class="student-box reveal delay-1">
+            <span class="opt">Opcional</span>
+            <h3>Ambiente do aluno</h3>
+            <p>Uma versão simplificada, liberada quando os responsáveis e a escola autorizam. Toda compra respeita os limites e as permissões da família. Quem não tem celular usa a plataforma normalmente.</p>
+            <ul class="plan-features">
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Consulta de créditos e do cardápio</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pedidos e pedidos programados</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Status do pedido</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>QR Code e código de retirada</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Histórico de consumo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EQUIPE ============ -->
+    <section class="section" id="equipe" aria-labelledby="equipe-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="equipe-titulo">Para quem faz a cantina acontecer.</h2>
+          <p class="section-lead reveal delay-1">Três painéis para a equipe e para a escola, pensados para funcionar rápido nos minutos de maior movimento.</p>
+        </div>
+
+        <div class="team-tabs" role="tablist" aria-label="Painéis da equipe">
+          <button class="mockup-tab" type="button" role="tab" id="tm-tab-kds" aria-controls="tm-kds" aria-selected="true">Central de produção</button>
+          <button class="mockup-tab" type="button" role="tab" id="tm-tab-pdv" aria-controls="tm-pdv" aria-selected="false">PDV digital</button>
+          <button class="mockup-tab" type="button" role="tab" id="tm-tab-adm" aria-controls="tm-adm" aria-selected="false">Painel administrativo</button>
+        </div>
+
+        <div class="team-panel" id="tm-kds" role="tabpanel" aria-labelledby="tm-tab-kds">
+          <div>
+            <div class="win" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Central de produção · tela da cozinha</span><span class="browser-live">Ao vivo</span></div>
+              <div class="screen ct">
+                <div class="ct-kh"><div><small>Intervalo das 09h30 · turmas da manhã</small><p>Resumo da produção</p></div><span class="ct-pill is-info">Capacidade: 94 de 120 pedidos</span></div>
+                <div class="ct-prod">
+                  <div><strong>32</strong><span>Pães de queijo</span></div>
+                  <div><strong>28</strong><span>Sucos naturais</span></div>
+                  <div><strong>19</strong><span>Sanduíches</span></div>
+                  <div><strong>15</strong><span>Fatias de bolo</span></div>
+                </div>
+                <div class="ct-cols">
+                  <div class="ct-col"><p>Confirmados <span>3</span></p><div class="ct-tk"><strong>#4830 · Lara</strong><span>Jardim I · 2 itens</span></div><div class="ct-tk"><strong>#4829 · Gael</strong><span>Maternal II · 1 item</span></div><div class="ct-tk"><strong>#4827 · Davi</strong><span>2º ano · 1 item</span></div></div>
+                  <div class="ct-col"><p>Em preparação <span>2</span></p><div class="ct-tk"><strong>#4824 · Bia</strong><span>Maternal I · 2 itens</span></div><div class="ct-tk"><strong>#4822 · Enzo</strong><span>1º ano · 3 itens</span></div></div>
+                  <div class="ct-col"><p>Prontos <span>2</span></p><div class="ct-tk is-hl"><strong>#4821 · Théo</strong><span>Maternal II · 3 itens</span></div><div class="ct-tk is-hl"><strong>#4819 · Nina</strong><span>Jardim II · 2 itens</span></div></div>
+                </div>
+              </div>
+            </div>
+            <p class="win-cap">Tela ilustrativa no estilo KDS (Kitchen Display System) · dados fictícios</p>
+          </div>
+          <div class="team-copy">
+            <h3>Central de produção</h3>
+            <p>A equipe vê, antes do sinal, tudo o que precisa preparar, por horário, turma e status, sem depender só da demanda espontânea. Cada pedido passa por confirmado, em preparação, pronto para retirada, entregue ou cancelado.</p>
+            <ul class="plan-features">
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pedidos em tempo real, por horário e turma</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Resumo da produção de cada intervalo</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Capacidade máxima por intervalo</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Controle de status e confirmação de entrega</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Busca por aluno ou matrícula</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Leitura de QR Code com equipamento compatível</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Cancelamentos autorizados e histórico de atendimentos</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="team-panel" id="tm-pdv" role="tabpanel" aria-labelledby="tm-tab-pdv" hidden>
+          <div>
+            <div class="win" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">PDV · balcão</span><span class="browser-live">Caixa aberto</span></div>
+              <div class="screen ct">
+                <div class="pdv">
+                  <div class="pdv-box">
+                    <div class="pdv-search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg>Théo</div>
+                    <div class="pdv-student"><i class="ct-av">T</i><div><b>Théo</b><small>Maternal II · matrícula 2026-0418</small></div></div>
+                    <div class="pdv-meta"><div><span>Saldo</span><strong>80</strong></div><div><span>Usado hoje</span><strong>0 de 25</strong></div><div><span>Restrição</span><strong>Refrigerante</strong></div></div>
+                    <div class="pdv-prods">
+                      <div><i class="th is-pq"></i>Pão de queijo</div>
+                      <div><i class="th is-suco"></i>Suco natural</div>
+                      <div><i class="th is-sand"></i>Sanduíche</div>
+                      <div><i class="th is-bolo"></i>Bolo</div>
+                      <div class="is-off"><i class="th" style="background:hsl(0 0% 80%)"></i>Refrigerante</div>
+                      <div><i class="th" style="background:hsl(48 80% 70%)"></i>Fruta</div>
+                    </div>
+                  </div>
+                  <div class="pdv-box">
+                    <p class="ct-sec">Venda atual</p>
+                    <div class="pdv-line"><span>Suco natural</span><b>6</b></div>
+                    <div class="pdv-line"><span>Bolo</span><b>7</b></div>
+                    <div class="pdv-total"><span>Total</span><strong>13 cr</strong></div>
+                    <span class="m-btn">Finalizar e debitar</span>
+                    <div class="pdv-warn">Saldo insuficiente bloqueia a venda</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="win-cap">Tela ilustrativa · aluno, matrícula e produtos fictícios</p>
+          </div>
+          <div class="team-copy">
+            <h3>Ponto de venda digital</h3>
+            <p>Além dos pedidos antecipados, a cantina continua vendendo no balcão. A interface é simples e rápida para os momentos de alta demanda.</p>
+            <ul class="plan-features">
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Busca do aluno e confirmação da identidade</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Saldo disponível na tela</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Seleção dos produtos</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Verificação de limites e restrições</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Débito automático dos créditos</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Registro do atendimento e consulta de vendas anteriores</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Compra com saldo insuficiente é impedida; toda movimentação fica registrada</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="team-panel" id="tm-adm" role="tabpanel" aria-labelledby="tm-tab-adm" hidden>
+          <div>
+            <div class="win" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Painel administrativo · indicadores</span><span class="browser-live">Dados ilustrativos</span></div>
+              <div class="screen ct">
+                <div class="ct-kh"><div><small>Período de exemplo</small><p>Visão geral da cantina</p></div><span class="ct-pill">Dados fictícios</span></div>
+                <div class="adm-kpis">
+                  <div><span>Vendas</span><strong class="sk"></strong></div>
+                  <div><span>Pedidos antecipados</span><strong class="sk"></strong></div>
+                  <div><span>Atendimentos no balcão</span><strong class="sk"></strong></div>
+                  <div><span>Adesão das famílias</span><strong class="sk"></strong></div>
+                </div>
+                <div class="adm-row">
+                  <div class="adm-box"><p>Horários de maior demanda</p>
+                    <div class="adm-bars"><div><i style="height:20%"></i>07h</div><div><i style="height:34%"></i>08h</div><div><i class="is-peak" style="height:92%"></i>09h</div><div><i style="height:40%"></i>10h</div><div><i style="height:24%"></i>13h</div><div><i class="is-peak" style="height:70%"></i>15h</div><div><i style="height:30%"></i>16h</div></div>
+                  </div>
+                  <div class="adm-box"><p>Mais vendidos</p>
+                    <ol class="adm-top"><li><span>Pão de queijo</span><b>1º</b></li><li><span>Suco natural</span><b>2º</b></li><li><span>Sanduíche natural</span><b>3º</b></li><li><span>Bolo</span><b>4º</b></li></ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="win-cap">Dashboard ilustrativo · os números reais aparecem com o uso da plataforma</p>
+          </div>
+          <div class="team-copy">
+            <h3>Painel administrativo</h3>
+            <p>A escola acompanha a operação e o financeiro em um só lugar: alunos, produtos, recargas, vendas, horários e permissões.</p>
+            <ul class="plan-features">
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Volume de vendas e quantidade de pedidos</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Produtos mais vendidos e horários de pico</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Média de consumo por aluno</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Comparativo de vendas por período</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Adesão das famílias à plataforma</li>
+              <li class="plan-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pedidos antecipados e atendimentos presenciais</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="admin-head reveal">
+          <h3>O que a escola gerencia no painel</h3>
+          <p>Tudo incluído no desenvolvimento.</p>
+        </div>
+        <div class="admin-groups">
+          <div class="admin-group reveal"><h3>Alunos</h3><ul><li>Cadastro de alunos</li><li>Importação por planilha</li><li>Turmas e matrículas</li><li>Responsáveis</li><li>Situação dos cadastros</li></ul></div>
+          <div class="admin-group reveal delay-1"><h3>Produtos</h3><ul><li>Cadastro e fotos</li><li>Categorias</li><li>Preços</li><li>Disponibilidade</li><li>Controle básico de estoque</li></ul></div>
+          <div class="admin-group reveal delay-2"><h3>Financeiro</h3><ul><li>Recargas e vendas</li><li>Créditos disponíveis</li><li>Cancelamentos e estornos</li><li>Conciliação financeira</li><li>Relatórios por período</li></ul></div>
+          <div class="admin-group reveal delay-3"><h3>Operação</h3><ul><li>Horários de funcionamento</li><li>Horários de intervalo</li><li>Capacidade de pedidos</li><li>Funcionários e permissões</li><li>Histórico de operações</li></ul></div>
+          <div class="admin-group reveal delay-3"><h3>Indicadores</h3><ul><li>Vendas e pedidos</li><li>Mais vendidos</li><li>Horários de pico</li><li>Consumo médio por aluno</li><li>Adesão à plataforma</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ASAAS ============ -->
+    <section class="section" id="pagamentos" aria-labelledby="pagamentos-titulo" style="padding-top: 0">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="pagamentos-titulo">Pix integrado, dinheiro direto na conta da cantina.</h2>
+          <p class="section-lead reveal delay-1">Os pagamentos são processados pelo Asaas. Os valores caem direto na conta da escola ou da empresa responsável pela cantina. A VS Experience não guarda o dinheiro dos alunos.</p>
+        </div>
+        <ol class="pay-flow reveal">
+          <li style="--i:0"><span>01</span><h3>Cobrança Pix</h3><p>QR Code Pix ou Pix copia e cola, gerados na hora.</p></li>
+          <li style="--i:1"><span>02</span><h3>Confirmação automática</h3><p>O Asaas avisa a plataforma quando o pagamento entra.</p></li>
+          <li style="--i:2"><span>03</span><h3>Créditos liberados</h3><p>O saldo do aluno é atualizado sem ninguém digitar nada.</p></li>
+          <li style="--i:3"><span>04</span><h3>Recebimento e conciliação</h3><p>O valor vai para a conta da cantina, com histórico para conferência.</p></li>
+        </ol>
+        <div class="fit-grid">
+          <div class="fit-col reveal">
+            <h3>A integração contempla</h3>
+            <ul class="fit-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Cobranças via Pix, com QR Code e copia e cola</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Confirmação automática e créditos liberados na hora</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Histórico de transações e conciliação financeira</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Reembolsos, quando aplicável</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Split de Pagamento, mediante habilitação</li>
+            </ul>
+          </div>
+          <div class="fit-col is-alt reveal delay-1">
+            <h3>Como o dinheiro circula</h3>
+            <ul class="fit-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>O responsável paga; o valor é da cantina, na conta dela</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>O Split distribui automaticamente a parte da cantina e a da VS Experience, conforme as condições comerciais</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>A VS Experience não faz a custódia dos recursos dos alunos</li>
+            </ul>
+            <p class="fit-note"><strong>Condição:</strong> a operação financeira definitiva depende da validação e da habilitação dos recursos necessários pelo Asaas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEGURANÇA ============ -->
+    <section class="section anatomy" id="seguranca" aria-labelledby="seguranca-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <h2 class="section-title reveal" id="seguranca-titulo">Segurança à altura de dados de crianças.</h2>
+          <p class="reveal delay-1">A plataforma segue boas práticas de segurança digital e de proteção de dados pessoais, porque envolve crianças e adolescentes.</p>
+        </div>
+        <ul class="sec-list reveal">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Login individual</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Controle de permissões</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Credenciais financeiras protegidas</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Comunicação HTTPS</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Backups periódicos</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Histórico de movimentações</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Rastreabilidade das operações</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Validação automática dos pagamentos</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Sem créditos duplicados</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Sem saldo negativo</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Sem retiradas duplicadas</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Auditoria das ações administrativas</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Coleta mínima de dados pessoais</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Diretrizes conforme a LGPD</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Vínculo aluno e responsável validado</li>
+        </ul>
+        <p class="sec-note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Sem reconhecimento facial e sem biometria no escopo inicial.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ BENEFÍCIOS ============ -->
+    <section class="section" id="beneficios" aria-labelledby="beneficios-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="beneficios-titulo">Melhor para todo mundo que passa pela cantina.</h2>
+        </div>
+        <div class="benefits">
+          <div class="benefit reveal"><span>Para os</span><h3>Pais</h3><ul><li>Controle financeiro</li><li>Acompanhamento do consumo</li><li>Tranquilidade na rotina</li><li>Pagamento fácil, via Pix</li><li>Planejamento antecipado</li><li>Limites de consumo</li></ul></div>
+          <div class="benefit reveal delay-1"><span>Para os</span><h3>Alunos</h3><ul><li>Menos tempo na fila</li><li>Mais tempo de intervalo</li><li>Mais praticidade</li><li>Menos dinheiro no bolso</li><li>Retirada simples</li><li>Experiência moderna</li></ul></div>
+          <div class="benefit reveal delay-2"><span>Para a</span><h3>Cantina</h3><ul><li>Demanda previsível</li><li>Mais produtividade</li><li>Equipe mais organizada</li><li>Potencial redução de desperdício</li><li>Atendimento mais ágil</li><li>Gestão centralizada e dados para decidir</li></ul></div>
+          <div class="benefit reveal delay-3"><span>Para a</span><h3>Escola</h3><ul><li>Infraestrutura digital moderna</li><li>Melhor experiência escolar</li><li>Famílias mais satisfeitas</li><li>Diferencial competitivo</li><li>Organização financeira e operacional</li><li>Evolução contínua</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECNOLOGIA ============ -->
+    <section class="section section-tight is-dark" id="tecnologia" aria-labelledby="tecnologia-titulo" style="background: var(--grafite)">
+      <div class="container stack-row">
+        <div>
+          <h2 class="section-title reveal" id="tecnologia-titulo">Tecnologia moderna, sem complicar.</h2>
+          <p class="section-lead reveal delay-1">Construída para desempenho, segurança e crescimento, com atualizações em tempo real e arquitetura preparada para expansão.</p>
+        </div>
+        <div class="reveal delay-1">
+          <ul class="stack" aria-label="Tecnologias previstas">
+            <li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL</li><li>Asaas API</li><li>Tempo real</li><li>PWA</li>
+          </ul>
+          <div class="pwa">
+            <span class="pwa-icon"><img src="assets/educa-logo.png" alt="" width="34" height="34"></span>
+            <span>Funciona direto no navegador. Quem quiser adiciona o WebApp à tela inicial do celular e usa como um aplicativo, sem depender, neste início, da App Store ou do Google Play.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CRONOGRAMA ============ -->
+    <section class="section" id="cronograma" aria-labelledby="cronograma-titulo">
+      <div class="container process-layout">
+        <div class="process-aside">
+          <h2 class="section-title reveal" id="cronograma-titulo">Do discovery à cantina funcionando.</h2>
+          <p class="section-lead reveal delay-1">Uma metodologia em sete fases. O prazo considera o escopo inicial aprovado, as informações entregues no tempo combinado e a habilitação das integrações.</p>
+          <div class="process-total reveal delay-2">
+            <strong>6–8 sem.</strong>
+            <span>Prazo estimado para a plataforma em funcionamento na escola.</span>
+          </div>
+          <div class="gantt reveal delay-3" aria-label="Cronograma estimado por semana">
+            <div class="gantt-head" aria-hidden="true"><span></span><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span><span>S8</span></div>
+            <div class="gantt-row"><b>Discovery</b><i style="grid-column: 2 / 3; --i:0"></i></div>
+            <div class="gantt-row"><b>UX/UI</b><i style="grid-column: 2 / 4; --i:1"></i></div>
+            <div class="gantt-row"><b>Desenvolvimento</b><i style="grid-column: 3 / 7; --i:2"></i></div>
+            <div class="gantt-row"><b>Integração</b><i style="grid-column: 5 / 7; --i:3"></i></div>
+            <div class="gantt-row"><b>Testes</b><i style="grid-column: 6 / 8; --i:4"></i></div>
+            <div class="gantt-row"><b>Implantação</b><i style="grid-column: 7 / 8; --i:5"></i><i class="is-buffer" style="grid-column: 8 / 10; --i:6"></i></div>
+            <div class="gantt-row"><b>Acompanhamento</b><i class="is-ongoing" style="grid-column: 8 / 10; --i:7"></i></div>
+            <p class="gantt-cap">Distribuição estimada. A faixa listrada é a margem entre 6 e 8 semanas, que depende de aprovações e da habilitação do Asaas.</p>
+          </div>
+        </div>
+        <ol class="process-list">
+          <li class="process-step"><span class="step-dot">01</span><div><span class="step-time">Discovery</span><h3>Entender a cantina de hoje</h3><p>Levantamento de requisitos, análise da operação atual, identificação dos gargalos e definição das regras de negócio.</p></div></li>
+          <li class="process-step"><span class="step-dot">02</span><div><span class="step-time">UX/UI Design</span><h3>Desenhar as jornadas</h3><p>Mapeamento das jornadas, fluxos, estrutura das telas, identidade visual, Design System e protótipo.</p></div></li>
+          <li class="process-step"><span class="step-dot">03</span><div><span class="step-time">Desenvolvimento</span><h3>Construir a plataforma</h3><p>Banco de dados, ambientes de acesso, funcionalidades e regras operacionais.</p></div></li>
+          <li class="process-step"><span class="step-dot">04</span><div><span class="step-time">Integração financeira</span><h3>Ligar os créditos ao Pix</h3><p>Sistema de créditos, integração com o Asaas, confirmação de pagamentos e conciliação.</p></div></li>
+          <li class="process-step"><span class="step-dot">05</span><div><span class="step-time">Testes e homologação</span><h3>Validar tudo antes de abrir</h3><p>Funcionalidades, segurança, experiência de uso e fluxos financeiros e operacionais.</p></div></li>
+          <li class="process-step"><span class="step-dot">06</span><div><span class="step-time">Implantação</span><h3>Colocar a escola para usar</h3><p>Configuração da escola, cadastro inicial, treinamento da equipe e liberação da plataforma.</p></div></li>
+          <li class="process-step"><span class="step-dot">07</span><div><span class="step-time">Acompanhamento</span><h3>Melhorar com o uso</h3><p>Monitoramento da operação, oportunidades de melhoria e evolução contínua.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ INVESTIMENTO ============ -->
+    <section class="section plans-section" id="investimento" data-spy="investimento" aria-labelledby="investimento-titulo" style="padding-top: 0">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="investimento-titulo">Um investimento para implantar tudo.</h2>
+          <p class="section-lead reveal delay-1">Um valor único para desenvolver, personalizar e colocar a plataforma em funcionamento na Educa, com treinamento da equipe.</p>
+        </div>
+        <div class="avg-panel reveal">
+          <div class="avg-value">
+            <span>Desenvolvimento e implantação</span>
+            <strong class="num">R$ 3.500</strong>
+            <small>Pagamento único, dividido em duas etapas.</small>
+            <span class="special">Condição especial de implantação inicial</span>
+          </div>
+          <div class="milestones reveal" role="list" aria-label="Condições de pagamento">
+            <div class="ms" role="listitem" style="--i:0"><b>1º · 50%</b><strong class="num">R$ 1.750</strong><span>Na contratação</span></div>
+            <div class="ms" role="listitem" style="--i:1"><b>2º · 50%</b><strong class="num">R$ 1.750</strong><span>Na entrega e homologação</span></div>
+          </div>
+        </div>
+        <div class="includes reveal">
+          <h3>O que o investimento contempla</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Discovery e requisitos</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>UX/UI Design</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Design System</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Personalização da plataforma</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Desenvolvimento do WebApp</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Portal dos responsáveis</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Ambiente do aluno</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Sistema de créditos</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Integração com o Asaas</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Cardápio digital</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Pedidos antecipados</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Planejamento semanal</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Retirada expressa</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Central de produção</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>PDV digital</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Painel administrativo</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Banco de dados</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Testes e homologação</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Implantação</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Treinamento da equipe</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANUTENÇÃO ============ -->
+    <section class="section anatomy" id="manutencao" data-spy="manutencao" aria-labelledby="manutencao-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <h2 class="section-title reveal" id="manutencao-titulo">Manutenção sem mensalidade fixa.</h2>
+          <p class="reveal delay-1">A remuneração da VS Experience acompanha a movimentação da plataforma. Se em um mês não houver recargas, não há taxa operacional naquele mês.</p>
+        </div>
+        <div class="mt-grid">
+          <div class="mt-rate reveal">
+            <span>Taxa operacional</span>
+            <strong class="mt-big">3%</strong>
+            <p>sobre o <strong>valor líquido das recargas confirmadas</strong>, depois das tarifas do intermediador financeiro.</p>
+          </div>
+          <div class="reveal delay-1">
+            <div class="pay-rows zero-rows">
+              <div class="pay-row"><span>Mensalidade fixa</span><strong class="is-zero">R$ 0</strong></div>
+              <div class="pay-row"><span>Valor mínimo mensal</span><strong class="is-zero">R$ 0</strong></div>
+              <div class="pay-row"><span>Taxa fixa de manutenção</span><strong>Não há</strong></div>
+              <div class="pay-row"><span>Licença mensal adicional</span><strong>Não há</strong></div>
+              <div class="pay-row"><span>Cobrança desvinculada do uso</span><strong>Não há</strong></div>
+            </div>
+            <div class="month-demo">
+              <div><span>Mês com recargas</span><strong>3% do valor líquido</strong></div>
+              <div><span>Mês sem recargas</span><strong>R$ 0</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="covers reveal">
+          <h3>O que a taxa sustenta</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Hospedagem e infraestrutura</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Banco de dados</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Manutenção preventiva e corretiva</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Monitoramento</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atualizações de segurança</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Backups</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Suporte técnico à escola</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Manutenção das integrações financeiras</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Correção de inconsistências</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Otimização de desempenho</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Melhorias gerais</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Evolução das funcionalidades existentes</li>
+          </ul>
+          <p class="note">Novos módulos, integrações externas ou personalizações exclusivas que ultrapassem o escopo contratado podem ser orçados à parte.</p>
+        </div>
+        <p class="impact reveal">Sem mensalidade fixa. <em>A plataforma cresce junto com a sua cantina.</em></p>
+      </div>
+    </section>
+
+    <!-- ============ TRANSPARÊNCIA ============ -->
+    <section class="section" id="transparencia" aria-labelledby="transparencia-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="transparencia-titulo">Para onde vai cada real.</h2>
+          <p class="section-lead reveal delay-1">Exemplo ilustrativo de uma recarga de R$ 100,00, do pagamento da família ao recebimento da cantina.</p>
+        </div>
+        <div class="tp-grid">
+          <div class="tp-wrap reveal">
+            <div class="pay-rows tp-rows">
+              <div class="pay-row"><span>Valor pago pelo responsável</span><strong>R$ 100,00</strong></div>
+              <div class="pay-row is-minus"><span>Tarifa do Asaas (ilustrativa)</span><strong>− R$ 1,99</strong></div>
+              <div class="pay-row"><span>Valor líquido após o processamento</span><strong>R$ 98,01</strong></div>
+              <div class="pay-row is-minus"><span>Taxa operacional VS Experience (3% de R$ 98,01)</span><strong>− R$ 2,94</strong></div>
+              <div class="pay-row is-final"><span>Recebimento da cantina</span><strong>R$ 95,07</strong></div>
+            </div>
+            <div class="tp-bar" role="img" aria-label="Divisão de R$ 100: R$ 95,07 para a cantina, R$ 2,94 para a VS Experience e R$ 1,99 de tarifa do Asaas"><span class="is-cantina"></span><span class="is-vs"></span><span class="is-asaas"></span></div>
+            <div class="tp-legend" aria-hidden="true"><span><i style="background: var(--carmim)"></i>Cantina · R$ 95,07</span><span><i style="background: var(--grafite)"></i>VS Experience · R$ 2,94</span><span><i style="background: #9a9a9a"></i>Asaas · R$ 1,99</span></div>
+          </div>
+          <div class="reveal delay-1">
+            <div class="credit-card">
+              <span>Enquanto isso, o aluno recebe</span>
+              <strong>100</strong>
+              <b>créditos escolares, integralmente.</b>
+              <p>As tarifas financeiras e operacionais são absorvidas pela operação da cantina, sem desconto nos créditos comprados pela família.</p>
+            </div>
+            <div class="tp-notes">
+              <p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>A tarifa do Asaas usada no exemplo é ilustrativa e pode variar conforme as condições comerciais contratadas.</span></p>
+              <p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span>Os 3% da VS Experience não incluem as tarifas do Asaas: são calculados sobre o valor que sobra depois delas.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESCOPO ============ -->
+    <section class="section" id="escopo" aria-labelledby="escopo-titulo" style="padding-top: 0">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title reveal" id="escopo-titulo">Condições e escopo.</h2>
+          <p class="section-lead reveal delay-1">O que está combinado nesta contratação, e o que fica de fora.</p>
+        </div>
+        <div class="fit-grid">
+          <div class="fit-col reveal">
+            <h3>A contratação contempla</h3>
+            <ul class="fit-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Desenvolvimento e personalização</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Configuração e implantação</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Licenciamento de uso da plataforma</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Treinamento da equipe</li>
+            </ul>
+            <p class="fit-note" style="color: #f6d3d4; border-top-color: rgba(239,239,239,.2)"><strong style="color: var(--linho)">Propriedade intelectual:</strong> o código-fonte e a estrutura tecnológica permanecem com a VS Experience.</p>
+          </div>
+          <div class="fit-col is-alt reveal delay-1">
+            <h3>Não está incluído</h3>
+            <ul class="fit-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Exclusividade comercial</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Transferência definitiva do código-fonte</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Computadores, tablets ou outros equipamentos físicos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Cartões ou pulseiras</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Aplicativos nativos para Android e iOS</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Biometria facial</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Integração com sistemas escolares externos</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Integração com emissão fiscal</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Funcionalidades fora do escopo e custos de terceiros não previstos</li>
+            </ul>
+          </div>
+        </div>
+        <div class="scope-notes reveal">
+          <p><strong>Regras da operação</strong>Devolução de créditos, cancelamentos, pedidos não retirados e responsabilidades são definidos com a escola no discovery.</p>
+          <p><strong>Implantação financeira</strong>Depende da aprovação e habilitação dos recursos necessários junto ao Asaas e da validação das condições jurídicas e operacionais.</p>
+          <p><strong>Novos módulos</strong>Integrações externas e personalizações exclusivas fora do escopo podem ser orçadas separadamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVOLUÇÃO ============ -->
+    <section class="section section-tight" id="evolucao" aria-labelledby="evolucao-titulo" style="padding-top: 0">
+      <div class="container future">
+        <div>
+          <h2 class="section-title reveal" id="evolucao-titulo">Pronta para crescer.</h2>
+          <p class="section-lead reveal delay-1">A plataforma nasce preparada para acompanhar as próximas necessidades da escola.</p>
+          <p class="note reveal delay-2">Estas possibilidades não fazem parte do investimento inicial.</p>
+        </div>
+        <ul class="factor-list reveal delay-1" aria-label="Possibilidades de evolução">
+          <li>Aplicativos Android e iOS</li>
+          <li>Recargas automáticas</li>
+          <li>Cartão de crédito</li>
+          <li>Integração com a gestão escolar</li>
+          <li>Avisos automáticos por WhatsApp</li>
+          <li>Relatórios avançados</li>
+          <li>Planos de alimentação recorrentes</li>
+          <li>Várias cantinas</li>
+          <li>Estoque avançado</li>
+          <li>Previsão inteligente de demanda</li>
+          <li>IA no planejamento da produção</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FECHAMENTO ============ -->
+    <section class="closing" id="contato" aria-labelledby="contato-titulo">
+      <canvas class="closing-canvas" data-gradient="cortina" data-curtain="300" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="container">
+        <div class="closing-grid">
+          <div class="closing-copy reveal">
+            <h2 class="closing-title" id="contato-titulo">Mais intervalo, <span>menos fila.</span></h2>
+            <p>Mais do que digitalizar pagamentos, queremos transformar a experiência da alimentação na Educa. Tecnologia que simplifica processos, elimina etapas desnecessárias e conecta famílias, alunos e escola: mais tranquilidade para os responsáveis, mais tempo de qualidade para os alunos e mais eficiência para a cantina.</p>
+            <p class="closing-tag">Tecnologia com propósito. Experiências que transformam operações.</p>
+            <div class="closing-actions">
+              <a class="button button-primary" href="https://wa.me/5512991833641" data-whatsapp target="_blank" rel="noopener">Aprovar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="button button-secondary" id="copyLink" type="button">Copiar link</button>
+            </div>
+          </div>
+          <div class="proposal-meta reveal delay-1">
+            <div class="meta-row"><span>Projeto</span><strong>Plataforma inteligente de cantina escolar</strong></div>
+            <div class="meta-row"><span>Desenvolvimento e implantação</span><strong>R$ 3.500 (50% + 50%)</strong></div>
+            <div class="meta-row"><span>Taxa operacional</span><strong>3% das recargas líquidas confirmadas</strong></div>
+            <div class="meta-row"><span>Mensalidade fixa</span><strong>R$ 0,00</strong></div>
+            <div class="meta-row"><span>Valor mínimo mensal</span><strong>R$ 0,00</strong></div>
+            <div class="meta-row"><span>Prazo estimado</span><strong>6 a 8 semanas</strong></div>
+            <div class="meta-row"><span>Formato</span><strong>WebApp responsivo</strong></div>
+            <div class="meta-row"><span>Integração financeira</span><strong>Asaas</strong></div>
+            <div class="meta-row"><span>Cartões e pulseiras</span><strong>Não necessários</strong></div>
+            <div class="meta-row"><span>Celular para o aluno</span><strong>Não obrigatório</strong></div>
+            <div class="meta-row"><span>Treinamento</span><strong>Incluso</strong></div>
+            <div class="meta-row"><span>Hospedagem e manutenção</span><strong>Na taxa operacional</strong></div>
+          </div>
+        </div>
+        <div class="signature"><img src="../assets/images/brand/logotipo-linho.svg" alt="Victor Santos · VS Experience" width="198" height="24" loading="lazy"><span>Victor Santos · CNPJ 63.282.462/0001-69 · (12) 99183-3641</span><span>Proposta · 3 de dezembro de 2026</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Link copiado</div>
+  <script src="../assets/js/vendor/lenis.min.js?v=06586536"></script>
+  <script src="../assets/js/vs-gradient.js?v=ccf7558b"></script>
+  <script src="../servicos/assets/servicos.js?v=be2356e0"></script>
+  <script>
+  /* Fluxo animado: cada etapa define o estado do quadro (data-at), acende os
+     nós envolvidos e envia "pacotes" entre eles. O conteúdo completo das etapas
+     está na lista ao lado; a animação só ilustra. */
+  (function () {
+    'use strict';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fx = document.querySelector('[data-fx]');
+    if (!fx) return;
+    var grid = fx.querySelector('.fx-grid');
+    var wiresSvg = fx.querySelector('[data-fx-wires]');
+    var steps = Array.prototype.slice.call(fx.querySelectorAll('.fx-step'));
+    var stateEls = Array.prototype.slice.call(fx.querySelectorAll('[data-at]'));
+    var creditsEl = fx.querySelector('[data-fx-credits]');
+    var feedEl = fx.querySelector('[data-fx-feed]');
+    var capEl = fx.querySelector('[data-fx-cap]');
+    var numEl = fx.querySelector('[data-fx-num]');
+    var liveEl = fx.querySelector('[data-fx-live]');
+    var playBtn = fx.querySelector('[data-fx-play]');
+    var board = fx.querySelector('.fx-board');
+    var nodes = {};
+    Array.prototype.forEach.call(fx.querySelectorAll('[data-node]'), function (n) { nodes[n.getAttribute('data-node')] = n; });
+
+    // dur: tempo da etapa; hot: nós acesos; send: [de, para, rótulo, atraso]; ev: [texto, atraso]; cr: [de, para, atraso]
+    var SCRIPT = [
+      { dur: 5400, hot: ['resp', 'hub'], send: [['resp', 'hub', 'Cadastro', 1900]], ev: ['Juliana vinculou Théo e Alice', 3600] },
+      { dur: 6800, hot: ['resp', 'pix', 'hub'], send: [['resp', 'pix', 'Pix R$ 100', 500], ['pix', 'hub', '+100 créditos', 2400]], ev: ['Pix confirmado: R$ 100 = 100 créditos', 4100], cr: [0, 100, 4100] },
+      { dur: 5800, hot: ['hub', 'resp'], send: [['hub', 'resp', 'Cardápio do dia', 300]], ev: ['Cardápio enviado para o celular', 2000] },
+      { dur: 6400, hot: ['resp', 'hub'], send: [['resp', 'hub', 'Pedido #4821', 2300]], ev: ['Pedido #4821 reservado: −20 créditos', 4000], cr: [100, 80, 4000] },
+      { dur: 6600, hot: ['hub', 'cant'], send: [['hub', 'cant', '#4821 · 09h30', 300]], ev: ['#4821 na central de produção', 2000] },
+      { dur: 7000, hot: ['balc', 'hub'], send: [['balc', 'hub', 'Busca: Théo', 1500], ['hub', 'balc', '#4821 encontrado', 3000]], ev: ['Théo localizado pelo nome', 3200] },
+      { dur: 6600, hot: ['balc', 'hub', 'cant'], send: [['balc', 'hub', 'Entregue', 600], ['hub', 'cant', 'Entregue', 2300]], ev: ['#4821 entregue · retirada duplicada bloqueada', 2300] },
+      { dur: 6000, hot: ['hub', 'resp'], send: [['hub', 'resp', 'Histórico', 400]], ev: ['Histórico atualizado para a família', 2100] }
+    ];
+    var WIRES = [['resp', 'pix'], ['pix', 'hub'], ['resp', 'hub'], ['hub', 'cant'], ['hub', 'balc'], ['cant', 'balc']];
+    var lines = {};
+    var current = 1, playing = false, userStopped = reduce, inView = false;
+    var timers = [], anims = [], tweenRaf = 0;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    WIRES.forEach(function (w) {
+      var l = document.createElementNS(NS, 'line');
+      wiresSvg.appendChild(l);
+      lines[w.join('-')] = l;
+    });
+    function wire(a, b) { return lines[a + '-' + b] || lines[b + '-' + a]; }
+    function center(el) {
+      var g = grid.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return { x: r.left - g.left + r.width / 2, y: r.top - g.top + r.height / 2 };
+    }
+    function layoutWires() {
+      WIRES.forEach(function (w) {
+        var a = center(nodes[w[0]]), b = center(nodes[w[1]]), l = lines[w.join('-')];
+        l.setAttribute('x1', a.x.toFixed(1)); l.setAttribute('y1', a.y.toFixed(1));
+        l.setAttribute('x2', b.x.toFixed(1)); l.setAttribute('y2', b.y.toFixed(1));
+      });
+    }
+
+    function clearRun() {
+      timers.forEach(clearTimeout); timers = [];
+      anims.forEach(function (a) { try { a.cancel(); } catch (e) { /* já terminou */ } }); anims = [];
+      Array.prototype.forEach.call(grid.querySelectorAll('.fx-packet'), function (p) { p.remove(); });
+      cancelAnimationFrame(tweenRaf);
+    }
+    function later(fn, ms) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+
+    function ping(el) { el.classList.remove('is-ping'); void el.offsetWidth; el.classList.add('is-ping'); }
+    function send(from, to, label) {
+      if (reduce || !grid.animate) { ping(nodes[to]); return; }
+      var a = center(nodes[from]), b = center(nodes[to]);
+      var p = document.createElement('span');
+      p.className = 'fx-packet'; p.textContent = label;
+      grid.appendChild(p);
+      var t = function (pt, s) { return 'translate(' + pt.x + 'px,' + pt.y + 'px) translate(-50%,-50%) scale(' + s + ')'; };
+      var anim = p.animate([
+        { transform: t(a, .6), opacity: 0 },
+        { transform: t(a, 1), opacity: 1, offset: .14, easing: 'cubic-bezier(.65,0,.35,1)' },
+        { transform: t(b, 1), opacity: 1, offset: .86 },
+        { transform: t(b, .6), opacity: 0 }
+      ], { duration: 1700, fill: 'forwards' });
+      anims.push(anim);
+      anim.onfinish = function () { p.remove(); ping(nodes[to]); };
+    }
+
+    var credits = 0;
+    function setCredits(v) { credits = v; creditsEl.textContent = String(Math.round(v)); }
+    function tween(from, to) {
+      if (reduce) { setCredits(to); return; }
+      var t0 = null;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 900);
+        setCredits(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) tweenRaf = requestAnimationFrame(step);
+      };
+      tweenRaf = requestAnimationFrame(step);
+    }
+    function creditsBefore(n) { return n <= 2 ? 0 : n <= 4 ? 100 : 80; }
+
+    function renderFeed(n, includeCurrent) {
+      var items = [];
+      for (var i = 0; i < n - 1; i++) items.push(SCRIPT[i].ev[0]);
+      if (includeCurrent) items.push(SCRIPT[n - 1].ev[0]);
+      feedEl.innerHTML = '';
+      items.slice(-3).reverse().forEach(function (txt, i) {
+        var li = document.createElement('li');
+        li.textContent = txt;
+        if (i === 0 && includeCurrent) li.className = 'is-new';
+        feedEl.appendChild(li);
+      });
+    }
+
+    function go(n, announce) {
+      clearRun();
+      current = n;
+      var s = SCRIPT[n - 1];
+      fx.style.setProperty('--fx-ms', s.dur + 'ms');
+      steps.forEach(function (li, i) {
+        var on = i === n - 1;
+        li.classList.toggle('is-current', on);
+        var b = li.querySelector('.fx-step-btn');
+        if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      stateEls.forEach(function (el) {
+        var on = el.getAttribute('data-at').split(' ').indexOf(String(n)) > -1;
+        if (on && el.classList.contains('is-on')) { el.classList.remove('is-on'); void el.offsetWidth; }
+        el.classList.toggle('is-on', on);
+      });
+      Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle('is-hot', s.hot.indexOf(k) > -1); });
+      Object.keys(lines).forEach(function (k) { lines[k].classList.remove('is-live'); });
+      s.send.forEach(function (p) { var l = wire(p[0], p[1]); if (l) l.classList.add('is-live'); });
+      var title = steps[n - 1].querySelector('.fx-title').textContent;
+      capEl.textContent = title;
+      numEl.textContent = (n < 10 ? '0' : '') + n;
+      if (announce) liveEl.textContent = 'Etapa ' + n + ' de 8: ' + title + '. ' + steps[n - 1].querySelector('.fx-desc p').textContent;
+
+      setCredits(creditsBefore(n));
+      renderFeed(n, false);
+      layoutWires();
+      s.send.forEach(function (p) { later(function () { send(p[0], p[1], p[2]); }, p[3]); });
+      later(function () { renderFeed(n, true); }, s.ev[1]);
+      if (s.cr) later(function () { tween(s.cr[0], s.cr[1]); }, s.cr[2]);
+
+      fx.classList.remove('is-playing');
+      if (playing) {
+        void fx.offsetWidth;
+        fx.classList.add('is-playing');
+        later(function () { go(n % 8 + 1, false); }, s.dur);
+      }
+    }
+
+    function setPlaying(on) {
+      playing = on;
+      playBtn.setAttribute('aria-pressed', String(on));
+      playBtn.setAttribute('aria-label', on ? 'Pausar animação' : 'Reproduzir animação');
+    }
+    function play() { setPlaying(true); go(current, false); }
+    function stop() { setPlaying(false); fx.classList.remove('is-playing'); timers.forEach(clearTimeout); timers = []; }
+
+    fx.classList.add('fx-ready');
+    Array.prototype.forEach.call(fx.querySelectorAll('[data-fx-go]'), function (b) {
+      b.addEventListener('click', function () { userStopped = true; stop(); go(+b.getAttribute('data-fx-go'), true); });
+    });
+    fx.querySelector('[data-fx-prev]').addEventListener('click', function () { userStopped = true; stop(); go(current === 1 ? 8 : current - 1, true); });
+    fx.querySelector('[data-fx-next]').addEventListener('click', function () { userStopped = true; stop(); go(current % 8 + 1, true); });
+    playBtn.addEventListener('click', function () {
+      if (playing) { userStopped = true; stop(); }
+      else { userStopped = false; play(); }
+    });
+
+    if ('ResizeObserver' in window) new ResizeObserver(layoutWires).observe(grid);
+    window.addEventListener('resize', layoutWires);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutWires);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView && !userStopped && !playing) play();
+        else if (!inView && playing) { stop(); }
+      }, { threshold: 0.35 }).observe(board);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && playing) stop();
+      else if (!document.hidden && inView && !userStopped && !playing) play();
+    });
+    go(1, false);
+  })();
+
+  /* Simulação de fila: o HTML já traz o resultado final; com movimento
+     permitido, o relógio corre do zero quando o bloco aparece. */
+  (function () {
+    'use strict';
+    var sim = document.querySelector('[data-sim]');
+    if (!sim) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var TOTAL = 2000, REAL = 9000;
+    var lanes = Array.prototype.slice.call(sim.querySelectorAll('.sim-lane')).map(function (lane) {
+      var dotsBox = lane.querySelector('[data-sim-dots]');
+      var dots = [];
+      for (var i = 0; i < 100; i++) { var d = document.createElement('i'); d.className = 'is-served'; dotsBox.appendChild(d); dots.push(d); }
+      return { per: +dotsBox.getAttribute('data-sim-dots'), dots: dots, clock: lane.querySelector('[data-sim-clock]'), count: lane.querySelector('[data-sim-count]'), bar: lane.querySelector('[data-sim-bar]'), served: 100 };
+    });
+    function fmt(s) { var m = Math.floor(s / 60), r = Math.floor(s % 60); return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+    function render(t) {
+      lanes.forEach(function (l) {
+        var end = 50 * l.per;
+        var lt = Math.min(t, end);
+        var served = Math.min(100, 2 * Math.floor(lt / l.per));
+        if (served !== l.served) {
+          l.dots.forEach(function (d, i) { d.classList.toggle('is-served', i < served); });
+          l.served = served;
+        }
+        l.clock.textContent = fmt(lt);
+        l.count.textContent = served;
+        l.bar.style.transform = 'scaleX(' + (lt / TOTAL).toFixed(4) + ')';
+      });
+    }
+    var raf = 0;
+    function run() {
+      cancelAnimationFrame(raf);
+      if (reduce) { render(TOTAL); return; }
+      var t0 = null;
+      var tick = function (now) {
+        if (t0 === null) t0 = now;
+        var k = Math.min(1, (now - t0) / REAL);
+        render(k * TOTAL);
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      render(0);
+      raf = requestAnimationFrame(tick);
+    }
+    sim.querySelector('[data-sim-replay]').addEventListener('click', run);
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); run(); }
+    }, { threshold: 0.4 });
+    io.observe(sim);
+  })();
+  </script>
+</body>
+</html>
