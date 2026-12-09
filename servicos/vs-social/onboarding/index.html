@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#efefef"><meta name="robots" content="noindex, nofollow, noarchive">
+ <meta name="author" content="Victor Santos"><meta name="description" content="Onboarding VS Social: libere os acessos por convite, envie os materiais da marca e marque a reunião de imersão.">
+ <title>Onboarding · VS Social | VS Experience</title>
+ <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="VS Experience">
+ <meta property="og:title" content="Onboarding VS Social · Vamos começar"><meta property="og:description" content="Acessos, materiais e a reunião de imersão: os três passos para sua marca entrar no calendário.">
+ <meta property="og:url" content="https://vsexperience.com.br/servicos/vs-social/onboarding/">
+ <meta property="og:image" content="https://vsexperience.com.br/servicos/vs-social/assets/victor-social.png"><meta name="twitter:card" content="summary_large_image">
+ <link rel="icon" href="../../../assets/images/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../assets/images/brand/apple-touch-icon.png">
+ <link rel="preload" href="../../../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <style>
+  @font-face { font-family: 'Roboto Flex'; font-style: normal; font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap; src: url(../../../assets/fonts/roboto-flex-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+ </style>
+ <link rel="stylesheet" href="../../assets/servicos.css?v=dd113124">
+ <style>
+  /* ---------- Hero: painel de progresso ---------- */
+  .ob-hero .hero-layout { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+  .ob-hero .display { max-width: 15ch; }
+  .ob-panel { position: relative; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius-lg); background: var(--grafite); box-shadow: 0 40px 70px -36px rgba(33, 33, 33, .55); }
+  .ob-panel-k { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+  .ob-panel-k span:last-child { color: var(--rose-soft); }
+  .ob-count { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 6px; font-family: var(--font-display); font-weight: 800; font-variation-settings: "wdth" 120, "opsz" 144; line-height: .9; letter-spacing: -.03em; }
+  .ob-count strong { font-size: clamp(64px, 7vw, 104px); color: var(--cadmio); font-variant-numeric: tabular-nums; }
+  .ob-count span { color: var(--text-soft); font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -.01em; }
+  .ob-panel > p { margin: 0 0 18px; color: var(--text-soft); font-size: 14px; }
+  .ob-bar { display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: 5px; margin-bottom: 22px; }
+  .ob-bar i { height: 8px; border-radius: 2px; background: rgba(239, 239, 239, .14); transition: background-color .5s var(--ease); }
+  .ob-bar i.is-on { background: var(--cadmio); }
+  .ob-steps { margin: 0 0 22px; padding: 0; list-style: none; border-top: 1px solid var(--dark-line); }
+  .ob-steps li { border-bottom: 1px solid var(--dark-line); }
+  .ob-steps a { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; transition: color .3s var(--ease); }
+  .ob-steps a:hover strong { color: var(--rose-soft); }
+  .ob-steps b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-sm); border: 1px solid var(--dark-line-strong); color: var(--text-soft); font-size: 12px; font-variant-numeric: tabular-nums; transition: background-color .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease); }
+  .ob-steps li.is-done b { background: var(--cadmio); border-color: var(--cadmio); color: var(--grafite); }
+  .ob-steps strong { display: block; font-size: 15px; font-weight: 650; transition: color .3s var(--ease); }
+  .ob-steps small { display: block; color: var(--text-muted); font-size: 12.5px; }
+  .ob-steps em { color: var(--text-soft); font-size: 13px; font-style: normal; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ob-panel .button { width: 100%; }
+  .ob-saved { display: flex; align-items: center; gap: 8px; margin: 14px 0 0 !important; color: var(--text-muted) !important; font-size: 12.5px !important; }
+  .ob-saved svg { width: 14px; flex: 0 0 auto; }
+
+  /* ---------- Itens de checklist ---------- */
+  .ob-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(32px, 6vw, 80px); align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+  .ob-head .section-title { margin-bottom: 0; }
+  .ob-head p { margin: 0; color: var(--text-soft); font-size: 17px; }
+  .ob-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--grafite); }
+  .anatomy .ob-list { border-top-color: var(--dark-line-strong); }
+  .ob-item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px 22px; padding: 26px 0; border-bottom: 1px solid var(--dark-line); }
+  .ob-box { position: relative; width: 34px; height: 34px; margin-top: 2px; }
+  .ob-box input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .ob-box span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--radius-sm); border: 1.5px solid var(--dark-line-strong); background: transparent; transition: background-color .35s var(--ease), border-color .35s var(--ease); }
+  .ob-box svg { width: 18px; color: var(--linho); opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .4s var(--ease); }
+  .ob-box input:checked + span { background: var(--carmim); border-color: var(--carmim); }
+  .anatomy .ob-box input:checked + span { background: var(--cadmio); border-color: var(--cadmio); }
+  .anatomy .ob-box svg { color: var(--grafite); }
+  .ob-box input:checked + span svg { opacity: 1; transform: none; }
+  .ob-box input:focus-visible + span { outline: 2px solid var(--carmim); outline-offset: 3px; }
+  .anatomy .ob-box input:focus-visible + span { outline-color: var(--cadmio); }
+  .ob-body { min-width: 0; }
+  .ob-body > label { display: block; cursor: pointer; }
+  .ob-body h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: clamp(21px, 2vw, 26px); font-weight: 720; font-variation-settings: "wdth" 110; line-height: 1.1; letter-spacing: -.015em; transition: color .3s var(--ease); }
+  .ob-item.is-done h3 { color: var(--text-muted); }
+  .ob-body p { margin: 0; max-width: 62ch; color: var(--text-soft); font-size: 15px; }
+  .ob-tag { align-self: start; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--dark-line-strong); color: var(--text-soft); font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .ob-tag.is-key { border-color: var(--carmim); background: var(--carmim); color: var(--linho); }
+  .anatomy .ob-tag.is-key { border-color: var(--linho); background: var(--linho); color: var(--grafite); }
+  .ob-how { grid-column: 2 / -1; interpolate-size: allow-keywords; }
+  .ob-how summary { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--text); font-size: 14px; font-weight: 650; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--dark-line-strong); text-underline-offset: .3em; }
+  .ob-how summary::-webkit-details-marker { display: none; }
+  .ob-how summary svg { width: 15px; color: var(--carmim); transition: transform .4s var(--ease); }
+  .ob-how[open] summary svg { transform: rotate(45deg); }
+  .ob-how::details-content { height: 0; overflow: clip; transition: height .45s var(--ease), content-visibility .45s allow-discrete; }
+  .ob-how[open]::details-content { height: auto; }
+  .ob-how ol { margin: 8px 0 4px; padding: 0; list-style: none; counter-reset: s; max-width: 66ch; }
+  .ob-how ol li { position: relative; padding: 7px 0 7px 34px; color: var(--text-soft); font-size: 14.5px; counter-increment: s; }
+  .ob-how ol li::before { content: counter(s); position: absolute; left: 0; top: 7px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--surface-dark); color: var(--text); font-size: 11.5px; font-weight: 700; }
+  .ob-how .ob-tip { margin: 6px 0 8px; padding: 12px 14px; border-left: 2px solid var(--carmim); background: var(--surface-dark); color: var(--text-soft); font-size: 14px; max-width: 66ch; }
+  .ob-how .text-link { font-weight: 650; }
+
+  .ob-safe { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; margin-top: clamp(36px, 4vw, 56px); padding: clamp(22px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--bg); color: var(--text); }
+  .ob-safe svg { width: 28px; height: 28px; color: var(--linho); }
+  .ob-safe h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.1; }
+  .ob-safe p { margin: 0; max-width: 70ch; color: var(--text-soft); font-size: 15.5px; }
+
+  /* ---------- Materiais: pasta compartilhada ---------- */
+  .ob-drive-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .ob-drive-aside { position: sticky; top: calc(var(--header-h) + 40px); }
+  .ob-drive-aside p { color: var(--text-soft); font-size: 16px; }
+  .ob-drive-aside .button { margin-top: 8px; }
+  .ob-start { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--dark-line); }
+  .ob-start b { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 20px; font-weight: 720; font-variation-settings: "wdth" 110; }
+  .ob-start p { margin: 0; font-size: 15px; }
+  .ob-folder { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .ob-folder svg { width: 22px; color: var(--rose-soft); flex: 0 0 auto; }
+  .ob-folder h3 { margin: 0; }
+  .ob-files { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .ob-files li { padding: 4px 10px; border-radius: 4px; background: var(--surface-dark); color: var(--text-soft); font-size: 13px; }
+
+  /* ---------- Reunião ---------- */
+  .ob-meet { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .ob-meet-aside .section-lead { font-size: 17px; }
+  .ob-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 26px; margin: 26px 0 34px; }
+  .ob-facts div { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; }
+  .ob-facts svg { width: 17px; color: var(--carmim); }
+  .ob-agenda { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .ob-agenda h3 { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--grafite); font-family: var(--font-display); font-size: 20px; font-weight: 740; font-variation-settings: "wdth" 110; }
+  .ob-agenda ul { margin: 0; padding: 0; list-style: none; }
+  .ob-agenda li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--dark-line); color: var(--text-soft); font-size: 14.5px; line-height: 1.45; }
+  .ob-agenda li svg { width: 15px; margin-top: 3px; color: var(--carmim); flex: 0 0 auto; }
+
+  .cal { padding: clamp(18px, 2.6vw, 30px); border-radius: var(--radius-lg); background: var(--branco); box-shadow: 0 1px 0 rgba(33, 33, 33, .12), 0 40px 70px -40px rgba(33, 33, 33, .45); }
+  .cal-step { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--text-muted); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .cal-step b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--grafite); color: var(--linho); font-size: 11px; letter-spacing: 0; }
+  .cal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .cal-month { margin: 0; font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); font-weight: 760; font-variation-settings: "wdth" 112; letter-spacing: -.01em; }
+  .cal-nav { display: flex; gap: 4px; }
+  .cal-nav button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--dark-line-strong); border-radius: var(--radius-sm); background: transparent; cursor: pointer; transition: background-color .3s var(--ease); }
+  .cal-nav button:hover:not(:disabled) { background: var(--surface-dark); }
+  .cal-nav button:disabled { opacity: .35; cursor: default; }
+  .cal-nav svg { width: 16px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-dow { padding: 6px 0; color: var(--text-muted); font-size: 12px; font-weight: 700; text-align: center; }
+  .cal-day { position: relative; display: grid; place-items: center; height: clamp(40px, 4.4vw, 50px); padding: 0; border: 0; border-radius: var(--radius-sm); background: var(--linho); color: var(--text); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), transform .3s var(--ease); }
+  .cal-day:hover:not(:disabled) { background: var(--surface-hover); }
+  .cal-day:disabled { background: transparent; color: #a8a8a8; font-weight: 500; cursor: default; }
+  .cal-day.is-today::after { content: ''; position: absolute; bottom: 18%; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+  .cal-day[aria-pressed="true"] { background: var(--grafite); color: var(--linho); }
+  .cal-day[aria-pressed="true"]:hover { background: var(--grafite); }
+  .cal-day:focus-visible, .cal-slot:focus-visible, .cal-nav button:focus-visible { outline: 2px solid var(--carmim); outline-offset: 2px; }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; color: var(--text-muted); font-size: 12.5px; }
+  .cal-sec { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--dark-line); }
+  .cal-hint { margin: 0; color: var(--text-muted); font-size: 14px; }
+  .cal-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+  .cal-slot { min-height: 46px; padding: 0 8px; border: 1px solid var(--dark-line-strong); border-radius: var(--radius-sm); background: transparent; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+  .cal-slot:hover { background: var(--surface-dark); }
+  .cal-slot[aria-pressed="true"] { background: var(--carmim); border-color: var(--carmim); color: var(--linho); }
+  .cal-sum { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-top: 22px; padding: 16px; border-radius: var(--radius); background: var(--grafite); color: var(--linho); }
+  .cal-sum-date { display: grid; place-items: center; width: 60px; height: 64px; border-radius: var(--radius-sm); background: var(--carmim); line-height: 1; text-align: center; }
+  .cal-sum-date small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .cal-sum-date strong { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 800; font-variation-settings: "wdth" 115; }
+  .cal-sum p { margin: 0; color: #c4c4c4; font-size: 13.5px; line-height: 1.45; }
+  .cal-sum p b { display: block; color: var(--linho); font-size: 15.5px; }
+  .cal-actions { display: grid; margin-top: 12px; }
+  .cal-actions .button[aria-disabled="true"] { background: #bdbdbd; color: #5a5a5a; cursor: not-allowed; }
+  .cal-actions .button[aria-disabled="true"] svg { transform: none; }
+  .cal-missing { margin: 10px 0 0; color: var(--text-muted); font-size: 13px; }
+  .cal-done { display: none; margin-top: 12px; padding: 14px 16px; border-radius: var(--radius); background: hsl(150 45% 92%); color: hsl(152 60% 20%); font-size: 14px; }
+  .cal-done.is-on { display: block; }
+  .cal-done b { display: block; }
+  .cal-note { margin: 14px 0 0; color: var(--text-muted); font-size: 12.5px; }
+
+  /* ---------- Fechamento ---------- */
+  .ob-closing .closing-title { max-width: 14ch; }
+
+  @media (max-width: 1040px) {
+   .ob-hero .hero-layout, .ob-head, .ob-drive-grid, .ob-meet { grid-template-columns: 1fr; }
+   .ob-panel { max-width: 560px; }
+   .ob-drive-aside { position: static; }
+  }
+  @media (max-width: 640px) {
+   .ob-item { grid-template-columns: 38px minmax(0, 1fr); }
+   .ob-tag { grid-column: 2; grid-row: 1; justify-self: start; margin-bottom: 4px; }
+   .ob-body { grid-column: 2; }
+   .ob-box { grid-row: 1 / span 2; }
+   .ob-how { grid-column: 1 / -1; }
+   .ob-agenda { grid-template-columns: 1fr; }
+   .ob-facts { grid-template-columns: 1fr 1fr; }
+   .cal-day { min-height: 0; font-size: 14px; }
+   .ob-safe { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media print {
+   .cal, .ob-panel .button { display: none; }
+   .ob-how::details-content { height: auto; content-visibility: visible; }
+  }
+ </style>
+</head>
+<body data-whatsapp="Olá, Victor! Estou fazendo o onboarding da VS Social e tenho uma dúvida.">
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4.2l2 2.2H19a1.5 1.5 0 0 1 1.5 1.5v9.3a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5.5-3v9l-5.5-3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 18.5l1.2-3.6A7.5 7.5 0 1 1 8.6 18z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+ </svg>
+ <a class="skip-link" href="#conteudo">Pular para o conteúdo</a><div class="read-progress" id="readProgress" aria-hidden="true"></div>
+ <header class="site-header" id="siteHeader"><div class="container nav-wrap">
+  <a class="brand" href="../../../" aria-label="Victor Santos · VS Experience, página inicial"><img src="../../../assets/images/brand/logotipo-grafite.svg" alt="" width="198" height="24"></a>
+  <nav class="client-chip" aria-label="Trilha de navegação"><a href="../">VS Social</a> · <span aria-current="page">Onboarding</span></nav>
+  <nav class="nav-links" aria-label="Navegação da página"><a href="#acessos" data-spy-link="acessos">Acessos</a><a href="#materiais" data-spy-link="materiais">Materiais</a><a href="#reuniao" data-spy-link="reuniao">Reunião</a><a class="nav-cta" href="#reuniao">Marcar reunião <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
+ </div></header>
+
+ <main id="conteudo">
+  <section class="hero ob-hero" id="inicio">
+   <div class="container">
+    <p class="svc-word" data-svc-word>Onboarding</p>
+    <div class="hero-layout">
+     <div class="hero-copy">
+      <h1 class="hero-title"><span class="context-line">VS Social · primeiros passos</span><span class="display">Boas-vindas. Agora, três passos para <em>sua marca entrar no calendário.</em></span></h1>
+      <p class="hero-lead">Libere os acessos por convite, envie os materiais da marca e marque a reunião de imersão. O primeiro calendário de conteúdo é apresentado em até 10 dias úteis depois que tudo chegar.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#acessos">Começar pelos acessos <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button-secondary" href="#reuniao">Marcar a reunião</a></div>
+      <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span>Nada de senha por mensagem. Todo acesso é liberado por convite, e você pode removê-lo quando quiser.</span></div>
+     </div>
+     <aside class="ob-panel is-dark" aria-label="Seu progresso no onboarding">
+      <div class="ob-panel-k"><span>Seu onboarding</span><span data-ob-status>Em andamento</span></div>
+      <div class="ob-count"><strong data-ob-done>0</strong><span>de <b data-ob-total>5</b> itens essenciais</span></div>
+      <p data-ob-msg>Marque cada item quando concluir. Seu progresso fica salvo neste navegador.</p>
+      <div class="ob-bar" data-ob-bar aria-hidden="true"></div>
+      <ol class="ob-steps">
+       <li data-ob-step="acessos"><a href="#acessos"><b>01</b><span><strong>Acessos</strong><small>Instagram, Facebook e outras redes do plano</small></span><em data-ob-count="acessos">0/6</em></a></li>
+       <li data-ob-step="materiais"><a href="#materiais"><b>02</b><span><strong>Materiais</strong><small>Logotipo, fotos, vídeos e referências</small></span><em data-ob-count="materiais">0/6</em></a></li>
+       <li data-ob-step="reuniao"><a href="#reuniao"><b>03</b><span><strong>Reunião de imersão</strong><small data-ob-meet>Escolha um dia e um horário</small></span><em data-ob-count="reuniao">A marcar</em></a></li>
+      </ol>
+      <a class="button button-primary" href="#acessos" data-ob-next>Continuar <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="ob-saved"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Salvo automaticamente neste aparelho</p>
+     </aside>
+    </div>
+   </div>
+  </section>
+
+  <div class="spec-band"><div class="container spec-grid"><div class="spec-item"><span>Passo 1</span><strong>Acessos por convite.</strong></div><div class="spec-item"><span>Passo 2</span><strong>Materiais na pasta.</strong></div><div class="spec-item"><span>Passo 3</span><strong>Reunião de imersão.</strong></div><div class="spec-item"><span>Depois</span><strong>Calendário em até 10 dias úteis.</strong></div></div></div>
+
+  <!-- ============ ACESSOS ============ -->
+  <section class="section" id="acessos" data-spy="acessos" aria-labelledby="acessos-titulo">
+   <div class="container">
+    <div class="ob-head">
+     <h2 class="section-title reveal" id="acessos-titulo">Libere os acessos por convite.</h2>
+     <p class="reveal delay-1">Com os acessos, eu agendo os conteúdos aprovados e acompanho os resultados. Cada item tem o passo a passo. Os nomes dos menus podem mudar um pouco conforme a versão do aplicativo.</p>
+    </div>
+    <ul class="ob-list reveal">
+     <li class="ob-item" data-ob-item="ig-pro" data-ob-group="acessos" data-ob-key>
+      <div class="ob-box"><input type="checkbox" id="ck-ig-pro" aria-describedby="d-ig-pro"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-ig-pro"><h3>Instagram como conta profissional</h3></label><p id="d-ig-pro">O perfil precisa ser do tipo Empresa ou Criador de conteúdo e estar conectado à página do Facebook. É o que permite agendar publicações e ver os indicadores.</p></div>
+      <span class="ob-tag is-key">Essencial</span>
+      <details class="ob-how"><summary>Como fazer <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+       <ol><li>No Instagram, abra o seu perfil e toque no menu (☰).</li><li>Entre em <b>Configurações e privacidade</b> › <b>Tipo de conta e ferramentas</b> › <b>Mudar para conta profissional</b>. Se já aparecer “Mudar para conta pessoal”, o perfil já é profissional.</li><li>Na <b>Central de Contas</b>, conecte o Instagram à página do Facebook da empresa.</li></ol>
+      </details>
+     </li>
+     <li class="ob-item" data-ob-item="meta" data-ob-group="acessos" data-ob-key>
+      <div class="ob-box"><input type="checkbox" id="ck-meta" aria-describedby="d-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-meta"><h3>Facebook e Instagram no Meta Business</h3></label><p id="d-meta">Você adiciona a VS Social como parceira no seu portfólio empresarial da Meta. Assim eu publico na página e no perfil sem precisar da sua senha.</p></div>
+      <span class="ob-tag is-key">Essencial</span>
+      <details class="ob-how"><summary>Como fazer <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+       <ol><li>Acesse <b>business.facebook.com</b> no computador e abra <b>Configurações</b>.</li><li>Em <b>Usuários</b> › <b>Parceiros</b>, clique em <b>Adicionar</b> › <b>Conceder acesso a um parceiro</b>.</li><li>Informe o ID de parceiro da VS Social, que eu envio pelo WhatsApp.</li><li>Selecione a página do Facebook e a conta do Instagram, com permissão para <b>conteúdo</b>, <b>mensagens</b> e <b>insights</b>.</li></ol>
+       <p class="ob-tip">Ainda não tem portfólio empresarial? Sem problema: me chame e eu te guio na criação, ou liberamos o acesso direto pela página do Facebook.</p>
+       <a class="text-link" href="https://wa.me/5512991833641" data-whatsapp="Olá, Victor! Estou no onboarding da VS Social. Pode me enviar o ID de parceiro para liberar o acesso no Meta Business?" target="_blank" rel="noopener noreferrer">Pedir o ID de parceiro pelo WhatsApp</a>
+      </details>
+     </li>
+     <li class="ob-item" data-ob-item="linkedin" data-ob-group="acessos">
+      <div class="ob-box"><input type="checkbox" id="ck-linkedin" aria-describedby="d-linkedin"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-linkedin"><h3>Página da empresa no LinkedIn</h3></label><p id="d-linkedin">Se o LinkedIn faz parte do seu plano, adicione meu perfil como administrador de conteúdo da página.</p></div>
+      <span class="ob-tag">Se estiver no plano</span>
+      <details class="ob-how"><summary>Como fazer <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+       <ol><li>Abra a página da empresa como administrador e vá em <b>Configurações</b> › <b>Gerenciar administradores</b>.</li><li>Clique em <b>Adicionar administrador</b> e procure por Victor Santos (envio o link do perfil pelo WhatsApp).</li><li>Escolha a função <b>Administrador de conteúdo</b> e salve.</li></ol>
+      </details>
+     </li>
+     <li class="ob-item" data-ob-item="tiktok" data-ob-group="acessos">
+      <div class="ob-box"><input type="checkbox" id="ck-tiktok" aria-describedby="d-tiktok"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-tiktok"><h3>TikTok</h3></label><p id="d-tiktok">Se o TikTok faz parte do seu plano, a conta precisa ser comercial. O convite é feito pelo TikTok Business Center.</p></div>
+      <span class="ob-tag">Se estiver no plano</span>
+      <details class="ob-how"><summary>Como fazer <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+       <ol><li>No aplicativo, mude o perfil para <b>conta comercial</b> em <b>Configurações e privacidade</b> › <b>Conta</b>.</li><li>No computador, acesse o <b>TikTok Business Center</b>, adicione a conta e abra <b>Usuários</b> › <b>Membros</b>.</li><li>Convide o e-mail que eu envio pelo WhatsApp, com permissão para publicar.</li></ol>
+       <p class="ob-tip">Se o Business Center ficar complicado, deixamos esse passo para a reunião e fazemos juntos.</p>
+      </details>
+     </li>
+     <li class="ob-item" data-ob-item="google" data-ob-group="acessos">
+      <div class="ob-box"><input type="checkbox" id="ck-google" aria-describedby="d-google"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-google"><h3>Perfil da Empresa no Google</h3></label><p id="d-google">Opcional. Com acesso de gerente, consigo manter fotos e informações alinhadas às redes.</p></div>
+      <span class="ob-tag">Opcional</span>
+      <details class="ob-how"><summary>Como fazer <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+       <ol><li>Pesquise o nome da sua empresa no Google, com a conta que administra o perfil.</li><li>No painel do perfil, abra o menu (⋮) › <b>Acesso ao perfil</b> › <b>Adicionar</b>.</li><li>Informe o e-mail que eu envio pelo WhatsApp e escolha a função <b>Gerente</b>.</li></ol>
+      </details>
+     </li>
+     <li class="ob-item" data-ob-item="canva" data-ob-group="acessos">
+      <div class="ob-box"><input type="checkbox" id="ck-canva" aria-describedby="d-canva"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-canva"><h3>Canva ou outra ferramenta com o kit da marca</h3></label><p id="d-canva">Opcional. Se você já tem modelos, fontes ou um kit de marca montado, compartilhe para aproveitarmos o que já existe.</p></div>
+      <span class="ob-tag">Se já usa</span>
+      <details class="ob-how"><summary>Como fazer <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+       <ol><li>No Canva, abra a pasta ou o kit de marca.</li><li>Clique em <b>Compartilhar</b> e convide o e-mail que eu envio pelo WhatsApp, com permissão para editar.</li></ol>
+      </details>
+     </li>
+    </ul>
+    <div class="ob-safe is-carmim reveal">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
+     <div><h3>Por que convite, e não senha?</h3><p>O convite mantém a conta no seu nome, preserva a verificação em duas etapas e registra quem fez cada ação. Se um dia encerrarmos o trabalho, basta remover o acesso. Se alguma rede não permitir convite, combinamos na reunião a forma mais segura.</p></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ============ MATERIAIS ============ -->
+  <section class="section anatomy" id="materiais" data-spy="materiais" aria-labelledby="materiais-titulo">
+   <div class="container ob-drive-grid">
+    <div class="ob-drive-aside">
+     <h2 class="section-title reveal" id="materiais-titulo">Uma pasta com tudo da sua marca.</h2>
+     <p class="reveal delay-1">Você recebe pelo WhatsApp o link de uma pasta compartilhada no Google Drive, já organizada nestas subpastas. É só arrastar os arquivos. Se preferir OneDrive ou Dropbox, também funciona.</p>
+     <a class="button button-primary reveal delay-2" href="https://wa.me/5512991833641" data-whatsapp="Olá, Victor! Estou no onboarding da VS Social. Pode me enviar o link da pasta para eu subir os materiais?" target="_blank" rel="noopener noreferrer">Pedir o link da pasta <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     <div class="ob-start reveal delay-2"><b>Não precisa estar tudo pronto.</b><p>Para começar, o logotipo e algumas fotos recentes já bastam. O restante pode chegar ao longo do primeiro mês.</p></div>
+    </div>
+    <ul class="ob-list reveal">
+     <li class="ob-item" data-ob-item="marca" data-ob-group="materiais" data-ob-key>
+      <div class="ob-box"><input type="checkbox" id="ck-marca"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-marca" class="ob-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg><h3>01 · Marca</h3></label><p>A identidade visual, para as peças saírem com a cara da empresa.</p><ul class="ob-files"><li>Logotipo em PNG transparente</li><li>Logotipo em vetor (PDF, SVG ou AI)</li><li>Manual da marca</li><li>Cores e fontes</li></ul></div>
+      <span class="ob-tag is-key">Essencial</span>
+     </li>
+     <li class="ob-item" data-ob-item="fotos" data-ob-group="materiais" data-ob-key>
+      <div class="ob-box"><input type="checkbox" id="ck-fotos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-fotos" class="ob-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg><h3>02 · Fotos</h3></label><p>Imagens reais da empresa. Fotos de celular funcionam, desde que nítidas e bem iluminadas.</p><ul class="ob-files"><li>Fachada e ambiente</li><li>Equipe e você</li><li>Produtos e serviços</li><li>Bastidores</li></ul></div>
+      <span class="ob-tag is-key">Essencial</span>
+     </li>
+     <li class="ob-item" data-ob-item="videos" data-ob-group="materiais">
+      <div class="ob-box"><input type="checkbox" id="ck-videos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-videos" class="ob-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg><h3>03 · Vídeos</h3></label><p>Vídeos brutos, sem edição, para os Reels. Os roteiros do que gravar chegam depois da reunião.</p><ul class="ob-files"><li>Gravados na vertical</li><li>Processos e demonstrações</li><li>Ambiente em movimento</li></ul></div>
+      <span class="ob-tag">Recomendado</span>
+     </li>
+     <li class="ob-item" data-ob-item="institucional" data-ob-group="materiais">
+      <div class="ob-box"><input type="checkbox" id="ck-institucional"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-institucional" class="ob-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg><h3>04 · Institucional</h3></label><p>O que explica o seu negócio. Serve de base para os textos.</p><ul class="ob-files"><li>Apresentação da empresa</li><li>Catálogo ou cardápio</li><li>Lista de serviços</li><li>Perguntas frequentes dos clientes</li></ul></div>
+      <span class="ob-tag">Recomendado</span>
+     </li>
+     <li class="ob-item" data-ob-item="referencias" data-ob-group="materiais">
+      <div class="ob-box"><input type="checkbox" id="ck-referencias"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-referencias" class="ob-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg><h3>05 · Referências</h3></label><p>O que você gosta e o que não quer ver. Ajuda a acertar o tom desde o primeiro mês.</p><ul class="ob-files"><li>Perfis que você admira</li><li>Concorrentes</li><li>Publicações que chamaram sua atenção</li></ul></div>
+      <span class="ob-tag">Recomendado</span>
+     </li>
+     <li class="ob-item" data-ob-item="provas" data-ob-group="materiais">
+      <div class="ob-box"><input type="checkbox" id="ck-provas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+      <div class="ob-body"><label for="ck-provas" class="ob-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg><h3>06 · Provas</h3></label><p>O que mostra que seu trabalho funciona. Só o que pode ser divulgado, com autorização de quem aparece.</p><ul class="ob-files"><li>Depoimentos e avaliações</li><li>Antes e depois</li><li>Certificados e prêmios</li></ul></div>
+      <span class="ob-tag">Se tiver</span>
+     </li>
+    </ul>
+   </div>
+  </section>
+
+  <!-- ============ REUNIÃO ============ -->
+  <section class="section" id="reuniao" data-spy="reuniao" aria-labelledby="reuniao-titulo">
+   <div class="container ob-meet">
+    <div class="ob-meet-aside">
+     <h2 class="section-title reveal" id="reuniao-titulo">Reunião de imersão.</h2>
+     <p class="section-lead reveal delay-1">Uma conversa para eu entender a sua empresa a fundo e, a partir disso, apresentar a direção da estratégia: o que vamos comunicar, para quem e em quais formatos.</p>
+     <div class="ob-facts reveal delay-1"><div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>Cerca de 1 hora</div><div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg>Online ou presencial</div><div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>Segunda a sexta</div></div>
+     <div class="ob-agenda reveal delay-2">
+      <div><h3>Você me conta</h3><ul>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>A história da empresa e o que ela vende</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>Quem é o cliente ideal e por que ele compra</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>Seus diferenciais e seus concorrentes</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>O que já funcionou e o que não funcionou nas redes</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>Metas para os próximos meses</li>
+      </ul></div>
+      <div><h3>Eu apresento</h3><ul>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Uma leitura inicial do seu perfil hoje</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Linhas de conteúdo e tom de voz sugeridos</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Frequência e formatos do seu plano</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Como funcionam a aprovação e os prazos</li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Os próximos passos até o primeiro calendário</li>
+      </ul></div>
+     </div>
+    </div>
+
+    <div class="cal reveal delay-1" data-cal>
+     <p class="cal-step"><b>1</b>Escolha o dia</p>
+     <div class="cal-top">
+      <h3 class="cal-month" data-cal-month aria-live="polite">Dezembro de 2026</h3>
+      <div class="cal-nav"><button type="button" data-cal-prev aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" data-cal-next aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+     </div>
+     <div class="cal-grid" role="group" aria-label="Dias do mês" data-cal-grid>
+      <span class="cal-dow" title="Domingo">D</span><span class="cal-dow" title="Segunda">S</span><span class="cal-dow" title="Terça">T</span><span class="cal-dow" title="Quarta">Q</span><span class="cal-dow" title="Quinta">Q</span><span class="cal-dow" title="Sexta">S</span><span class="cal-dow" title="Sábado">S</span>
+     </div>
+     <p class="cal-legend"><span>Dias úteis a partir de amanhã</span><span>Feriados nacionais ficam bloqueados</span></p>
+
+     <div class="cal-sec">
+      <p class="cal-step"><b>2</b>Escolha o horário <span style="text-transform:none;letter-spacing:0;font-weight:600">· horário de Brasília</span></p>
+      <p class="cal-hint" data-cal-hint>Escolha um dia para ver os horários.</p>
+      <div class="cal-slots" role="group" aria-label="Horários disponíveis" data-cal-slots hidden></div>
+     </div>
+
+     <div class="cal-sum" data-cal-sum hidden>
+      <div class="cal-sum-date"><span><small data-cal-sum-dow>qui</small><strong data-cal-sum-day>17</strong></span></div>
+      <p><b data-cal-sum-title>Quinta-feira, 17 de dezembro</b><span data-cal-sum-meta>10h30 · horário de Brasília</span></p>
+     </div>
+     <div class="cal-actions">
+      <a class="button button-primary" href="https://wa.me/5512991833641" target="_blank" rel="noopener noreferrer" data-cal-send aria-disabled="true">Marcar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     </div>
+     <p class="cal-missing" data-cal-missing aria-live="polite">Escolha o dia e o horário.</p>
+     <div class="cal-done" data-cal-done role="status"><b>Mensagem pronta no WhatsApp.</b>É só enviar. Eu confirmo o horário por lá e combinamos se a reunião será online ou presencial.</div>
+     <p class="cal-note">O horário fica reservado depois da minha confirmação. Se precisar remarcar, é só me avisar pelo WhatsApp.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- ============ FECHAMENTO ============ -->
+  <section class="closing ob-closing" id="contato" aria-labelledby="contato-titulo"><canvas class="closing-canvas" data-gradient="cortina" data-curtain="300" aria-hidden="true"></canvas><div class="container"><div class="closing-grid">
+   <div class="closing-copy">
+    <h2 class="closing-title" id="contato-titulo">Tudo certo por aí? <span>O resto é comigo.</span></h2>
+    <p>Quando terminar, me envie o resumo do seu onboarding. Eu confiro o que chegou, aviso se faltou algo e começo a preparar o primeiro calendário.</p>
+    <div class="closing-actions"><a class="button button-primary" href="https://wa.me/5512991833641" target="_blank" rel="noopener noreferrer" data-ob-report>Enviar resumo pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="button button-secondary" id="copyLink" type="button">Copiar link</button></div>
+   </div>
+   <div class="proposal-meta">
+    <div class="meta-row"><span>Acessos</span><strong data-ob-meta="acessos">0 de 6</strong></div>
+    <div class="meta-row"><span>Materiais</span><strong data-ob-meta="materiais">0 de 6</strong></div>
+    <div class="meta-row"><span>Reunião de imersão</span><strong data-ob-meta="reuniao">A marcar</strong></div>
+    <div class="meta-row"><span>Primeiro calendário</span><strong>Até 10 dias úteis após os materiais</strong></div>
+    <div class="meta-row"><span>Dúvidas</span><a class="text-link" href="https://wa.me/5512991833641" data-whatsapp target="_blank" rel="noopener noreferrer">Fale comigo</a></div>
+   </div>
+  </div>
+  <footer class="signature"><img src="../../../assets/images/brand/logotipo-linho.svg" alt="Victor Santos · VS Experience" width="198" height="24" loading="lazy"><span>VS Social · Planejamento, texto e design.</span><a class="text-link" href="../">Ver os planos da VS Social</a></footer></div></section>
+ </main>
+
+ <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Link copiado</div>
+ <script src="../../../assets/js/vendor/lenis.min.js?v=06586536"></script><script src="../../../assets/js/vs-gradient.js?v=ccf7558b"></script><script src="../../assets/servicos.js?v=be2356e0"></script>
+ <script>
+ /* Onboarding VS Social: checklist salvo no navegador + agenda da reunião de imersão.
+    A agenda não reserva nada sozinha: monta o pedido e abre o WhatsApp para confirmação. */
+ (function () {
+  'use strict';
+  var WHATSAPP = '5512991833641';
+  // Agenda padrão. Ajuste aqui os dias e horários oferecidos.
+  var AGENDA = {
+   weekdays: [1, 2, 3, 4, 5],                          // segunda a sexta
+   slots: ['09:00', '10:30', '14:00', '15:30', '17:00'], // horário de Brasília
+   daysAhead: 60                                       // até quantos dias à frente
+  };
+  var KEY = 'vs-social-onboarding';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var wa = function (msg) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg); };
+
+  var state = { checks: {}, meet: null, requested: false };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) state = Object.assign(state, saved); } catch (e) { /* sem armazenamento */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* sem armazenamento */ } }
+
+  /* ---------- Checklist ---------- */
+  var items = $$('[data-ob-item]');
+  var groups = { acessos: [], materiais: [] };
+  items.forEach(function (li) {
+   var id = li.getAttribute('data-ob-item');
+   var input = $('input', li);
+   groups[li.getAttribute('data-ob-group')].push(li);
+   input.checked = !!state.checks[id];
+   li.classList.toggle('is-done', input.checked);
+   input.addEventListener('change', function () {
+    state.checks[id] = input.checked;
+    li.classList.toggle('is-done', input.checked);
+    save(); render();
+   });
+  });
+  var keys = items.filter(function (li) { return li.hasAttribute('data-ob-key'); });
+  var totalKey = keys.length + 1; // + reunião
+  var bar = $('[data-ob-bar]');
+  bar.style.setProperty('--n', totalKey);
+  for (var i = 0; i < totalKey; i++) bar.appendChild(document.createElement('i'));
+  $('[data-ob-total]').textContent = totalKey;
+
+  var MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var DOW = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+  function fromIso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function longDate(d) { return DOW[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()]; }
+  function hhmm(t) { return t.replace(':00', 'h').replace(':', 'h'); }
+  function meetText() { return state.meet ? longDate(fromIso(state.meet.date)) + ' · ' + hhmm(state.meet.time) : ''; }
+  function doneIn(list) { return list.filter(function (li) { return $('input', li).checked; }); }
+
+  function render() {
+   var a = doneIn(groups.acessos), m = doneIn(groups.materiais);
+   var keyDone = keys.filter(function (li) { return $('input', li).checked; }).length + (state.requested ? 1 : 0);
+   $('[data-ob-done]').textContent = keyDone;
+   $$('i', bar).forEach(function (el, i) { el.classList.toggle('is-on', i < keyDone); });
+   $('[data-ob-count="acessos"]').textContent = a.length + '/' + groups.acessos.length;
+   $('[data-ob-count="materiais"]').textContent = m.length + '/' + groups.materiais.length;
+   $('[data-ob-count="reuniao"]').textContent = state.requested ? 'Pedida' : 'A marcar';
+   $('[data-ob-meet]').textContent = state.requested && state.meet ? meetText() : 'Escolha um dia e um horário';
+   var accKeyDone = groups.acessos.filter(function (li) { return li.hasAttribute('data-ob-key') && !$('input', li).checked; }).length === 0;
+   var matKeyDone = groups.materiais.filter(function (li) { return li.hasAttribute('data-ob-key') && !$('input', li).checked; }).length === 0;
+   $('[data-ob-step="acessos"]').classList.toggle('is-done', accKeyDone);
+   $('[data-ob-step="materiais"]').classList.toggle('is-done', matKeyDone);
+   $('[data-ob-step="reuniao"]').classList.toggle('is-done', !!state.requested);
+   var next = $('[data-ob-next]');
+   var all = keyDone === totalKey;
+   if (!accKeyDone) next.setAttribute('href', '#acessos');
+   else if (!matKeyDone) next.setAttribute('href', '#materiais');
+   else if (!state.requested) next.setAttribute('href', '#reuniao');
+   else next.setAttribute('href', '#contato');
+   next.firstChild.textContent = all ? 'Enviar o resumo ' : (keyDone ? 'Continuar de onde parei ' : 'Começar ');
+   $('[data-ob-status]').textContent = all ? 'Essenciais concluídos' : 'Em andamento';
+   $('[data-ob-msg]').textContent = all ? 'Tudo o que é essencial está pronto. Agora é só me enviar o resumo.' : 'Marque cada item quando concluir. Seu progresso fica salvo neste navegador.';
+   $('[data-ob-meta="acessos"]').textContent = a.length + ' de ' + groups.acessos.length;
+   $('[data-ob-meta="materiais"]').textContent = m.length + ' de ' + groups.materiais.length;
+   $('[data-ob-meta="reuniao"]').textContent = state.requested && state.meet ? meetText() : 'A marcar';
+   $('[data-ob-report]').href = wa(report());
+  }
+  function names(list) { return list.map(function (li) { return $('h3', li).textContent; }); }
+  function report() {
+   var lines = ['Olá, Victor! Segue o resumo do meu onboarding da VS Social.'];
+   ['acessos', 'materiais'].forEach(function (g) {
+    var ok = doneIn(groups[g]), miss = groups[g].filter(function (li) { return ok.indexOf(li) < 0; });
+    lines.push('', (g === 'acessos' ? 'Acessos' : 'Materiais') + ' (' + ok.length + '/' + groups[g].length + ')');
+    names(ok).forEach(function (n) { lines.push('✓ ' + n); });
+    names(miss).forEach(function (n) { lines.push('· Pendente: ' + n); });
+   });
+   lines.push('', 'Reunião de imersão: ' + (state.requested && state.meet ? meetText() + ' (aguardando confirmação)' : 'ainda não marcada'));
+   return lines.join('\n');
+  }
+
+  /* ---------- Agenda ---------- */
+  function easter(y) {
+   var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+   var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+   var month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+   return new Date(y, month - 1, day);
+  }
+  var holidayCache = {};
+  function holidays(y) {
+   if (holidayCache[y]) return holidayCache[y];
+   var set = {};
+   ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'].forEach(function (md) { set[y + '-' + md] = 'feriado'; });
+   ['12-24', '12-31'].forEach(function (md) { set[y + '-' + md] = 'recesso de fim de ano'; });
+   var e = easter(y);
+   [-48, -47, -2, 60].forEach(function (off) { var d = new Date(e); d.setDate(d.getDate() + off); set[iso(d)] = 'feriado'; });
+   return (holidayCache[y] = set);
+  }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var first = new Date(today); first.setDate(first.getDate() + 1);
+  var last = new Date(today); last.setDate(last.getDate() + AGENDA.daysAhead);
+  function available(d) {
+   return d >= first && d <= last && AGENDA.weekdays.indexOf(d.getDay()) > -1 && !holidays(d.getFullYear())[iso(d)];
+  }
+
+  var cal = $('[data-cal]');
+  var grid = $('[data-cal-grid]', cal);
+  var monthEl = $('[data-cal-month]', cal);
+  var prevBtn = $('[data-cal-prev]', cal), nextBtn = $('[data-cal-next]', cal);
+  var slotsEl = $('[data-cal-slots]', cal), hintEl = $('[data-cal-hint]', cal);
+  var sendBtn = $('[data-cal-send]', cal);
+  var missingEl = $('[data-cal-missing]', cal), doneEl = $('[data-cal-done]', cal), sumEl = $('[data-cal-sum]', cal);
+
+  // Reunião salva que já passou ou não está mais disponível volta a ficar em aberto.
+  if (state.meet && !available(fromIso(state.meet.date))) { state.meet = null; state.requested = false; save(); }
+  var sel = state.meet ? { date: state.meet.date, time: state.meet.time } : { date: null, time: null };
+  var view = sel.date ? fromIso(sel.date) : new Date(first);
+  view.setDate(1);
+
+  function drawMonth() {
+   $$('.cal-day, .cal-pad', grid).forEach(function (n) { n.remove(); });
+   var y = view.getFullYear(), mo = view.getMonth();
+   monthEl.textContent = MONTHS[mo].charAt(0).toUpperCase() + MONTHS[mo].slice(1) + ' de ' + y;
+   var lead = new Date(y, mo, 1).getDay();
+   for (var p = 0; p < lead; p++) { var s = document.createElement('span'); s.className = 'cal-pad'; grid.appendChild(s); }
+   var days = new Date(y, mo + 1, 0).getDate();
+   for (var d = 1; d <= days; d++) {
+    var date = new Date(y, mo, d), key = iso(date), ok = available(date);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cal-day'; b.textContent = d;
+    b.setAttribute('data-date', key);
+    var label = longDate(date);
+    if (!ok) { b.disabled = true; label += ', ' + (holidays(y)[key] && date >= first ? holidays(y)[key] : 'indisponível'); }
+    else b.setAttribute('aria-pressed', String(sel.date === key));
+    if (date.getTime() === today.getTime()) { b.classList.add('is-today'); label += ', hoje'; }
+    b.setAttribute('aria-label', label);
+    grid.appendChild(b);
+   }
+   prevBtn.disabled = y === first.getFullYear() && mo <= first.getMonth();
+   nextBtn.disabled = y > last.getFullYear() || (y === last.getFullYear() && mo >= last.getMonth());
+  }
+  function drawSlots() {
+   slotsEl.innerHTML = '';
+   if (!sel.date) { slotsEl.hidden = true; hintEl.hidden = false; return; }
+   hintEl.hidden = true; slotsEl.hidden = false;
+   AGENDA.slots.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cal-slot'; b.textContent = hhmm(t);
+    b.setAttribute('data-time', t);
+    b.setAttribute('aria-pressed', String(sel.time === t));
+    b.setAttribute('aria-label', hhmm(t) + ' de ' + longDate(fromIso(sel.date)));
+    slotsEl.appendChild(b);
+   });
+  }
+  function missing() {
+   var out = [];
+   if (!sel.date) out.push('o dia'); if (!sel.time) out.push('o horário');
+   return out;
+  }
+  function message() {
+   var d = fromIso(sel.date);
+   return 'Olá, Victor! Quero marcar a reunião de imersão da VS Social para ' + longDate(d) + ' de ' + d.getFullYear() + ', às ' + hhmm(sel.time) + ' (horário de Brasília). Esse horário fica bom para você?';
+  }
+  function update() {
+   var miss = missing(), ready = !miss.length;
+   sendBtn.setAttribute('aria-disabled', String(!ready));
+   sendBtn.href = ready ? wa(message()) : 'https://wa.me/' + WHATSAPP;
+   missingEl.textContent = ready ? '' : (sel.date ? 'Agora escolha o horário.' : 'Escolha o dia e o horário.');
+   missingEl.hidden = ready;
+   if (sel.date) {
+    var d = fromIso(sel.date);
+    sumEl.hidden = false;
+    $('[data-cal-sum-dow]', sumEl).textContent = DOW[d.getDay()].slice(0, 3);
+    $('[data-cal-sum-day]', sumEl).textContent = d.getDate();
+    $('[data-cal-sum-title]', sumEl).textContent = longDate(d).replace(/^./, function (c) { return c.toUpperCase(); });
+    $('[data-cal-sum-meta]', sumEl).textContent = sel.time ? hhmm(sel.time) + ' · horário de Brasília' : 'Escolha o horário';
+   } else sumEl.hidden = true;
+   var same = state.requested && state.meet && state.meet.date === sel.date && state.meet.time === sel.time;
+   doneEl.classList.toggle('is-on', !!same);
+   render();
+  }
+
+  grid.addEventListener('click', function (e) {
+   var b = e.target.closest('.cal-day'); if (!b || b.disabled) return;
+   sel.date = b.getAttribute('data-date'); sel.time = null;
+   $$('.cal-day', grid).forEach(function (x) { if (!x.disabled) x.setAttribute('aria-pressed', String(x === b)); });
+   drawSlots(); update();
+   var firstSlot = $('.cal-slot', slotsEl); if (firstSlot && window.matchMedia('(max-width: 640px)').matches) firstSlot.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  slotsEl.addEventListener('click', function (e) {
+   var b = e.target.closest('.cal-slot'); if (!b) return;
+   sel.time = b.getAttribute('data-time');
+   $$('.cal-slot', slotsEl).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+   update();
+  });
+  prevBtn.addEventListener('click', function () { view.setMonth(view.getMonth() - 1); drawMonth(); });
+  nextBtn.addEventListener('click', function () { view.setMonth(view.getMonth() + 1); drawMonth(); });
+
+  sendBtn.addEventListener('click', function (e) {
+   if (missing().length) {
+    e.preventDefault();
+    (sel.date ? slotsEl : grid).scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+   }
+   state.meet = { date: sel.date, time: sel.time };
+   state.requested = true; save(); update();
+  });
+
+  drawMonth(); drawSlots(); update();
+ })();
+ </script>
+</body>
+</html>
