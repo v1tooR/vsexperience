@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Recibo · MMK Mídia | VS Experience</title>
+  <link rel="icon" href="../../assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Roboto Flex'; font-style: normal; font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap; src: url(../../assets/fonts/roboto-flex-latin.woff2) format('woff2'); }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+
+    :root {
+      --cadmio: #ee2324;
+      --carmim: #aa1f23;
+      --linho: #efefef;
+      --grafite: #212121;
+      --ink: #212121;
+      --soft: #4a4a4a;
+      --muted: #6b6b6b;
+      --line: #dcdcdc;
+      --ok: #1f7a4d;
+      --font-display: 'Roboto Flex', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #2b2b2b; color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Tela: painel + folha ---------- */
+    .app { display: grid; grid-template-columns: 360px 1fr; min-height: 100vh; }
+    .panel { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 24px 40px; background: var(--grafite); color: var(--linho); }
+    .panel img { display: block; width: 150px; height: auto; margin-bottom: 22px; }
+    .panel h1 { margin: 0 0 4px; font-family: var(--font-display); font-size: 22px; font-weight: 740; font-variation-settings: "wdth" 112; letter-spacing: -.01em; }
+    .panel > p { margin: 0 0 22px; color: #b9b9b9; font-size: 13px; }
+    .fs { margin: 0 0 22px; padding: 0; border: 0; }
+    .fs legend { margin-bottom: 10px; padding: 0; color: #ff7a7b; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .field { display: block; margin-bottom: 12px; }
+    .field span { display: block; margin-bottom: 4px; color: #cfcfcf; font-size: 12px; font-weight: 600; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid #3d3d3d; border-radius: 6px; background: #2c2c2c; color: var(--linho); font: inherit; font-size: 14px; }
+    .field textarea { min-height: 64px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--cadmio); outline-offset: 1px; border-color: transparent; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .parcels { display: grid; gap: 8px; }
+    .parcel { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; padding: 10px 12px; border: 1px solid #3d3d3d; border-radius: 8px; background: #2a2a2a; }
+    .parcel.is-current { border-color: var(--cadmio); background: #331d1d; }
+    .parcel-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; grid-column: 1 / -1; }
+    .parcel-top strong { font-size: 13px; }
+    .parcel-top button { padding: 3px 9px; border: 1px solid #555; border-radius: 99px; background: transparent; color: #cfcfcf; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .parcel.is-current .parcel-top button { border-color: var(--cadmio); background: var(--cadmio); color: #fff; cursor: default; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .check input { width: 18px; height: 18px; accent-color: var(--cadmio); }
+    .parcel input[type="date"] { padding: 5px 8px; border: 1px solid #3d3d3d; border-radius: 6px; background: #232323; color: var(--linho); font: inherit; font-size: 13px; color-scheme: dark; }
+    .parcel input[type="date"]:disabled { opacity: .35; }
+
+    .warn { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 6px; background: #4a2a12; color: #ffd8b0; font-size: 13px; }
+    .warn.is-on { display: block; }
+    .btn-pdf { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 18px; border: 0; border-radius: 8px; background: var(--carmim); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-pdf:hover { background: #c22327; }
+    .btn-pdf svg { width: 18px; height: 18px; }
+    .hint { margin: 10px 0 0; color: #9a9a9a; font-size: 12px; }
+
+    .stage { display: grid; place-items: start center; padding: 40px 24px 80px; overflow-x: auto; }
+
+    /* ---------- Folha A4 ---------- */
+    .sheet > * { flex-shrink: 0; }
+    .sheet { position: relative; width: 210mm; min-height: 297mm; padding: 14mm 17mm 11mm; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.45); display: flex; flex-direction: column; overflow: hidden; }
+    .sheet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--carmim), var(--cadmio)); }
+    .dots { position: absolute; right: -10mm; top: -6mm; width: 80mm; height: 50mm; background-image: radial-gradient(#d4d4d4 1px, transparent 1.2px); background-size: 9px 9px; -webkit-mask-image: radial-gradient(ellipse at top right, #000 20%, transparent 70%); mask-image: radial-gradient(ellipse at top right, #000 20%, transparent 70%); pointer-events: none; }
+
+    .r-head { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .r-head img { width: 62mm; height: auto; margin-top: 2mm; }
+    .r-id { text-align: right; }
+    .r-id .kicker { display: block; color: var(--carmim); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .r-id h2 { margin: 2px 0 0; font-family: var(--font-display); font-size: 34px; font-weight: 780; font-variation-settings: "wdth" 120; line-height: 1; letter-spacing: -.02em; }
+    .r-id .meta { margin: 6px 0 0; color: var(--muted); font-size: 11.5px; }
+    .r-id .meta b { color: var(--ink); }
+
+    .r-amount { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; margin-top: 8mm; padding: 7mm 8mm 6mm; border-radius: 10px; background: var(--linho); }
+    .r-amount .label { display: block; color: var(--soft); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .r-amount .value { display: block; margin: 4px 0 6px; font-family: var(--font-display); font-size: 46px; font-weight: 800; font-variation-settings: "wdth" 118; line-height: 1; letter-spacing: -.025em; }
+    .r-amount .value small { font-size: .5em; font-weight: 700; margin-right: 4px; color: var(--soft); }
+    .r-amount .extenso { margin: 0; color: var(--soft); font-size: 13px; }
+
+    .stamp { display: grid; justify-items: center; gap: 2px; padding: 10px 16px 9px; border: 2.5px solid var(--ok); border-radius: 10px; color: var(--ok); transform: rotate(-5deg); text-align: center; }
+    .stamp svg { width: 30px; height: 30px; }
+    .stamp strong { font-family: var(--font-display); font-size: 24px; font-weight: 800; font-variation-settings: "wdth" 125; letter-spacing: .08em; line-height: 1; }
+    .stamp span { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
+    .stamp.is-pending { border-color: #b0b0b0; color: #8a8a8a; border-style: dashed; }
+
+    .r-decl { margin: 7mm 0 0; font-size: 14px; line-height: 1.65; color: var(--ink); }
+    .r-decl b { font-weight: 700; }
+
+    .r-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 6mm; }
+    .party h3, .r-sched h3 { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--carmim); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .party p { margin: 0; font-size: 13px; line-height: 1.55; }
+    .party p strong { display: block; font-family: var(--font-display); font-size: 16px; font-weight: 720; font-variation-settings: "wdth" 110; }
+    .party p span { color: var(--soft); }
+
+    .r-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 6mm; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .r-details div { padding: 10px 14px; border-left: 1px solid var(--line); }
+    .r-details div:first-child { border-left: 0; }
+    .r-details span { display: block; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .r-details strong { display: block; margin-top: 2px; font-size: 13.5px; }
+
+    .r-sched { margin-top: 7mm; }
+    .r-sched table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .r-sched th { padding: 6px 8px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+    .r-sched td { padding: 5px 8px; border-top: 1px solid var(--line); }
+    .r-sched th:nth-child(3), .r-sched td:nth-child(3) { text-align: right; }
+    .r-sched tr.is-current td { background: #fdf1f1; font-weight: 700; }
+    .r-sched tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--cadmio); }
+    .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .tag svg { width: 12px; height: 12px; }
+    .tag.paid { background: #e5f3ec; color: var(--ok); }
+    .tag.open { background: #f1f1f1; color: #4a4a4a; }
+    .r-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .r-totals div { padding: 9px 12px; border-radius: 8px; background: var(--linho); }
+    .r-totals span { display: block; color: var(--soft); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .r-totals strong { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 760; font-variation-settings: "wdth" 112; }
+    .r-totals .is-balance strong { color: var(--carmim); }
+
+    .r-note { margin: 5mm 0 0; color: var(--soft); font-size: 12px; }
+    .r-note:empty { display: none; }
+
+    .r-sign { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12mm; margin-top: auto; padding-top: 8mm; }
+    .r-sign .place { margin: 0; color: var(--soft); font-size: 13px; }
+    .sig { width: 78mm; text-align: center; }
+    .sig .line { height: 13mm; border-bottom: 1px solid var(--ink); }
+    .sig strong { display: block; margin-top: 6px; font-size: 13.5px; }
+    .sig span { display: block; color: var(--muted); font-size: 11.5px; }
+
+    .r-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6mm; padding-top: 4mm; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .r-foot img { width: 18px; height: 18px; }
+    .r-foot div { display: flex; align-items: center; gap: 10px; }
+
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 1fr; }
+      .panel { position: static; height: auto; }
+      .stage { padding: 24px 0 60px; }
+      .sheet { transform-origin: top center; zoom: .6; }
+    }
+
+    /* ---------- Impressão / PDF ---------- */
+    @page { size: A4; margin: 0; }
+    @media print {
+      html, body { background: #fff; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .panel { display: none; }
+      .app { display: block; }
+      .stage { padding: 0; display: block; }
+      .sheet { width: 210mm; height: 297mm; min-height: 0; box-shadow: none; zoom: 1; page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Painel de edição (não sai no PDF) -->
+    <aside class="panel" aria-label="Dados do recibo">
+      <img src="../../assets/images/brand/logotipo-linho.svg" alt="VS Experience" width="198" height="24">
+      <h1>Recibo · MMK Mídia</h1>
+      <p>Marque as parcelas pagas, escolha qual parcela este recibo comprova e exporte em PDF.</p>
+
+      <fieldset class="fs">
+        <legend>Contrato</legend>
+        <div class="row2">
+          <label class="field"><span>Valor total (R$)</span><input id="f-total" type="number" min="0" step="0.01" value="6000"></label>
+          <label class="field"><span>Nº de parcelas</span><input id="f-count" type="number" min="1" max="24" step="1" value="6"></label>
+        </div>
+        <label class="field"><span>Serviço</span><input id="f-service" type="text" value="desenvolvimento do aplicativo de anúncios e reservas MMK Mídia (Android e iPhone)"></label>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend>Parcelas</legend>
+        <div class="parcels" id="parcels"></div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend>Pagamento</legend>
+        <div class="row2">
+          <label class="field"><span>Nº do recibo</span><input id="f-number" type="text" value="MMK-001/2026"></label>
+          <label class="field"><span>Forma</span>
+            <select id="f-method">
+              <option selected>PIX</option>
+              <option>Transferência bancária</option>
+              <option>Boleto</option>
+              <option>Cartão de crédito</option>
+              <option>Dinheiro</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>Emitido em</span><input id="f-issued" type="date" value="2026-12-16"></label>
+          <label class="field"><span>Cidade (opcional)</span><input id="f-city" type="text" value="" placeholder="Ex.: São José dos Campos"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend>Pagador</legend>
+        <label class="field"><span>Nome / razão social</span><input id="f-payer" type="text" value="MMK Mídia"></label>
+        <label class="field"><span>CNPJ ou CPF (opcional)</span><input id="f-payer-doc" type="text" value="" placeholder="00.000.000/0000-00"></label>
+        <label class="field"><span>Observação (opcional)</span><textarea id="f-note" placeholder="Sai no rodapé do recibo"></textarea></label>
+      </fieldset>
+
+      <p class="warn" id="warn">A parcela deste recibo ainda não está marcada como paga. O documento sai como “aguardando”.</p>
+      <button class="btn-pdf" type="button" id="btn-pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Exportar PDF
+      </button>
+      <p class="hint">Na janela de impressão, escolha “Salvar como PDF”, papel A4 e margens “Nenhuma”. Ative “Gráficos de segundo plano” para manter as cores.</p>
+    </aside>
+
+    <!-- Folha do recibo -->
+    <main class="stage">
+      <article class="sheet" id="sheet">
+        <div class="dots" aria-hidden="true"></div>
+
+        <header class="r-head">
+          <img src="../../assets/images/brand/logotipo-grafite.svg" alt="Victor Santos · VS Experience" width="198" height="24">
+          <div class="r-id">
+            <span class="kicker">Comprovante de pagamento</span>
+            <h2>Recibo</h2>
+            <p class="meta">Nº <b data-out="number"></b> · emitido em <b data-out="issued"></b></p>
+          </div>
+        </header>
+
+        <section class="r-amount">
+          <div>
+            <span class="label">Valor recebido</span>
+            <span class="value num"><small>R$</small><span data-out="amount"></span></span>
+            <p class="extenso" data-out="extenso"></p>
+          </div>
+          <div class="stamp" id="stamp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+            <strong data-out="stamp-title">Pago</strong>
+            <span data-out="stamp-date"></span>
+          </div>
+        </section>
+
+        <p class="r-decl" data-out="decl"></p>
+
+        <section class="r-parties">
+          <div class="party">
+            <h3>Recebido de</h3>
+            <p><strong data-out="payer"></strong><span data-out="payer-doc"></span></p>
+          </div>
+          <div class="party">
+            <h3>Emitido por</h3>
+            <p><strong>Victor Santos · VS Experience</strong><span>CNPJ 63.282.462/0001-69<br>(12) 99183-3641 · vsexperience.com.br</span></p>
+          </div>
+        </section>
+
+        <section class="r-details">
+          <div><span>Parcela</span><strong data-out="parcel-label"></strong></div>
+          <div><span>Data do pagamento</span><strong data-out="paid-date"></strong></div>
+          <div><span>Forma de pagamento</span><strong data-out="method"></strong></div>
+        </section>
+
+        <section class="r-sched">
+          <h3>Situação do contrato</h3>
+          <table>
+            <thead><tr><th>Parcela</th><th>Vencimento / pagamento</th><th>Valor</th><th>Situação</th></tr></thead>
+            <tbody id="sched"></tbody>
+          </table>
+          <div class="r-totals">
+            <div><span>Valor contratado</span><strong class="num" data-out="total"></strong></div>
+            <div><span>Total pago</span><strong class="num" data-out="paid-sum"></strong></div>
+            <div class="is-balance"><span>Saldo a pagar</span><strong class="num" data-out="balance"></strong></div>
+          </div>
+        </section>
+
+        <p class="r-note" data-out="note"></p>
+
+        <section class="r-sign">
+          <p class="place" data-out="place"></p>
+          <div class="sig">
+            <div class="line"></div>
+            <strong>Victor Santos</strong>
+            <span>VS Experience · CNPJ 63.282.462/0001-69</span>
+          </div>
+        </section>
+
+        <footer class="r-foot">
+          <div><img src="../../assets/images/brand/monograma-cadmio.svg" alt="" width="18" height="18"><span>Este recibo comprova apenas a parcela indicada acima.</span></div>
+          <span>vsexperience.com.br</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var MONTHS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+    // Exemplo: 6x de R$ 1.000. A 1ª foi paga em novembro.
+    var parcels = [
+      { paid: true,  date: '2026-11-10' },
+      { paid: false, date: '' },
+      { paid: false, date: '' },
+      { paid: false, date: '' },
+      { paid: false, date: '' },
+      { paid: false, date: '' }
+    ];
+    var current = 0;
+
+    function brl(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function longDate(iso) {
+      if (!iso) return '—';
+      var p = iso.split('-');
+      var d = +p[2];
+      return (d === 1 ? '1º' : d) + ' de ' + MONTHS[+p[1] - 1] + ' de ' + p[0];
+    }
+    function shortDate(iso) { if (!iso) return '—'; var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    // Valor por extenso em reais
+    var U = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+    var T = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+    var H = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+    function upTo999(n) {
+      if (n === 100) return 'cem';
+      var parts = [], h = Math.floor(n / 100), r = n % 100;
+      if (h) parts.push(H[h]);
+      if (r < 20) { if (r) parts.push(U[r]); }
+      else { parts.push(T[Math.floor(r / 10)]); if (r % 10) parts.push(U[r % 10]); }
+      return parts.join(' e ');
+    }
+    function intWords(n) {
+      if (n === 0) return 'zero';
+      var mi = Math.floor(n / 1e6), th = Math.floor((n % 1e6) / 1000), rest = n % 1000, out = [];
+      if (mi) out.push(mi === 1 ? 'um milhão' : upTo999(mi) + ' milhões');
+      if (th) out.push(th === 1 ? 'mil' : upTo999(th) + ' mil');
+      if (rest) out.push(upTo999(rest));
+      var s = out[0];
+      for (var i = 1; i < out.length; i++) {
+        var last = i === out.length - 1 && rest;
+        s += (last && (rest < 100 || rest % 100 === 0)) ? ' e ' + out[i] : ' ' + out[i];
+      }
+      return s;
+    }
+    function extenso(v) {
+      var cents = Math.round(v * 100), r = Math.floor(cents / 100), c = cents % 100, s = '';
+      if (r) s = intWords(r) + (r === 1 ? ' real' : (r % 1e6 === 0 ? ' de reais' : ' reais'));
+      if (c) s += (r ? ' e ' : '') + intWords(c) + (c === 1 ? ' centavo' : ' centavos');
+      return s || 'zero real';
+    }
+
+    function amounts() {
+      var total = Math.max(0, parseFloat($('f-total').value) || 0);
+      var n = parcels.length;
+      var base = Math.floor(total * 100 / n) / 100;
+      var list = [];
+      for (var i = 0; i < n; i++) list.push(base);
+      list[n - 1] = Math.round((total - base * (n - 1)) * 100) / 100; // centavos de arredondamento na última
+      return { total: total, list: list };
+    }
+
+    function syncCount() {
+      var n = Math.min(24, Math.max(1, parseInt($('f-count').value, 10) || 1));
+      while (parcels.length < n) parcels.push({ paid: false, date: '' });
+      parcels.length = n;
+      if (current >= n) current = n - 1;
+    }
+
+    function renderPanel(a) {
+      var box = $('parcels'), html = '';
+      parcels.forEach(function (p, i) {
+        html += '<div class="parcel' + (i === current ? ' is-current' : '') + '">' +
+          '<div class="parcel-top"><strong>' + (i + 1) + 'ª parcela · R$ ' + brl(a.list[i]) + '</strong>' +
+          '<button type="button" data-pick="' + i + '">' + (i === current ? 'Neste recibo' : 'Usar') + '</button></div>' +
+          '<label class="check"><input type="checkbox" data-paid="' + i + '"' + (p.paid ? ' checked' : '') + '>Paga</label>' +
+          '<input type="date" data-date="' + i + '" value="' + p.date + '" aria-label="Data do pagamento da ' + (i + 1) + 'ª parcela"' + (p.paid ? '' : ' disabled') + '>' +
+          '</div>';
+      });
+      box.innerHTML = html;
+    }
+
+    function out(key, value, isHtml) {
+      document.querySelectorAll('[data-out="' + key + '"]').forEach(function (el) {
+        if (isHtml) el.innerHTML = value; else el.textContent = value;
+      });
+    }
+
+    function render() {
+      syncCount();
+      var a = amounts(), n = parcels.length, p = parcels[current], amt = a.list[current];
+      var payer = $('f-payer').value.trim() || '—';
+      var doc = $('f-payer-doc').value.trim();
+      var service = $('f-service').value.trim();
+      var method = $('f-method').value;
+      var paidSum = 0;
+      parcels.forEach(function (x, i) { if (x.paid) paidSum += a.list[i]; });
+
+      renderPanel(a);
+
+      out('number', $('f-number').value.trim() || '—');
+      out('issued', shortDate($('f-issued').value));
+      out('amount', brl(amt));
+      out('extenso', '(' + extenso(amt) + ')');
+      out('stamp-title', p.paid ? 'Pago' : 'Aguardando');
+      out('stamp-date', p.paid ? shortDate(p.date) : 'pagamento');
+      $('stamp').classList.toggle('is-pending', !p.paid);
+      $('warn').classList.toggle('is-on', !p.paid);
+
+      var lbl = (current + 1) + 'ª de ' + n;
+      out('decl',
+        'Recebi de <b>' + esc(payer) + '</b>' + (doc ? ', inscrita sob o nº ' + esc(doc) + ',' : '') +
+        ' a importância de <b>R$ ' + brl(amt) + '</b> (' + extenso(amt) + '), referente à <b>' + (current + 1) + 'ª parcela de ' + n + '</b> do ' + esc(service) +
+        ', contratado pelo valor total de R$ ' + brl(a.total) + ' em ' + n + 'x. Pelo que dou plena quitação desta parcela.', true);
+
+      out('payer', payer);
+      out('payer-doc', doc ? 'CNPJ/CPF ' + doc : '');
+      out('parcel-label', lbl + ' · R$ ' + brl(amt));
+      out('paid-date', p.paid ? longDate(p.date) : 'Aguardando');
+      out('method', method);
+
+      var rows = '';
+      parcels.forEach(function (x, i) {
+        rows += '<tr' + (i === current ? ' class="is-current"' : '') + '><td>' + (i + 1) + 'ª de ' + n + '</td>' +
+          '<td>' + (x.paid ? 'Paga em ' + shortDate(x.date) : 'A vencer') + '</td>' +
+          '<td class="num">R$ ' + brl(a.list[i]) + '</td>' +
+          '<td>' + (x.paid ? '<span class="tag paid">' + CHECK + 'Paga</span>' : '<span class="tag open">Em aberto</span>') + '</td></tr>';
+      });
+      $('sched').innerHTML = rows;
+
+      out('total', 'R$ ' + brl(a.total));
+      out('paid-sum', 'R$ ' + brl(paidSum));
+      out('balance', 'R$ ' + brl(Math.max(0, a.total - paidSum)));
+      out('note', $('f-note').value.trim());
+
+      var city = $('f-city').value.trim();
+      out('place', (city ? city + ', ' : '') + longDate($('f-issued').value) + '.');
+
+      document.title = 'Recibo ' + ($('f-number').value.trim() || '') + ' · ' + payer + ' | VS Experience';
+    }
+
+    document.querySelector('.panel').addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.dataset.paid !== undefined) {
+        var i = +t.dataset.paid;
+        parcels[i].paid = t.checked;
+        if (t.checked && !parcels[i].date) parcels[i].date = new Date().toISOString().slice(0, 10);
+      } else if (t.dataset.date !== undefined) {
+        parcels[+t.dataset.date].date = t.value;
+      }
+      render();
+    });
+    $('parcels').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      current = +b.dataset.pick;
+      render();
+    });
+    $('btn-pdf').addEventListener('click', function () { window.print(); });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
