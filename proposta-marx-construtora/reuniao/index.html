@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#efefef">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="author" content="Victor Santos">
+  <meta name="description" content="Reunião de alinhamento VS Social e Marx Construtora: as 7 decisões para começar janeiro, as perguntas essenciais e o registro do que foi definido.">
+  <title>Decisões da reunião · Marx Construtora | VS Social</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="VS Experience">
+  <meta property="og:title" content="Reunião de alinhamento · Marx Construtora">
+  <meta property="og:description" content="Sete decisões para começar janeiro sem retrabalho.">
+  <meta property="og:url" content="https://vsexperience.com.br/proposta-marx-construtora/reuniao/">
+  <meta property="og:image" content="https://vsexperience.com.br/proposta-marx-construtora/img/og-proposta.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
+  <script>document.documentElement.classList.add('motion-ready');</script>
+  <link rel="preload" href="../../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Roboto Flex'; font-style: normal; font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap; src: url(../../assets/fonts/roboto-flex-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../../assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+  <link rel="stylesheet" href="../../servicos/assets/servicos.css?v=dd113124">
+  <style>
+    /* ============================================================
+       Marx Construtora · reunião de alinhamento de 15/12/2026
+       Pauta de 7 decisões, perguntas essenciais e registro salvo no navegador.
+       ============================================================ */
+    .sub-title { margin: clamp(64px, 8vw, 104px) 0 22px; font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 36px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.04; letter-spacing: -.02em; }
+    .fine { margin: 24px 0 0; color: var(--text-muted); font-size: 14px; max-width: 78ch; }
+
+    /* Hero: painel de progresso */
+    .rn-hero .hero-layout { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+    .rn-hero .display { max-width: 15ch; }
+    .rn-panel { padding: clamp(22px, 3vw, 34px); border-radius: var(--radius-lg); background: var(--bg); box-shadow: 0 40px 70px -36px rgba(33, 33, 33, .55); }
+    .rn-panel-k { display: flex; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: 13px; font-weight: 650; }
+    .rn-panel-k span:last-child { color: var(--rose-soft); }
+    .rn-count { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 6px; font-family: var(--font-display); font-weight: 800; font-variation-settings: "wdth" 120, "opsz" 144; line-height: .9; letter-spacing: -.03em; }
+    .rn-count strong { font-size: clamp(64px, 7vw, 104px); color: var(--cadmio); font-variant-numeric: tabular-nums; }
+    .rn-count span { color: var(--text-soft); font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -.01em; }
+    .rn-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 14px 0 20px; }
+    .rn-bar i { height: 8px; border-radius: 2px; background: rgba(239, 239, 239, .14); transition: background-color .5s var(--ease); }
+    .rn-bar i.is-on { background: var(--cadmio); }
+    .rn-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--dark-line); }
+    .rn-steps a { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--dark-line); font-size: 14px; }
+    .rn-steps b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-sm); border: 1px solid var(--dark-line-strong); color: var(--text-soft); font-size: 12px; transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease); }
+    .rn-steps li.is-done b { background: var(--cadmio); border-color: var(--cadmio); color: var(--grafite); }
+    .rn-steps em { color: var(--text-muted); font-size: 12.5px; font-style: normal; font-weight: 650; }
+    .rn-steps li.is-done em { color: var(--rose-soft); }
+    .rn-saved { margin: 14px 0 0; color: var(--text-muted); font-size: 12.5px; }
+
+    /* Números que orientam */
+    .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--grafite); }
+    .nums > div { padding: 24px clamp(14px, 2vw, 26px) 26px 0; border-bottom: 1px solid var(--dark-line); }
+    .nums > div + div { padding-left: clamp(14px, 2vw, 26px); border-left: 1px solid var(--dark-line); }
+    .nums small { display: block; color: var(--carmim); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .nums strong { display: block; margin: 10px 0 10px; font-family: var(--font-display); font-size: clamp(32px, 3.6vw, 48px); font-weight: 800; font-variation-settings: "wdth" 116; line-height: 1; letter-spacing: -.02em; }
+    .nums p { margin: 0; color: var(--text-soft); font-size: 14.5px; }
+    .nums p b { color: var(--text); }
+
+    /* Se o tempo apertar */
+    .must { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(48px, 6vw, 72px); padding: clamp(22px, 3vw, 34px); border-radius: var(--radius-lg); background: var(--bg); color: var(--text); }
+    .must h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.08; }
+    .must p { margin: 0; color: var(--text-soft); font-size: 15px; }
+    .must ol { margin: 0; padding: 0; list-style: none; counter-reset: m; }
+    .must li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--dark-line); counter-increment: m; font-size: 15.5px; font-weight: 600; }
+    .must li::before { content: counter(m); display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--radius-sm); background: var(--linho); color: var(--carmim); font-size: 13px; font-weight: 800; }
+    .must li span { color: var(--text-soft); font-weight: 500; }
+
+    /* Decisões */
+    .dec-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--grafite); }
+    .dec { display: grid; grid-template-columns: 64px minmax(0, 1.05fr) minmax(0, 1fr); gap: 10px clamp(20px, 3.5vw, 48px); padding: clamp(28px, 3.5vw, 40px) 0; border-bottom: 1px solid var(--dark-line); scroll-margin-top: calc(var(--header-h) + 20px); }
+    .dec-n { font-family: var(--font-display); font-size: clamp(40px, 4.4vw, 60px); font-weight: 800; font-variation-settings: "wdth" 116; line-height: .9; color: var(--rose-soft); font-variant-numeric: tabular-nums; }
+    .dec.is-done .dec-n { color: var(--text-muted); }
+    .dec h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: clamp(23px, 2.3vw, 30px); font-weight: 760; font-variation-settings: "wdth" 112; line-height: 1.08; letter-spacing: -.015em; }
+    .dec .why { margin: 0 0 16px; color: var(--text-muted); font-size: 14px; }
+    .dec .qs { margin: 0; padding: 0; list-style: none; }
+    .dec .qs li { position: relative; padding: 10px 0 10px 28px; border-top: 1px solid var(--dark-line); font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .dec .qs li::before { content: '?'; position: absolute; left: 0; top: 11px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 11.5px; font-weight: 800; }
+    .dec .qs li small { display: block; margin-top: 3px; color: var(--text-muted); font-size: 13.5px; font-weight: 500; }
+    .rec { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--radius); background: var(--surface-dark); font-size: 14.5px; color: var(--text-soft); }
+    .rec b { display: block; margin-bottom: 3px; color: var(--rose-soft); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; }
+    .rec strong { color: var(--text); }
+
+    .rec-form { --text: var(--grafite); --text-soft: #484848; --text-muted: #606060; --dark-line: rgba(33, 33, 33, .14); --dark-line-strong: rgba(33, 33, 33, .3); color: var(--grafite); align-self: start; padding: clamp(18px, 2.4vw, 24px); border-radius: var(--radius-lg); background: var(--branco); box-shadow: 0 1px 0 rgba(33, 33, 33, .12), 0 30px 50px -40px rgba(33, 33, 33, .45); }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: var(--radius); background: var(--linho); border: 0; }
+    .seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .seg label { position: relative; display: block; }
+    .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .seg span { display: grid; place-items: center; min-height: 38px; border-radius: var(--radius-sm); color: var(--text-soft); font-size: 13.5px; font-weight: 650; transition: background-color .25s var(--ease), color .25s var(--ease); }
+    .seg input:checked + span { background: var(--grafite); color: var(--linho); }
+    .seg input[value="decidido"]:checked + span { background: var(--carmim); }
+    .seg input:focus-visible + span { outline: 2px solid var(--carmim); outline-offset: 2px; }
+    .fld { display: block; margin-top: 10px; }
+    .fld > span { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 12.5px; font-weight: 700; }
+    .fld textarea, .fld input { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--dark-line-strong); border-radius: var(--radius-sm); background: #fff; color: var(--grafite); font: inherit; font-size: 15px; line-height: 1.4; }
+    .fld textarea { min-height: 92px; resize: vertical; }
+    .fld textarea:focus, .fld input:focus { outline: 2px solid var(--carmim); outline-offset: 1px; border-color: transparent; }
+    .fld-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+
+    /* Fechamento */
+    .close-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px clamp(20px, 3vw, 36px); }
+    .close-grid .fld > span { color: var(--text-soft); font-size: 14px; }
+    .close-grid .fld small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 12.5px; font-weight: 500; }
+    .close-grid textarea { min-height: 72px; }
+    .later { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); border-top: 1px solid var(--grafite); }
+    .later div { padding-top: 16px; }
+    .later strong { display: block; margin-bottom: 6px; font-size: 15.5px; }
+    .later p { margin: 0; color: var(--text-soft); font-size: 14.5px; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 4vw, 40px); }
+    .actions-row .button-secondary { background: transparent; }
+    .actions-note { margin: 12px 0 0; color: var(--text-muted); font-size: 13px; }
+
+    @media (max-width: 1040px) {
+      .rn-hero .hero-layout, .must { grid-template-columns: 1fr; }
+      .rn-panel { max-width: 560px; }
+      .nums { grid-template-columns: 1fr 1fr; }
+      .nums > div + div { padding-left: 0; border-left: 0; }
+      .nums > div:nth-child(even) { padding-left: clamp(14px, 2vw, 26px); border-left: 1px solid var(--dark-line); }
+      .dec { grid-template-columns: 52px minmax(0, 1fr); }
+      .rec-form { grid-column: 2; }
+    }
+    @media (max-width: 720px) {
+      .nums, .close-grid, .later { grid-template-columns: 1fr; }
+      .nums > div:nth-child(even) { padding-left: 0; border-left: 0; }
+      .dec { grid-template-columns: 1fr; }
+      .rec-form { grid-column: 1; }
+      .fld-row { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .rn-panel, .actions-row, .actions-note, .nav-cta { display: none !important; }
+      .rec-form { box-shadow: none; border: 1px solid #bbb; }
+      .dec { break-inside: avoid; }
+      .fld textarea { min-height: 0; height: auto; }
+    }
+  </style>
+</head>
+<body data-whatsapp="Olá, Victor! Aqui é da Marx Construtora. Sobre a reunião de alinhamento:">
+  <svg class="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../" aria-label="Victor Santos · VS Experience, página inicial"><img src="../../assets/images/brand/logotipo-grafite.svg" alt="" width="198" height="24"></a>
+      <nav class="client-chip" aria-label="Trilha de navegação"><a href="../">Marx Construtora</a> · <span aria-current="page">Reunião de 15/12</span></nav>
+      <nav class="nav-links" aria-label="Navegação da página">
+        <a href="#numeros" data-spy-link="numeros">Números</a>
+        <a href="#decisoes" data-spy-link="decisoes">Decisões</a>
+        <a href="#fechamento" data-spy-link="fechamento">Fechamento</a>
+        <a href="../concorrentes/">Concorrentes</a>
+        <a class="nav-cta" href="#fechamento"><span>Registro</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero rn-hero" id="inicio">
+      <div class="container"><p class="svc-word" data-svc-word>Decisões</p></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title"><span class="context-line">Reunião de alinhamento · 15 de dezembro de 2026 · 60 minutos</span> <span class="display">Sete decisões para começar janeiro <em>sem retrabalho.</em></span></h1>
+          <p class="hero-lead">Saímos daqui com oferta, verba e prioridade definidas, e não com mais ideias. O conteúdo é detalhado depois, a partir destas decisões. Cada uma tem as perguntas essenciais e a nossa sugestão para ganhar tempo.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#decisoes">Ir para as decisões <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="button button-secondary" href="../concorrentes/">Estudo de concorrentes</a>
+          </div>
+          <div class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span>Os campos de registro ficam salvos apenas neste navegador. Nada é enviado automaticamente.</span></div>
+        </div>
+
+        <aside class="rn-panel is-dark" aria-label="Andamento das decisões">
+          <div class="rn-panel-k"><span>Decisões da reunião</span><span data-rn-status>Em andamento</span></div>
+          <div class="rn-count"><strong data-rn-done>0</strong><span>de 7 decididas</span></div>
+          <div class="rn-bar" data-rn-bar aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ol class="rn-steps">
+            <li data-rn-step="1"><a href="#d1"><b>1</b><span>Prioridade de janeiro</span><em data-rn-label="1">A decidir</em></a></li>
+            <li data-rn-step="2"><a href="#d2"><b>2</b><span>Oferta que pode ser anunciada</span><em data-rn-label="2">A decidir</em></a></li>
+            <li data-rn-step="3"><a href="#d3"><b>3</b><span>Verba e destino dos cliques</span><em data-rn-label="3">A decidir</em></a></li>
+            <li data-rn-step="4"><a href="#d4"><b>4</b><span>Vista da Mantiqueira</span><em data-rn-label="4">A decidir</em></a></li>
+            <li data-rn-step="5"><a href="#d5"><b>5</b><span>Destino dos contatos</span><em data-rn-label="5">A decidir</em></a></li>
+            <li data-rn-step="6"><a href="#d6"><b>6</b><span>Capacidade e indicação</span><em data-rn-label="6">A decidir</em></a></li>
+            <li data-rn-step="7"><a href="#d7"><b>7</b><span>Fluxo de aprovação</span><em data-rn-label="7">A decidir</em></a></li>
+          </ol>
+          <p class="rn-saved">Salvo automaticamente neste aparelho.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="section" id="numeros" data-spy="numeros" aria-labelledby="numeros-titulo">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="numeros-titulo">Quatro números que orientam a conversa.</h2>
+          <p class="reveal delay-1">Partem do briefing da Marx e do plano de janeiro a março. Não são previsão de vendas: mostram onde está o gargalo e por que algumas decisões precisam sair hoje.</p>
+        </div>
+        <div class="nums reveal">
+          <div><small>Meta do Vista</small><strong>22 de 44</strong><p>50% no pré-lançamento. O histórico informado de 20% a 30% equivale a <b>9 a 13 unidades</b>.</p></div>
+          <div><small>Funil hipotético</small><strong>550 → 110</strong><p>Leads e visitas para 22 vendas, com taxas de referência, não históricas da Marx. <b>São visitas para dois corretores</b>, além do Alto e do Campo Bello.</p></div>
+          <div><small>Mídia × meta</small><strong>~R$ 11</strong><p>Por lead, se toda a mídia de janeiro e fevereiro (R$ 6 mil) fosse só para o Vista. <b>A mídia sozinha não fecha a conta</b>: a lista de interessados e as indicações precisam entrar.</p></div>
+          <div><small>Calendário</small><strong>6 a 9/02</strong><p>Carnaval de 2027 cai dentro da janela do Vista. E o primeiro calendário chega <b>entre 31/12 e 05/01</b>, se o resumo for enviado amanhã.</p></div>
+        </div>
+
+        <div class="must is-dark reveal">
+          <div><h3>Se o tempo apertar</h3><p>Estas quatro travam o início em janeiro. O restante pode ser fechado no resumo ou ao longo do onboarding.</p></div>
+          <ol>
+            <li><div>Oferta aprovada por produto <span>· sem ela, as peças de conversão não saem</span></div></li>
+            <li><div>Data e limites do Vista <span>· define o aquecimento de janeiro</span></div></li>
+            <li><div>Verba e destino dos cliques <span>· define onde a mídia começa</span></div></li>
+            <li><div>Quem aprova e em quanto tempo <span>· define o ritmo do calendário</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DECISÕES ============ -->
+    <section class="section anatomy" id="decisoes" data-spy="decisoes" aria-labelledby="decisoes-titulo">
+      <div class="container">
+        <div class="anatomy-head">
+          <h2 class="section-title reveal" id="decisoes-titulo">As 7 decisões, com as perguntas que importam.</h2>
+          <p class="reveal delay-1">Duas ou três perguntas por decisão, na mesma ordem do registro da Marx. Ao lado, o espaço para anotar o que ficou definido, quem é o responsável e o prazo.</p>
+        </div>
+
+        <ol class="dec-list">
+          <!-- 1 -->
+          <li class="dec" id="d1" data-dec="1">
+            <span class="dec-n" aria-hidden="true">01</span>
+            <div>
+              <h3>Prioridade de janeiro</h3>
+              <p class="why">Dois corretores e três produtos: sem prioridade declarada, o lançamento consome a atenção que o Alto e o Campo Bello precisam.</p>
+              <ul class="qs">
+                <li>Qual produto recebe a prioridade comercial e a mídia em janeiro?</li>
+                <li>As metas de 12 do Alto e 4 do Campo Bello valem até março ou ao longo da obra?<small>O briefing indica as 12 do Alto “durante toda a obra”, de 28 meses.</small></li>
+              </ul>
+              <p class="rec"><b>Nossa sugestão</b>Mídia de janeiro no <strong>Alto</strong> (conversão, enquanto o Verah está no início da obra) e na <strong>lista qualificada do Vista</strong>, se a divulgação for liberada. Campo Bello no orgânico, em visitas e na indicação.</p>
+            </div>
+            <div class="rec-form" data-form="1">
+              <fieldset class="seg"><legend>Situação da decisão 1</legend>
+                <label><input type="radio" name="st-1" value="pendente" checked><span>A decidir</span></label>
+                <label><input type="radio" name="st-1" value="decidido"><span>Decidido</span></label>
+                <label><input type="radio" name="st-1" value="depende"><span>Depende</span></label>
+              </fieldset>
+              <label class="fld"><span>O que ficou definido</span><textarea data-k="def-1" placeholder="Ex.: mídia no Alto e na lista do Vista; Campo Bello no orgânico"></textarea></label>
+              <div class="fld-row"><label class="fld"><span>Responsável</span><input type="text" data-k="resp-1"></label><label class="fld"><span>Prazo</span><input type="text" data-k="prazo-1" placeholder="dd/mm"></label></div>
+            </div>
+          </li>
+
+          <!-- 2 -->
+          <li class="dec" id="d2" data-dec="2">
+            <span class="dec-n" aria-hidden="true">02</span>
+            <div>
+              <h3>Oferta que pode ser anunciada</h3>
+              <p class="why">A barreira da persona é “não tenho como começar agora”. Quem mostra o número primeiro vende.</p>
+              <ul class="qs">
+                <li>Qual entrada mínima, parcela e renda podemos publicar por produto, e até quando valem?</li>
+                <li>Como funciona a entrada em até 40 meses no Alto, cuja obra termina em 28, e no Campo Bello, já pronto?</li>
+                <li>Os produtos se enquadram no Minha Casa Minha Vida? Dá para usar FGTS ou subsídio?<small>O briefing cita “subsídio” nas regras de comunicação, e os concorrentes de Taubaté já anunciam MCMV.</small></li>
+              </ul>
+              <p class="rec"><b>Nossa sugestão</b>Uma <strong>simulação por faixa de renda</strong> por produto, aprovada pela diretoria, com a ressalva de análise de crédito e data de validade. Sem ela, as peças de conversão ficam paradas.</p>
+            </div>
+            <div class="rec-form" data-form="2">
+              <fieldset class="seg"><legend>Situação da decisão 2</legend>
+                <label><input type="radio" name="st-2" value="pendente" checked><span>A decidir</span></label>
+                <label><input type="radio" name="st-2" value="decidido"><span>Decidido</span></label>
+                <label><input type="radio" name="st-2" value="depende"><span>Depende</span></label>
+              </fieldset>
+              <label class="fld"><span>O que ficou definido</span><textarea data-k="def-2" placeholder="Entrada, parcela, renda e validade por produto"></textarea></label>
+              <div class="fld-row"><label class="fld"><span>Responsável</span><input type="text" data-k="resp-2"></label><label class="fld"><span>Prazo</span><input type="text" data-k="prazo-2" placeholder="dd/mm"></label></div>
+            </div>
+          </li>
+
+          <!-- 3 -->
+          <li class="dec" id="d3" data-dec="3">
+            <span class="dec-n" aria-hidden="true">03</span>
+            <div>
+              <h3>Verba e destino dos cliques</h3>
+              <p class="why">Verba curta dividida em campanhas demais não aprende. E anúncio que leva para uma página sem o produto desperdiça o clique.</p>
+              <ul class="qs">
+                <li>A verba de mídia será de R$ 1.500 ou R$ 3.000 por mês a partir de janeiro?</li>
+                <li>Para onde vão os cliques enquanto o site não apresenta o Alto e o Vista?</li>
+              </ul>
+              <p class="rec"><b>Nossa sugestão</b><strong>R$ 3.000/mês.</strong> Até existir uma página que apresente os produtos, começar pela Meta com formulário e WhatsApp. O Google, que depende de uma página de destino, entra quando ela estiver pronta.</p>
+            </div>
+            <div class="rec-form" data-form="3">
+              <fieldset class="seg"><legend>Situação da decisão 3</legend>
+                <label><input type="radio" name="st-3" value="pendente" checked><span>A decidir</span></label>
+                <label><input type="radio" name="st-3" value="decidido"><span>Decidido</span></label>
+                <label><input type="radio" name="st-3" value="depende"><span>Depende</span></label>
+              </fieldset>
+              <label class="fld"><span>O que ficou definido</span><textarea data-k="def-3" placeholder="Verba, canais e destino dos cliques"></textarea></label>
+              <div class="fld-row"><label class="fld"><span>Responsável</span><input type="text" data-k="resp-3"></label><label class="fld"><span>Prazo</span><input type="text" data-k="prazo-3" placeholder="dd/mm"></label></div>
+            </div>
+          </li>
+
+          <!-- 4 -->
+          <li class="dec" id="d4" data-dec="4">
+            <span class="dec-n" aria-hidden="true">04</span>
+            <div>
+              <h3>Vista da Mantiqueira</h3>
+              <p class="why">O Vista Pitangueiras, da Gazola, foi lançado em 14/12 na mesma cidade, também vendendo vista para a serra.</p>
+              <ul class="qs">
+                <li>Qual a data, ou a janela, do evento de fevereiro? É pré-lançamento ou lançamento, e até quando contam as 22 vendas?<small>Evitar a semana do Carnaval, de 6 a 9/02.</small></li>
+                <li>O que pode ser divulgado em janeiro, e o que fica em sigilo?</li>
+                <li>Já existe uma lista de interessados? Quantas pessoas?</li>
+              </ul>
+              <p class="rec"><b>Nossa sugestão</b>Sempre <strong>“Vista da Mantiqueira · Marx Construtora”</strong>, com bairro e faixa de entrada desde o teaser. A lista nasce qualificada (renda, entrada, FGTS, prazo) e começa pelos compradores e indicações da própria Marx. <a class="text-link" href="../concorrentes/#vista">Ver o estudo</a></p>
+            </div>
+            <div class="rec-form" data-form="4">
+              <fieldset class="seg"><legend>Situação da decisão 4</legend>
+                <label><input type="radio" name="st-4" value="pendente" checked><span>A decidir</span></label>
+                <label><input type="radio" name="st-4" value="decidido"><span>Decidido</span></label>
+                <label><input type="radio" name="st-4" value="depende"><span>Depende</span></label>
+              </fieldset>
+              <label class="fld"><span>O que ficou definido</span><textarea data-k="def-4" placeholder="Data, o que divulgar em janeiro, nome público, lista"></textarea></label>
+              <div class="fld-row"><label class="fld"><span>Responsável</span><input type="text" data-k="resp-4"></label><label class="fld"><span>Prazo</span><input type="text" data-k="prazo-4" placeholder="dd/mm"></label></div>
+            </div>
+          </li>
+
+          <!-- 5 -->
+          <li class="dec" id="d5" data-dec="5">
+            <span class="dec-n" aria-hidden="true">05</span>
+            <div>
+              <h3>Destino dos contatos</h3>
+              <p class="why">Contato de imóvel esfria rápido. E sem origem registrada, ninguém sabe em março qual peça pagou a conta.</p>
+              <ul class="qs">
+                <li>Quem recebe cada contato e em quanto tempo responde, inclusive no fim de semana do lançamento?</li>
+                <li>Onde fica o registro? Podemos usar o ClickUp com origem, indicação e concorrente considerado?</li>
+              </ul>
+              <p class="rec"><b>Nossa sugestão</b>Primeira resposta em <strong>até 15 minutos no horário comercial</strong> e no mesmo dia fora dele, com regra de divisão entre os corretores e registro no ClickUp desde o primeiro contato.</p>
+            </div>
+            <div class="rec-form" data-form="5">
+              <fieldset class="seg"><legend>Situação da decisão 5</legend>
+                <label><input type="radio" name="st-5" value="pendente" checked><span>A decidir</span></label>
+                <label><input type="radio" name="st-5" value="decidido"><span>Decidido</span></label>
+                <label><input type="radio" name="st-5" value="depende"><span>Depende</span></label>
+              </fieldset>
+              <label class="fld"><span>O que ficou definido</span><textarea data-k="def-5" placeholder="Quem recebe, prazo de resposta, onde registra"></textarea></label>
+              <div class="fld-row"><label class="fld"><span>Responsável</span><input type="text" data-k="resp-5"></label><label class="fld"><span>Prazo</span><input type="text" data-k="prazo-5" placeholder="dd/mm"></label></div>
+            </div>
+          </li>
+
+          <!-- 6 -->
+          <li class="dec" id="d6" data-dec="6">
+            <span class="dec-n" aria-hidden="true">06</span>
+            <div>
+              <h3>Capacidade e indicação</h3>
+              <p class="why">A indicação é a maior fonte de vendas da Marx e a menos medida. É também a frente mais barata para o Vista.</p>
+              <ul class="qs">
+                <li>Os dois corretores absorvem cerca de 110 visitas do Vista, além do Alto e do Campo Bello? Há plantão?</li>
+                <li>Como a indicação passa a ser registrada, e existe um incentivo para quem indica?<small>Incentivo depende de aprovação da diretoria.</small></li>
+              </ul>
+              <p class="rec"><b>Nossa sugestão</b>Registrar <strong>quem indicou</strong> em todo contato a partir de janeiro e convidar os compradores do Alto para a lista do Vista. Medir contatos, visitas e vendas por origem.</p>
+            </div>
+            <div class="rec-form" data-form="6">
+              <fieldset class="seg"><legend>Situação da decisão 6</legend>
+                <label><input type="radio" name="st-6" value="pendente" checked><span>A decidir</span></label>
+                <label><input type="radio" name="st-6" value="decidido"><span>Decidido</span></label>
+                <label><input type="radio" name="st-6" value="depende"><span>Depende</span></label>
+              </fieldset>
+              <label class="fld"><span>O que ficou definido</span><textarea data-k="def-6" placeholder="Capacidade de visitas, plantão, registro e incentivo da indicação"></textarea></label>
+              <div class="fld-row"><label class="fld"><span>Responsável</span><input type="text" data-k="resp-6"></label><label class="fld"><span>Prazo</span><input type="text" data-k="prazo-6" placeholder="dd/mm"></label></div>
+            </div>
+          </li>
+
+          <!-- 7 -->
+          <li class="dec" id="d7" data-dec="7">
+            <span class="dec-n" aria-hidden="true">07</span>
+            <div>
+              <h3>Fluxo de aprovação</h3>
+              <p class="why">O briefing aponta a Larissa para criativo e oferta, e o comercial e a diretoria para ofertas e condições. Vale fechar quem dá a palavra final sobre valores.</p>
+              <ul class="qs">
+                <li>Quem aprova conteúdo, quem aprova valores e condições, e quem confere dados de obra?</li>
+                <li>Qual o prazo máximo de retorno, e o que muda na semana do lançamento?</li>
+              </ul>
+              <p class="rec"><b>Nossa sugestão</b>Larissa aprova o conteúdo, a diretoria aprova valores e a engenharia confere dados técnicos. <strong>Retorno em até 2 dias úteis</strong> num canal único, e 1 dia na semana do lançamento. Sem retorno, a peça aguarda.</p>
+            </div>
+            <div class="rec-form" data-form="7">
+              <fieldset class="seg"><legend>Situação da decisão 7</legend>
+                <label><input type="radio" name="st-7" value="pendente" checked><span>A decidir</span></label>
+                <label><input type="radio" name="st-7" value="decidido"><span>Decidido</span></label>
+                <label><input type="radio" name="st-7" value="depende"><span>Depende</span></label>
+              </fieldset>
+              <label class="fld"><span>O que ficou definido</span><textarea data-k="def-7" placeholder="Quem aprova o quê, prazo e canal"></textarea></label>
+              <div class="fld-row"><label class="fld"><span>Responsável</span><input type="text" data-k="resp-7"></label><label class="fld"><span>Prazo</span><input type="text" data-k="prazo-7" placeholder="dd/mm"></label></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FECHAMENTO ============ -->
+    <section class="section" id="fechamento" data-spy="fechamento" aria-labelledby="fechamento-titulo">
+      <div class="container">
+        <div class="intro-head">
+          <h2 class="section-title reveal" id="fechamento-titulo">Fechamento: o que sai daqui com data.</h2>
+          <p class="reveal delay-1">Os últimos cinco minutos. A VS Social envia o resumo e, a partir dele e dos itens essenciais recebidos, o primeiro calendário chega em até 10 dias úteis.</p>
+        </div>
+        <div class="close-grid reveal">
+          <label class="fld"><span>Quando a VS Social envia o resumo?</span><textarea data-k="f-resumo" placeholder="Data e canal"></textarea></label>
+          <label class="fld"><span>A partir de quando contam os 10 dias úteis do primeiro calendário?</span><textarea data-k="f-prazo"></textarea></label>
+          <label class="fld"><span>Metas de janeiro a março: compromisso ou referência?<small>12 do Alto · 4 do Campo Bello · 22 de 44 do Vista</small></span><textarea data-k="f-metas"></textarea></label>
+          <label class="fld"><span>Acessos e materiais que chegam nesta semana<small>Convites às contas, logo, fotos recentes, tabela e simulações</small></span><textarea data-k="f-acessos"></textarea></label>
+          <label class="fld"><span>Perfis da MF Prime: entram no plano?<small>Os 10 conteúdos mensais são para os perfis da Marx</small></span><textarea data-k="f-mfprime"></textarea></label>
+          <label class="fld"><span>O que ficou pendente ou depende de outra pessoa</span><textarea data-k="f-pend"></textarea></label>
+        </div>
+
+        <div class="actions-row">
+          <button class="button button-primary" type="button" data-rn-copy>Copiar o registro <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button class="button button-secondary" type="button" data-rn-print>Imprimir ou salvar em PDF</button>
+          <button class="button button-secondary" type="button" data-rn-clear>Limpar o registro</button>
+        </div>
+        <p class="actions-note" data-rn-note>O registro copiado vira a base do resumo da reunião.</p>
+
+        <h3 class="sub-title reveal">Fica para o resumo, não para hoje</h3>
+        <div class="later reveal">
+          <div><strong>Território e tom</strong><p>“Sua conquista começa antes do que você imagina” e os pilares editoriais seguem para aprovação junto com o calendário.</p></div>
+          <div><strong>Peças e formatos</strong><p>Quais peças viram simulação, planta, vista real e depoimento sai das decisões 2 e 4, no calendário.</p></div>
+          <div><strong>IA e automações</strong><p>FAQ e pré-qualificação são desenhadas depois que o destino dos contatos e o CRM estiverem definidos.</p></div>
+        </div>
+        <p class="fine">Base: briefing de marketing da Marx (REV 1), plano de entrada da VS Social para janeiro a março de 2027 e estudo de concorrentes de 14/12/2026. Toda condição comercial publicada leva a ressalva de análise de crédito e regras vigentes; dados de obra são conferidos com a engenharia antes de publicar.</p>
+      </div>
+    </section>
+
+    <!-- ============ ENCERRAMENTO ============ -->
+    <section class="closing" id="contato" aria-labelledby="contato-titulo">
+      <canvas class="closing-canvas" data-gradient="cortina" data-curtain="300" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="container">
+        <div class="closing-grid">
+          <div class="closing-copy reveal">
+            <h2 class="closing-title" id="contato-titulo">Decidido hoje, <span>publicado em janeiro.</span></h2>
+            <p>Com estas sete decisões, o primeiro calendário já nasce com oferta validada, prioridade clara e um caminho definido para cada contato, do anúncio à visita.</p>
+            <div class="closing-actions">
+              <a class="button button-primary" href="https://wa.me/5512991833641" data-whatsapp target="_blank" rel="noopener">Falar com a VS Social <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <button class="button button-secondary" id="copyLink" type="button">Copiar link</button>
+            </div>
+          </div>
+          <div class="proposal-meta reveal delay-1">
+            <div class="meta-row"><span>Cliente</span><strong>Marx Construtora</strong></div>
+            <div class="meta-row"><span>Reunião</span><strong>15 de dezembro de 2026</strong></div>
+            <div class="meta-row"><span>Decisões</span><strong data-rn-meta>0 de 7</strong></div>
+            <div class="meta-row"><span>Próximo passo</span><strong>Resumo da VS Social</strong></div>
+            <div class="meta-row"><span>Primeiro calendário</span><strong>Até 10 dias úteis após o resumo</strong></div>
+          </div>
+        </div>
+        <div class="signature"><img src="../../assets/images/brand/logotipo-linho.svg" alt="Victor Santos · VS Experience" width="198" height="24" loading="lazy"><span>VS Social · Victor Santos e Lauany Toledo</span><span>Reunião de alinhamento · Marx Construtora · 15/12/2026</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Link copiado</div>
+  <script src="../../assets/js/vendor/lenis.min.js?v=06586536"></script>
+  <script src="../../assets/js/vs-gradient.js?v=ccf7558b"></script>
+  <script src="../../servicos/assets/servicos.js?v=be2356e0"></script>
+  <script>
+    /* Registro da reunião: situação de cada decisão + campos, salvos só neste navegador. */
+    (function () {
+      'use strict';
+      var KEY = 'marx-reuniao-2026-12-15';
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+      var state = {};
+      try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* sem armazenamento */ } }
+      var LABEL = { pendente: 'A decidir', decidido: 'Decidido', depende: 'Depende' };
+
+      $$('[data-k]').forEach(function (el) {
+        var k = el.getAttribute('data-k');
+        if (state[k]) el.value = state[k];
+        el.addEventListener('input', function () { state[k] = el.value; save(); });
+      });
+      $$('.seg input[type="radio"]').forEach(function (r) {
+        if (state[r.name] === r.value) r.checked = true;
+        r.addEventListener('change', function () { state[r.name] = r.value; save(); render(); });
+      });
+
+      function status(n) { var c = $('input[name="st-' + n + '"]:checked'); return c ? c.value : 'pendente'; }
+      function render() {
+        var done = 0;
+        for (var n = 1; n <= 7; n++) {
+          var s = status(n);
+          if (s === 'decidido') done++;
+          $('[data-rn-label="' + n + '"]').textContent = LABEL[s];
+          $('[data-rn-step="' + n + '"]').classList.toggle('is-done', s === 'decidido');
+          $('[data-dec="' + n + '"]').classList.toggle('is-done', s === 'decidido');
+        }
+        $('[data-rn-done]').textContent = done;
+        $$('[data-rn-bar] i').forEach(function (el, i) { el.classList.toggle('is-on', i < done); });
+        $('[data-rn-status]').textContent = done === 7 ? 'Tudo decidido' : 'Em andamento';
+        $('[data-rn-meta]').textContent = done + ' de 7';
+      }
+      render();
+
+      function val(k) { return (state[k] || '').trim(); }
+      function report() {
+        var out = ['REUNIÃO VS SOCIAL × MARX CONSTRUTORA · 15/12/2026', ''];
+        $$('[data-dec]').forEach(function (li) {
+          var n = li.getAttribute('data-dec');
+          out.push(n + '. ' + $('h3', li).textContent + ' [' + LABEL[status(n)] + ']');
+          out.push('   Definido: ' + (val('def-' + n) || '—'));
+          out.push('   Responsável: ' + (val('resp-' + n) || '—') + ' · Prazo: ' + (val('prazo-' + n) || '—'));
+        });
+        out.push('', 'FECHAMENTO');
+        $$('.close-grid .fld').forEach(function (f) {
+          var t = $('span', f).firstChild.textContent.trim();
+          out.push('· ' + t + ' ' + (val($('textarea', f).getAttribute('data-k')) || '—'));
+        });
+        return out.join('\n');
+      }
+      var note = $('[data-rn-note]');
+      $('[data-rn-copy]').addEventListener('click', function () {
+        var text = report();
+        var ok = function () { note.textContent = 'Registro copiado. Cole no WhatsApp, e-mail ou documento do resumo.'; };
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+        function fallback() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { note.textContent = 'Não foi possível copiar. Use “Imprimir ou salvar em PDF”.'; } document.body.removeChild(t); }
+      });
+      $('[data-rn-print]').addEventListener('click', function () { window.print(); });
+      $('[data-rn-clear]').addEventListener('click', function () {
+        if (!confirm('Limpar todas as anotações e situações desta reunião neste navegador?')) return;
+        state = {}; save();
+        $$('[data-k]').forEach(function (el) { el.value = ''; });
+        $$('.seg input[value="pendente"]').forEach(function (r) { r.checked = true; });
+        render(); note.textContent = 'Registro limpo.';
+      });
+    })();
+  </script>
+</body>
+</html>

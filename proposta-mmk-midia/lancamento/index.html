@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efefef">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="author" content="Victor Santos">
+  <meta name="description" content="Plano de lançamento do Vale, Serra e Mar para a MMK Mídia: o guia vende pelo navegador enquanto o app cumpre o teste do Google.">
+  <title>Plano de lançamento · Vale, Serra e Mar | VS Experience</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="VS Experience">
+  <meta property="og:title" content="Plano de lançamento · Vale, Serra e Mar">
+  <meta property="og:description" content="O guia vende pelo navegador enquanto o app cumpre o teste do Google.">
+  <link rel="icon" href="../../assets/images/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/images/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Sem JS ou com movimento reduzido, a página é um documento estático completo. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mo');
+  </script>
+  <link rel="stylesheet" href="lancamento.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="read" id="read" aria-hidden="true"></div>
+
+  <header class="top" id="top">
+    <div class="wrap top-in">
+      <a class="brand" href="../../" aria-label="Victor Santos · VS Experience, página inicial"><img src="../../assets/images/brand/logotipo-grafite.svg" alt="" width="198" height="24"></a>
+      <p class="chip">Plano de lançamento · <b>MMK Mídia</b></p>
+      <nav class="links" aria-label="Partes da apresentação">
+        <a href="#frentes">As duas frentes</a>
+        <a href="#confianca">Confiança</a>
+        <a href="#venda">A venda</a>
+        <a href="#atraso">Se atrasar</a>
+        <a href="#partes">Quem faz o quê</a>
+      </nav>
+      <div class="deck" id="deck" role="group" aria-label="Navegar pela apresentação" hidden>
+        <button type="button" id="prev" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <span id="deckN" aria-hidden="true"></span>
+        <button type="button" id="next" aria-label="Avançar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <a class="btn btn-dark btn-sm" href="#aprovar">Aprovar plano</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ ABERTURA ============ -->
+    <section class="hero dotted" id="inicio" data-part>
+      <div class="wrap">
+        <h1 class="hero-t" id="heroT"><span class="ln"><span class="wd">A venda</span> <span class="wd">começa</span></span> <span class="ln"><em class="wd">antes</em> <span class="wd">do app.</span></span></h1>
+        <div class="hero-row">
+          <p class="lead">O Google pediu mais 14 dias de teste antes de liberar o Vale, Serra e Mar na Play Store. Enquanto o teste corre, o guia abre no navegador, no Android e no iPhone, e a MMK já pode fechar anunciantes.</p>
+          <div class="hero-act">
+            <a class="btn btn-dark" href="#google">Ver o plano <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m6-6-6 6-6-6"/></svg></a>
+            <p class="keys">Para apresentar, use as setas <kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span class="sr">esquerda</span></kbd> <kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span class="sr">direita</span></kbd></p>
+          </div>
+        </div>
+      </div>
+      <div class="tl" role="img" aria-label="Linha do tempo. De 20 a 29 de dezembro o guia passa para a web. Em 30 de dezembro a venda abre no navegador e não para mais. O app fica em teste até 3 de janeiro, em análise a partir de 4 de janeiro e tem previsão de entrar na Play Store em meados de janeiro.">
+        <div class="tl-d" aria-hidden="true">
+          <span style="--x:10">30 dez</span><span class="lg" style="--x:15">4 jan</span><span style="--x:23"><i class="lg">Meados de jan</i><i class="sm">Jan</i></span>
+        </div>
+        <div class="tl-r tl-a" aria-hidden="true">
+          <span class="wait" style="--x:0;--e:10"><i class="lg">Guia passando para a web</i><i class="sm">Preparo</i></span>
+          <div class="bar-a"><canvas data-g="faixa"></canvas><div class="grain"></div><span><i class="lg">Venda aberta no navegador</i><i class="sm">Venda aberta</i></span></div>
+        </div>
+        <div class="tl-r tl-b" aria-hidden="true">
+          <span class="wait" style="--x:0;--e:15"><i class="lg">App em teste</i><i class="sm">App em teste e análise</i></span><span class="wait" style="--x:15;--e:23"><i class="lg">Em análise</i></span><span class="live" style="--x:23;--e:28"><i class="lg">App na Play Store</i><i class="sm">App</i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O QUE O GOOGLE PEDIU ============ -->
+    <section class="goog dark" id="google" data-part aria-labelledby="t-goog">
+      <div class="wrap goog-g">
+        <div>
+          <h2 class="t" id="t-goog">O Google pediu mais teste. <em>O lançamento continua.</em></h2>
+          <p class="lead">A análise de 20 de dezembro respondeu que o app precisa de mais testes antes de ir para a loja. Das três exigências, duas já estão cumpridas.</p>
+          <ul class="req">
+            <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Versão de teste publicada<span class="sr">, cumprido</span></span></li>
+            <li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>12 testadores participando<span class="sr">, cumprido</span></span></li>
+            <li class="go"><i aria-hidden="true"></i><span><b>Mais 14 dias de teste</b> com pelo menos 12 testadores<span class="sr">, em andamento</span></span></li>
+          </ul>
+        </div>
+        <div class="days-b">
+          <p class="days-n"><b>14</b> dias</p>
+          <ol class="days" id="days" aria-label="Dias de teste, de 21 de dezembro a 3 de janeiro"></ol>
+          <p class="days-c">Esse prazo é do Google e não dá para encurtar. Por isso a venda passa a andar por outro caminho.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DUAS FRENTES ============ -->
+    <section class="fr dotted" id="frentes" data-part data-scrub aria-labelledby="t-fr">
+      <div class="stage">
+        <div class="wrap fr-in">
+          <div class="fr-head">
+            <h2 class="t" id="t-fr">Duas frentes, <em>ao mesmo tempo.</em></h2>
+            <p class="fr-date" aria-hidden="true"><b id="frD">20</b><span id="frM">dez</span></p>
+          </div>
+          <div class="fr-map" id="frMap" aria-hidden="true"></div>
+          <div class="lanes">
+            <div class="lane lane-a">
+              <h3>Venda</h3>
+              <ol>
+                <li data-d="0"><span class="when">Até 29 de dezembro</span><strong>O guia passa para a web</strong><p>É o mesmo guia do app, com o mesmo login, o mesmo cadastro e o mesmo pagamento pelo Asaas.</p></li>
+                <li data-d="10"><span class="when">A partir de 30 de dezembro</span><strong>Guia aberto, vendendo</strong><p>O anunciante contrata, paga e cadastra o negócio sem precisar da loja.</p></li>
+                <li data-d="22.5"><span class="when">De janeiro em diante</span><strong>O site continua vendendo</strong><p>Quem anunciou pelo navegador já aparece no app. Quem tem iPhone continua entrando pelo site.</p></li>
+              </ol>
+            </div>
+            <div class="lane lane-b">
+              <h3>App</h3>
+              <ol>
+                <li data-d="0"><span class="when">20 de dezembro a 3 de janeiro</span><strong>Teste com uso de verdade</strong><p>Os testadores usam o app no dia a dia e eu publico melhorias nesse período.</p></li>
+                <li data-d="15"><span class="when">4 de janeiro</span><strong>Novo pedido ao Google</strong><p>Envio o que foi testado e o que mudou. A resposta costuma sair em até 7 dias.</p></li>
+                <li data-d="22.5"><span class="when">Meados de janeiro, previsão</span><strong>App na Play Store</strong><p>As duas frentes se juntam. A data final depende da resposta do Google.</p></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O MESMO GUIA ============ -->
+    <section class="same red" id="guia" data-part data-scrub aria-labelledby="t-same">
+      <div class="stage">
+        <div class="wrap same-g">
+          <div class="same-tx">
+            <h2 class="t" id="t-same">Muda a entrada. <br>O guia é o mesmo.</h2>
+            <ol class="doors">
+              <li class="d1"><b>Dezembro</b><span>Pelo endereço, no Android, no iPhone ou no computador, sem baixar nada.</span></li>
+              <li class="d2"><b>Janeiro</b><span>No Android, também pelo ícone, baixado na Play Store.</span></li>
+            </ol>
+            <p class="same-n">Cadastros, fotos e planos ficam em um só sistema. O que a MMK vender pelo navegador já estará no app quando ele sair, sem refazer nada.</p>
+          </div>
+          <figure class="dev-f">
+            <div class="dev" id="dev">
+              <div class="bar" aria-hidden="true"><i></i><span>valeserraemar.com.br</span></div>
+              <div class="scr"><img src="img/guia-ilhabela.webp" width="780" height="3200" alt="Tela inicial do guia em Ilhabela, com busca, destaques, categorias e estabelecimentos."></div>
+              <div class="bez" aria-hidden="true"></div>
+              <div class="ico" aria-hidden="true"><img src="img/app-icone.png" alt="" width="180" height="180"></div>
+            </div>
+            <figcaption>Tela real do guia, em versão de teste no navegador.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ IPHONE ============ -->
+    <section class="ip" id="iphone" data-part aria-labelledby="t-ip">
+      <div class="wrap ip-g">
+        <div class="ip-tx">
+          <h2 class="t" id="t-ip">Quem tem iPhone <em>também entra.</em></h2>
+          <p class="lead">A Play Store só atende Android. Com o app apenas ali, o turista com iPhone não veria os anúncios, e o dono de restaurante com iPhone não conseguiria anunciar. Pelo navegador, os dois entram já em dezembro.</p>
+          <p class="ip-n"><b>1 em cada 5</b><span>acessos por celular no Brasil, em média, vem de um iPhone. <small>StatCounter, média de junho a novembro de 2026.</small></span></p>
+        </div>
+        <div class="ip-v" id="ipV" data-via="web">
+          <div class="ip-sw" id="ipSw" role="group" aria-label="Comparar o acesso ao guia" hidden>
+            <button type="button" data-v="loja" aria-pressed="false">Só na Play Store</button>
+            <button type="button" data-v="web" aria-pressed="true">Com a web</button>
+          </div>
+          <ul class="ip-ph">
+            <li class="ph-a">
+              <h3>Android</h3>
+              <p class="v-loja">Entra quando o app sair</p><p class="v-web">Pelo site, e depois pelo app</p>
+              <div class="ph" aria-hidden="true"><i class="cam"></i><div class="ph-url">valeserraemar.com.br</div><div class="ph-s"><img src="img/guia-ilhabela.webp" alt="" width="780" height="3200" loading="lazy"></div><span class="ph-no">App em teste no Google</span></div>
+            </li>
+            <li class="ph-i">
+              <h3>iPhone</h3>
+              <p class="v-loja">Fica de fora</p><p class="v-web">Pelo site, já em dezembro</p>
+              <div class="ph" aria-hidden="true"><i class="cam"></i><div class="ph-url">valeserraemar.com.br</div><div class="ph-s"><img src="img/guia-ilhabela.webp" alt="" width="780" height="3200" loading="lazy"></div><span class="ph-no">Não há app para iPhone</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VENDER E CONFIAR ============ -->
+    <section class="conf dark" id="confianca" data-part aria-labelledby="t-conf">
+      <div class="wrap">
+        <div class="conf-h">
+          <h2 class="t" id="t-conf">Mais fácil de vender, <em>mais fácil de confiar.</em></h2>
+          <p class="lead">Os primeiros anunciantes são os mais difíceis, porque ainda não conhecem o guia. Com ele aberto, a MMK responde às dúvidas mostrando.</p>
+        </div>
+        <table class="qa">
+          <thead><tr><th scope="col">O que o anunciante pergunta</th><th scope="col">Só com o app em teste</th><th scope="col">Com o guia na web</th></tr></thead>
+          <tbody>
+            <tr class="rv"><th scope="row">Dá para ver funcionando?</th><td>Só depois que o Google liberar.</td><td><b>Sim.</b> O guia abre no celular dele, com os locais já publicados.</td></tr>
+            <tr class="rv"><th scope="row">Meu cliente precisa baixar?</th><td>Sim, e só quem tem Android.</td><td><b>Não.</b> Basta tocar no link, no Android ou no iPhone.</td></tr>
+            <tr class="rv"><th scope="row">É seguro pagar?</th><td>Ele pagaria por algo que ainda não consegue abrir.</td><td><b>Ele confere antes.</b> O guia tem endereço próprio, termos publicados e pagamento pelo Asaas.</td></tr>
+            <tr class="rv"><th scope="row">Quando meu anúncio aparece?</th><td>Quando o app sair, em janeiro.</td><td><b>Quando a MMK aprovar.</b> Ele abre o link e vê o próprio negócio no ar.</td></tr>
+          </tbody>
+        </table>
+        <div class="conf-f">
+          <p><b>Cada anúncio ajuda a vender o próximo.</b> O novo interessado abre o guia e encontra negócios da cidade que ele já conhece.</p>
+          <p><b>Melhorias não esperam a loja.</b> Uma correção no site entra no ar sem passar pela análise do Google. O que os primeiros anunciantes pedirem chega mais rápido.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A VENDA ============ -->
+    <section class="sale dotted" id="venda" data-part aria-labelledby="t-sale">
+      <div class="wrap">
+        <div class="sale-h">
+          <h2 class="t" id="t-sale">Do link ao anúncio no ar, <em>em cinco passos.</em></h2>
+          <p class="lead">É assim que um restaurante ou uma pousada entra no guia a partir de 30 de dezembro, com o mesmo cadastro e o mesmo pagamento que já foram feitos para o app.</p>
+        </div>
+        <div class="sale-g">
+          <ol class="steps" id="steps">
+            <li><h3>Abre o link</h3><p>A MMK envia pelo WhatsApp, pelo Instagram ou em um anúncio. Não precisa instalar nada.</p></li>
+            <li><h3>Escolhe o plano</h3><p>R$ 80 por mês ou R$ 700 por ano, nos preços de lançamento. Os destaques são opcionais.</p></li>
+            <li><h3>Paga no cartão</h3><p>O checkout é do Asaas, com renovação automática até o anunciante cancelar.</p></li>
+            <li><h3>Cadastra o negócio</h3><p>Fotos, endereço, horários e cardápio, pelo celular ou pelo computador.</p></li>
+            <li><h3>A MMK aprova</h3><p>O anúncio passa pelo painel de vocês e aparece no guia. Em janeiro, ele também está no app.</p></li>
+          </ol>
+          <div class="tk-b" aria-hidden="true">
+            <div class="tk" id="tk">
+              <div class="tk-top"><span>Exemplo de anunciante</span><b>Pousada Exemplo</b></div>
+              <ul>
+                <li><span>Link</span><b>Aberto</b></li>
+                <li><span>Plano</span><b>Anual, R$ 700</b></li>
+                <li><span>Pagamento</span><b>Confirmado</b></li>
+                <li><span>Cadastro</span><b>Enviado</b></li>
+                <li><span>Anúncio</span><b>No ar</b></li>
+              </ul>
+              <div class="tk-st"><span>No ar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SE ATRASAR ============ -->
+    <section class="risk dark" id="atraso" data-part aria-labelledby="t-risk">
+      <div class="wrap">
+        <h2 class="t" id="t-risk">Se algo atrasar, <em>a venda continua.</em></h2>
+        <dl class="ifs">
+          <div class="rv"><dt>O Google pede mais teste de novo</dt><dd>O guia segue vendendo no navegador. Ajusto o que for apontado e faço um novo pedido.</dd></div>
+          <div class="rv"><dt>Um testador sai do teste</dt><dd>O mínimo é 12 pessoas participando sem interrupção. Trabalhamos com 15 ou mais, para ter folga.</dd></div>
+          <div class="rv"><dt>A resposta passa de 7 dias</dt><dd>Muda a data do app, não a da venda. O guia no navegador não depende da loja.</dd></div>
+        </dl>
+        <p class="risk-n">A decisão de liberar o app é do Google, e eu não tenho como garantir a data. O que este plano garante é que a venda não fique esperando por ela.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUEM FAZ O QUÊ ============ -->
+    <section class="who dotted" id="partes" data-part aria-labelledby="t-who">
+      <div class="wrap">
+        <h2 class="t" id="t-who">Quem faz o quê.</h2>
+        <div class="who-g">
+          <div class="who-c rv">
+            <h3>MMK Mídia</h3>
+            <ul>
+              <li><b>Agora</b><span>Aprovar este plano.</span></li>
+              <li><b>Até 3 jan</b><span>Manter 15 testadores usando o app, com no mínimo 12 sem interrupção.</span></li>
+              <li><b>Até 30 dez</b><span>Completar os anúncios publicados. Hoje são 29 locais em 8 cidades, ainda sem itens de cardápio.</span></li>
+              <li><b>Até 30 dez</b><span>Confirmar os acessos ao domínio do guia e à conta do Asaas.</span></li>
+              <li><b>No dia 30</b><span>Começar a divulgar o link do guia.</span></li>
+            </ul>
+          </div>
+          <div class="who-c is-vs rv">
+            <h3>VS Experience</h3>
+            <ul>
+              <li><b>Até 30 dez</b><span>Passar o guia para a web, no endereço valeserraemar.com.br.</span></li>
+              <li><b>Até 30 dez</b><span>Deixar login, cadastro e pagamento pelo Asaas funcionando no navegador, no Android e no iPhone.</span></li>
+              <li><b>Até 3 jan</b><span>Publicar melhorias no app durante o teste.</span></li>
+              <li><b>4 jan</b><span>Fazer o novo pedido ao Google.</span></li>
+              <li><b>Até a resposta</b><span>Acompanhar a análise e corrigir o que for pedido.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FECHAMENTO ============ -->
+    <section class="end dark" id="aprovar" data-part aria-labelledby="t-end">
+      <canvas data-g="cortina" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="end-g">
+          <div>
+            <h2 class="t" id="t-end">Começamos <em>pela venda?</em></h2>
+            <p class="lead">Preciso de duas coisas para começar: o ok da MMK neste plano e o acesso ao domínio onde o guia vai abrir.</p>
+            <div class="end-a">
+              <a class="btn btn-light" id="wa" target="_blank" rel="noopener" href="https://wa.me/5512991833641?text=Ol%C3%A1%2C%20Victor!%20Vi%20o%20plano%20de%20lan%C3%A7amento%20do%20Vale%2C%20Serra%20e%20Mar.%20Pode%20seguir.">Aprovar pelo WhatsApp</a>
+              <button class="btn btn-line" id="copy" type="button">Copiar link</button>
+            </div>
+          </div>
+          <dl class="sum">
+            <div><dt>Venda aberta no navegador</dt><dd>30 de dezembro</dd></div>
+            <div><dt>Fim do teste do Google</dt><dd>3 de janeiro</dd></div>
+            <div><dt>Novo pedido à Play Store</dt><dd>4 de janeiro</dd></div>
+            <div><dt>App na Play Store</dt><dd>Meados de janeiro, previsão</dd></div>
+          </dl>
+        </div>
+        <footer class="sig"><img src="../../assets/images/brand/logotipo-linho.svg" alt="Victor Santos · VS Experience" width="198" height="24"><span>Victor Santos · CNPJ 63.282.462/0001-69 · (12) 99183-3641</span><span>Plano de lançamento · 20 de dezembro de 2026</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <script src="../../assets/js/vs-gradient.js?v=ccf7558b"></script>
+  <script src="lancamento.js"></script>
+</body>
+</html>

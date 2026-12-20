@@ -404,6 +404,15 @@
         ],
         "createdAt": "2026-12-02T14:21:13.189Z",
         "reason": "shared servicos.css pattern: body overflow-x clip and .hero overflow clip contain the decorative hero stage (photos, float card, badge); no tooltips or menus live inside"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "proposta-mmk-midia/lancamento/index.html"
+        ],
+        "createdAt": "2026-12-20T20:04:29.721Z",
+        "reason": "Claude: .lane border-top is the track rule above the Venda/App columns, mirroring the red/black map lines; not a card side-tab"
       }
     ]
   }
